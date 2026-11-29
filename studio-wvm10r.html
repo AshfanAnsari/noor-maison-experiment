@@ -209,6 +209,14 @@
   .meta-line{color:var(--muted); font-size:.88rem; font-weight:500; margin:.25rem 0}
   .thumb{width:74px; height:92px; object-fit:cover; border-radius:12px; border:1px solid var(--border);
     flex-shrink:0; display:block; background:var(--soft)}
+  /* order card product photo (2026-11-29) */
+  .ord-prod{display:flex; align-items:center; gap:12px; margin:6px 0 8px}
+  .ord-thumb{position:relative; flex:none; width:68px; height:68px; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:linear-gradient(140deg,#eef2ea,#e0e8da); display:flex; align-items:center; justify-content:center}
+  .ord-mono{font-weight:800; font-size:17px; letter-spacing:.06em; color:#8fa588}
+  .ord-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .35s ease}
+  .ord-thumb img.in{opacity:1}
+  .card p.ord-pname{margin:0; color:var(--ink); font-weight:600; font-size:15px}
+
   .row{display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.9rem}
   .ord-amount{font-size:1.15rem; font-weight:700; color:var(--ink); white-space:nowrap}
 
@@ -841,8 +849,17 @@ function renderEnquiries(){
 
 /* ---------------- orders ---------------- */
 var STATUS_WORDS = { new:'New order', confirmed:'Confirmed', dispatched:'Sent out', done:'Finished', cancelled:'Cancelled' };
+/* Order cards show the ordered piece's photo (2026-11-29): product_id
+   first, product name as fallback; no match -> the NM tile stays. */
+function ordPhoto(o){
+  var p = null, i;
+  if (o.product_id) { for (i = 0; i < PRODUCTS.length; i++) { if (PRODUCTS[i].id === o.product_id) { p = PRODUCTS[i]; break; } } }
+  if (!p && o.product_name) { var nm = unesc(o.product_name); for (i = 0; i < PRODUCTS.length; i++) { if (unesc(PRODUCTS[i].name || '') === nm) { p = PRODUCTS[i]; break; } } }
+  return (p && p.photos && p.photos[0]) ? photoSrc(p.photos[0]) : '';
+}
 function renderOrders(){
   $('ord-list').innerHTML = ORDERS.length ? ORDERS.map(function(o){
+    var ph = ordPhoto(o);
     var opts = Object.keys(STATUS_WORDS).map(function(s){
       return '<option value="' + s + '"' + (o.status === s ? ' selected' : '') + '>' + STATUS_WORDS[s] + '</option>';
     }).join('');
@@ -851,7 +868,7 @@ function renderOrders(){
       + '<div class="meta-line">' + esc(dateText(o.created_at)) + '</div></div>'
       + (o.amount != null ? '<div class="ord-amount">₹' + Number(o.amount).toLocaleString('en-IN') + '</div>' : '')
       + '</div>'
-      + '<p>' + esc(unesc(o.product_name)) + ' × ' + esc(o.qty) + '</p>'
+      + '<div class="ord-prod"><span class="ord-thumb"><span class="ord-mono">NM</span>' + (ph ? '<img src="' + esc(ph) + '" alt="" loading="lazy" onload="this.classList.add(\'in\')" onerror="this.remove()">' : '') + '</span><p class="ord-pname">' + esc(unesc(o.product_name)) + ' × ' + esc(o.qty) + '</p></div>'
       + '<div>' + esc(unesc(o.name)) + ' · <a class="tel" href="tel:' + esc(o.phone) + '">' + esc(o.phone) + '</a></div>'
       + '<div style="color:var(--muted); font-size:14.5px; margin:4px 0 10px">' + esc(unesc(o.address)) + '</div>'
       + '<label style="font-weight:500; font-size:14px">Order step: </label>'
