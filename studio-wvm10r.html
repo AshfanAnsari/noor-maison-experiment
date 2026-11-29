@@ -249,6 +249,60 @@
   .view-note{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
 
   a.tel:hover{text-decoration:underline}
+
+  /* ================================================================
+     CANOPY ADOPTION (2026-11-29): the Studio in the design of our
+     own Canopy admin panel \u2014 deep emerald header, light sheet,
+     mint-chip cards, deep-green primaries. Presentation only.
+     ================================================================ */
+  :root{
+    --bg:#07271A; --panel:#FDFDFD; --soft:#F0F3F0; --border:#E4EAE4; --border-strong:#C9D6CB;
+    --ink:#101613; --muted:#66706A;
+    --green:#1F7B4B; --green-hover:#14532D; --green-soft:#E3F4E8; --green-text:#12805C;
+    --login-navy:#14532D; --login-navy-hover:#1F7B4B; --login-ink:#101613;
+    --login-border:#D8E2D9; --login-muted:#66706A; --login-blue:#1F7B4B; --login-blue-hover:#14532D;
+  }
+  body{background:linear-gradient(165deg,#2E7D5C 0%,#154E35 34%,#0A2E1F 78%,#061F14 100%); background-attachment:fixed}
+  .admin-bar-wrap{background:linear-gradient(165deg,rgba(46,125,92,.97),rgba(21,78,53,.97) 60%,rgba(10,46,31,.98)); border-bottom:none; box-shadow:none}
+  .admin-bar{padding-bottom:2.5rem}
+  .brand-lockup{background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.16); padding:.34rem .75rem .34rem .4rem; border-radius:999px}
+  .brand-coin{width:26px; height:26px; border-radius:50%; display:block}
+  .brand-name{color:#ffffff}
+  .studio-tag{background:rgba(227,244,232,.18); color:#BFE7CE; border:1px solid rgba(191,231,206,.35); padding:.14rem .55rem; border-radius:999px; font-size:.72rem; font-weight:700; letter-spacing:.04em; white-space:nowrap}
+  .tabs{background:rgba(6,31,20,.42); border:1px solid rgba(255,255,255,.14); box-shadow:0 10px 24px rgba(4,18,12,.25)}
+  .tab{color:#D9EADD}
+  .tab:hover{color:#ffffff}
+  .tab.on{background:#ffffff; color:#101613; box-shadow:0 4px 14px rgba(4,18,12,.28)}
+  .tab.on:hover{color:#101613}
+  .tab .n{background:#F59E0B; color:#231A04}
+  .bar-actions .btn.ghost{background:rgba(255,255,255,.08); color:#ffffff; border:1px solid rgba(255,255,255,.28); box-shadow:none}
+  .bar-actions .btn.ghost:hover{background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.42)}
+  .bar-actions .btn.dark{background:#ffffff; border-color:#ffffff; color:#101613}
+  .bar-actions .btn.dark:hover{background:#E3F4E8; border-color:#E3F4E8}
+  .wrap{background:#FBFCFB; border-radius:30px 30px 0 0; margin-top:-1.7rem; position:relative; z-index:5; box-shadow:0 -18px 44px rgba(4,18,12,.28); min-height:72vh}
+  @media (min-width:1024px){ .wrap{border-radius:30px; margin-bottom:2.5rem} }
+  .greet-title{font-weight:800; letter-spacing:-.03em}
+  .overview-card{background:#FDFDFD; border:1px solid #E4EAE4; border-radius:18px; box-shadow:0 4px 16px rgba(6,40,26,.04)}
+  .overview-card::after{width:26px; height:26px; border-radius:9px; top:.9rem; right:.9rem; background:radial-gradient(circle at center,#1F7B4B 3.5px,rgba(31,123,75,0) 4.5px),#E3F2E7}
+  .overview-card:hover{border-color:#BFE0CB; box-shadow:0 12px 32px rgba(6,40,26,.08)}
+  .overview-num{font-weight:800; letter-spacing:-.02em}
+  .card{background:#FDFDFD; border:1px solid #E4EAE4; border-radius:18px; box-shadow:0 4px 16px rgba(6,40,26,.04)}
+  .thumb{border-color:#E4EAE4}
+  .ord-thumb{background:linear-gradient(140deg,#E9F2EA,#DDE9DE); border-color:#E4EAE4}
+  .ord-mono{color:#7FA98C}
+  .btn{background:linear-gradient(180deg,#1F7B4B,#14532D); border-color:#14532D; box-shadow:0 8px 20px rgba(20,83,45,.22)}
+  .btn:hover{background:#1F7B4B; border-color:#1F7B4B}
+  .btn.ghost{background:#ffffff; color:var(--ink); border:1px solid #E4EAE4; box-shadow:none}
+  .btn.ghost:hover{background:#F0F3F0; border-color:#C9D6CB}
+  .search{background:#F0F3F0; border:1px solid transparent; border-radius:999px}
+  .search:focus{border-color:#1F7B4B; box-shadow:0 0 0 3px rgba(31,123,75,.15); background:#ffffff}
+  input:focus{border-color:#1F7B4B; box-shadow:0 0 0 3px rgba(31,123,75,.14)}
+  .status-sel{border-radius:12px}
+  .login-left{background:#FBFCFB}
+  .login-right{background:linear-gradient(155deg,#2E7D5C 0%,#154E35 54%,#0A2E1F 100%)}
+  .login-visual-frame{border:1px solid rgba(255,255,255,.35); box-shadow:0 22px 48px rgba(4,18,12,.35)}
+  #login-btn{box-shadow:0 10px 24px rgba(20,83,45,.25)}
+  .login-wrap :focus-visible{outline:2px solid #1F7B4B}
 </style>
 </head>
 <body>
@@ -325,6 +379,7 @@
   <header class="admin-bar-wrap">
     <div class="admin-bar">
       <div class="brand-lockup">
+        <img class="brand-coin" src="favicon-512.png" alt="">
         <span class="brand-name">Noor Maison</span>
         <span class="studio-tag">Studio</span>
       </div>
