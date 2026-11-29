@@ -311,6 +311,48 @@
   .overview-card:nth-child(2)::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312805C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/%3E%3C/svg%3E") center/15px 15px no-repeat,#E3F2E7}
   .overview-card:nth-child(3)::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312805C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cpath d='M3 6h18'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") center/15px 15px no-repeat,#E3F2E7}
   .overview-card:nth-child(4)::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312805C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E") center/15px 15px no-repeat,#E3F2E7}
+
+  /* ================================================================
+     CANOPY SHELL (2026-11-29): the reference panel's full anatomy —
+     green header panel (brand, pill nav, summary card with a ring
+     on her real counts, user row) over the white sheet (date pill,
+     bell, round +, eyebrow sections). The header scrolls away like
+     the reference; the sheet keeps its rounded overlap.
+     ================================================================ */
+  .admin-bar-wrap{position:static}
+  .admin-bar{padding-bottom:3.2rem}
+  .sum-card{order:4; width:100%; margin-top:14px; display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:20px; padding:14px 16px}
+  .sum-ring{position:relative; width:64px; height:64px; flex:none}
+  .sum-ring svg{width:64px; height:64px; transform:rotate(-90deg); display:block}
+  .sum-ring circle{fill:none; stroke-width:6}
+  .sum-ring .ring-bg{stroke:rgba(255,255,255,.18)}
+  .sum-ring .ring-fg{stroke:#7BE3A8; stroke-linecap:round; stroke-dasharray:163.4; stroke-dashoffset:163.4; transition:stroke-dashoffset .6s ease}
+  .sum-ring-n{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#ffffff; font-weight:800; font-size:.8rem}
+  .sum-big{margin:0; color:#ffffff; font-weight:800; font-size:1.02rem; letter-spacing:-.01em}
+  .sum-sub{margin:.18rem 0 0; color:#BFE7CE; font-size:.83rem}
+  .user-row{order:5; width:100%; margin-top:12px; display:flex; align-items:center; gap:9px; background:rgba(6,31,20,.35); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:10px 12px}
+  .u-avatar{width:38px; height:38px; flex:none; border-radius:50%; background:linear-gradient(140deg,#E3F2E7,#BFE7CE); color:#14532D; font-weight:800; font-size:1rem; display:flex; align-items:center; justify-content:center}
+  .u-id{display:flex; flex-direction:column; min-width:0; margin-right:auto}
+  .u-name{color:#ffffff; font-weight:700; font-size:.92rem; line-height:1.2}
+  .u-role{color:#BFE7CE; font-size:.72rem}
+  .user-row .u-pill{background:rgba(255,255,255,.10); color:#ffffff; border:1px solid rgba(255,255,255,.22); border-radius:999px; min-height:32px; padding:.3rem .68rem; font-size:.78rem; font-weight:600; box-shadow:none; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center}
+  .user-row .u-pill:hover{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.3)}
+  .user-row #signout{width:34px; height:34px; min-height:34px; flex:none; border-radius:50%; padding:0; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#ffffff; display:inline-flex; align-items:center; justify-content:center}
+  .user-row #signout svg{width:16px; height:16px}
+  .sheet-top{display:flex; align-items:center; gap:8px; margin:0 0 16px}
+  .date-pill{background:#F0F3F0; border:1px solid #E4EAE4; color:#66706A; border-radius:999px; padding:.34rem .72rem; font-size:.78rem; font-weight:600}
+  .sheet-top-sp{flex:1}
+  .icon-btn{position:relative; width:38px; height:38px; flex:none; border-radius:50%; background:#ffffff; border:1px solid #E4EAE4; color:#101613; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; font-family:inherit}
+  .icon-btn svg{width:18px; height:18px}
+  .bell-n{position:absolute; top:-4px; right:-4px; min-width:17px; height:17px; padding:0 4px; border-radius:999px; background:#E4572E; color:#ffffff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center}
+  .plus-btn{width:38px; height:38px; flex:none; border-radius:50%; border:none; background:linear-gradient(180deg,#1F7B4B,#14532D); color:#ffffff; font-size:22px; line-height:1; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 18px rgba(20,83,45,.28); font-family:inherit}
+  .kbd-hint{position:absolute; right:.65rem; top:50%; transform:translateY(-50%); background:#ffffff; border:1px solid #E4EAE4; border-radius:6px; padding:.08rem .38rem; font-size:.68rem; font-weight:600; color:#66706A; font-family:inherit; pointer-events:none}
+  .search{padding-right:3.2rem}
+  .sec-eyebrow{margin:0 0 .55rem; font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#12805C}
+
+  .user-row{gap:7px}
+  .u-role{white-space:nowrap}
+  .user-row .u-pill{padding:.3rem .55rem; font-size:.75rem}
 </style>
 </head>
 <body>
@@ -392,18 +434,39 @@
         <span class="studio-tag">Studio</span>
       </div>
       <nav class="tabs" aria-label="Studio sections">
-        <button class="tab on" data-tab="products" type="button">Pieces</button>
+        <button class="tab on" data-tab="home" type="button">Home</button>
+        <button class="tab" data-tab="products" type="button">Pieces</button>
         <button class="tab" data-tab="enquiries" type="button">Questions<span class="n hide" id="n-enq"></span></button>
         <button class="tab" data-tab="orders" type="button">Orders<span class="n hide" id="n-ord"></span></button>
       </nav>
-      <div class="bar-actions">
-        <a class="btn ghost small" href="./">View shop</a>
-        <button class="btn dark small" id="signout" type="button">Log out</button>
+      <div class="sum-card">
+        <div class="sum-ring" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="26"/><circle class="ring-fg" id="sum-ring-fg" cx="32" cy="32" r="26"/></svg>
+          <span class="sum-ring-n" id="sum-ring-n">&ndash;</span>
+        </div>
+        <div class="sum-txt">
+          <p class="sum-big" id="sum-big">Your shop at a glance</p>
+          <p class="sum-sub" id="sum-sub">Loading your pieces&hellip;</p>
+        </div>
+      </div>
+      <div class="user-row">
+        <span class="u-avatar" aria-hidden="true">S</span>
+        <span class="u-id"><span class="u-name">Saba</span><span class="u-role">Owner</span></span>
+        <a class="btn ghost small u-pill" href="./">View shop</a>
+        <button class="u-pill" id="user-pw" type="button">Password</button>
+        <button class="btn dark small" id="signout" type="button" aria-label="Log out" title="Log out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
+    <div class="sheet-top">
+      <span class="date-pill" id="date-pill"></span>
+      <span class="sheet-top-sp"></span>
+      <button class="icon-btn" id="bell-btn" type="button" aria-label="See new orders" title="New orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="bell-n hide" id="bell-n"></span></button>
+      <button class="plus-btn" id="plus-btn" type="button" aria-label="Add a new piece" title="Add a new piece">+</button>
+    </div>
+    <section id="tab-home">
     <div class="greet-block">
         <p class="ov-eyebrow" aria-hidden="true">● Overview</p>
       <h1 class="greet-title">Welcome back, Saba</h1>
@@ -436,12 +499,16 @@
       <button class="btn wide" id="pw-btn" type="button">Save my password</button>
     </div>
 
+    </section>
+
     <!-- PRODUCTS -->
-    <section id="tab-products">
+    <section id="tab-products" class="hide">
+      <p class="sec-eyebrow" aria-hidden="true">● Pieces</p>
       <div class="prod-toolbar">
         <div class="search-wrap">
           <svg aria-hidden="true" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><circle cx="112" cy="112" r="76"/><line x1="166" y1="166" x2="224" y2="224"/></svg>
           <input class="search" id="prod-search" type="search" placeholder="Search your pieces…">
+          <kbd class="kbd-hint" aria-hidden="true">⌘K</kbd>
         </div>
         <button class="btn" id="add-piece" type="button">+ Add a new piece</button>
       </div>
@@ -502,11 +569,13 @@
 
     <!-- ENQUIRIES -->
     <section id="tab-enquiries" class="hide">
+      <p class="sec-eyebrow" aria-hidden="true">● Questions</p>
       <div id="enq-list"></div>
     </section>
 
     <!-- ORDERS -->
     <section id="tab-orders" class="hide">
+      <p class="sec-eyebrow" aria-hidden="true">● Orders</p>
       <div id="ord-list"></div>
     </section>
   </main>
@@ -625,7 +694,7 @@ if (/error_code=otp_expired|error=access_denied/.test(NM_HASH)) {
   showMsg($('login-msg'), 'That email link is old or has expired. Please use the newest email we sent you. If you already set your password, just log in below.', false);
 }
 function nmShowPwCard(){
-  openTab('products');
+  openTab('home');
   $('pw-card').classList.remove('hide');
   $('pw-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
   setTimeout(function(){ $('pw-1').focus(); }, 350);
@@ -661,7 +730,7 @@ sb.auth.onAuthStateChange(function(_ev, session){
 document.querySelectorAll('.tab').forEach(function(tab){
   tab.addEventListener('click', function(){
     document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on', t === tab); });
-    ['products','enquiries','orders'].forEach(function(name){
+    ['home','products','enquiries','orders'].forEach(function(name){
       $('tab-' + name).classList.toggle('hide', name !== tab.dataset.tab);
     });
     $('tab-edit').classList.add('hide');
@@ -701,6 +770,15 @@ function renderCounts(){
   }
   $('n-enq').textContent = newE; $('n-enq').classList.toggle('hide', newE === 0);
   $('n-ord').textContent = newO; $('n-ord').classList.toggle('hide', newO === 0);
+  /* CANOPY SHELL: the header summary card and the bell read the
+     same real counts — pieces live, orders waiting, new questions */
+  var totalP = PRODUCTS.length;
+  var pct = totalP ? Math.round(live / totalP * 100) : 0;
+  if($('sum-big')) $('sum-big').textContent = live + (live === 1 ? ' piece' : ' pieces') + ' live on your website';
+  if($('sum-sub')) $('sum-sub').textContent = newO + (newO === 1 ? ' order' : ' orders') + ' waiting \u00b7 ' + newE + (newE === 1 ? ' new question' : ' new questions');
+  if($('sum-ring-fg')) $('sum-ring-fg').style.strokeDashoffset = String(163.4 * (1 - pct / 100));
+  if($('sum-ring-n')) $('sum-ring-n').textContent = pct + '%';
+  if($('bell-n')){ $('bell-n').textContent = newO; $('bell-n').classList.toggle('hide', newO === 0); }
 }
 
 /* ---------------- products list (dashboard cards) ----------------
@@ -976,6 +1054,27 @@ function renderOrders(){
     });
   });
 }
+</script>
+<script>
+/* CANOPY SHELL wiring (2026-11-29): date pill, bell to Orders,
+   round + to Add piece, the user-row Password pill, Cmd/Ctrl-K
+   focusing the Pieces search, and the + showing only where adding
+   a piece is the section's real action (Home and Pieces). */
+(function(){
+  var dp = document.getElementById('date-pill');
+  if(dp) dp.textContent = new Date().toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short' });
+  var bell = document.getElementById('bell-btn');
+  if(bell) bell.addEventListener('click', function(){ openTab('orders'); });
+  var plus = document.getElementById('plus-btn');
+  if(plus) plus.addEventListener('click', function(){ openTab('products'); openEdit(null); });
+  var upw = document.getElementById('user-pw');
+  if(upw) upw.addEventListener('click', nmShowPwCard);
+  function syncPlus(name){ if(plus) plus.style.display = (name === 'home' || name === 'products') ? '' : 'none'; }
+  document.querySelectorAll('.tab').forEach(function(t){ t.addEventListener('click', function(){ syncPlus(t.getAttribute('data-tab')); }); });
+  document.addEventListener('keydown', function(e){
+    if((e.metaKey || e.ctrlKey) && (e.key || '').toLowerCase() === 'k'){ e.preventDefault(); openTab('products'); var sf = document.getElementById('prod-search'); if(sf) sf.focus(); }
+  });
+})();
 </script>
 </body>
 </html>
