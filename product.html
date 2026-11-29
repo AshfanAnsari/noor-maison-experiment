@@ -1922,5 +1922,18 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 
+
+
+<script>
+/* VISIT COUNTER (2026-11-29): one row per page view in Saba's own
+   visits table — the Studio's Visitors card reads it. Anonymous
+   insert only; the table's rules let nobody read it back from the
+   shop. Fire-and-forget: a failed ping never slows the shop. */
+(function(){ try {
+  fetch('https://iysracetedbkjfpsizah.supabase.co/rest/v1/visits', { method:'POST', keepalive:true,
+    headers:{ apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', 'Content-Type':'application/json', Prefer:'return=minimal' },
+    body: JSON.stringify({ page: location.pathname }) }).catch(function(){});
+} catch(e){} })();
+</script>
 </body>
 </html>
