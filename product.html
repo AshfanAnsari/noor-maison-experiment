@@ -848,7 +848,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   function unesc(t){ return (t || '').replace(/&amp;/g, '&'); }
   function build(row){
     var e = { org: [], vids: row.videos || [], desc: unesc(row.description || ''),
-              finish: row.finish || '', stones: row.stones || '' };
+              finish: row.finish || '', stones: row.stones || '', more: (row.photos || []).slice(1) };
     if(row.stock === 0) e.oos = true;
     window.__nmExtra = {}; window.__nmExtra[id] = e;
     var host = document.querySelector('div[hidden][aria-hidden="true"]') || document.body;
@@ -1021,6 +1021,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   /* price row: NM_PAY.prices (the payment config) is the live source
      the day Saba's list arrives; a legacy data.price string still works */
   var payPrice = (window.NM_PAY && window.NM_PAY.prices && window.NM_PAY.prices[id]) || 0;
+  if(payPrice && typeof payPrice === 'object'){ payPrice = payPrice.price || 0; }
   if(payPrice || data.price){
     document.getElementById('pdPrice').textContent = payPrice ? ('\u20B9' + payPrice.toLocaleString('en-IN')) : data.price;
     if(data.mrp) document.getElementById('pdMrp').textContent = data.mrp;
@@ -1067,6 +1068,14 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   var first = document.createElement('img');
   first.src = catImg; first.alt = img.alt || name; first.fetchPriority = 'high';
   addSlide(first);
+  /* a studio-added piece's OTHER photos (2026-11-29 fix): the live
+     bootstrap carries them as data.more — the piece's own photos,
+     so no "original" tag */
+  (data.more || []).forEach(function(src){
+    var im = document.createElement('img');
+    im.src = src; im.alt = name; im.loading = 'lazy'; im.decoding = 'async';
+    addSlide(im);
+  });
   data.org.forEach(function(src){
     var im = document.createElement('img');
     im.src = src; im.alt = name + ' \u2014 Saba\u2019s original photo'; im.loading = 'lazy'; im.decoding = 'async';
