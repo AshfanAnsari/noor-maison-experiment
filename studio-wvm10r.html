@@ -244,6 +244,10 @@
   .done-line input{width:22px; height:22px; accent-color:var(--green)}
   .is-done{opacity:.58}
   a.tel{color:var(--green-text); font-weight:600; text-decoration:none}
+  /* view-on-website links (2026-11-29) */
+  .view-link{color:var(--green-text); font-weight:700; font-size:13.5px; text-decoration:none; display:inline-flex; align-items:center; gap:3px; padding:8px 2px}
+  .view-note{display:block; margin-top:6px; font-size:12.5px; color:var(--muted)}
+
   a.tel:hover{text-decoration:underline}
 </style>
 </head>
@@ -652,6 +656,12 @@ function seatEditForm(id){
     host.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
+/* "View on website" link for a piece (2026-11-29): the piece's own
+   live page on her domain, opening in a new tab. */
+function siteUrl(id){ return 'https://noormaisonbysaba.com/product?p=' + encodeURIComponent(id); }
+function viewLink(p){
+  return '<a class="view-link" href="' + siteUrl(p.id) + '" target="_blank" rel="noopener">View on website \u2197</a>';
+}
 function renderProducts(){
   parkEditForm();
   var q = ($('prod-search').value || '').toLowerCase();
@@ -671,7 +681,9 @@ function renderProducts(){
       + '<button class="btn ghost small" type="button" data-edit="' + esc(p.id) + '">Edit</button>'
       + '<button class="btn ghost small" type="button" data-hide="' + esc(p.id) + '">' + (p.is_active ? 'Hide' : 'Show') + '</button>'
       + '<button class="btn danger small" type="button" data-del="' + esc(p.id) + '">Delete</button>'
+      + viewLink(p)
       + '</div>'
+      + (p.is_active ? '' : '<span class="view-note">This piece is hidden \u2014 customers cannot see it yet.</span>')
       + '<div class="edit-host" data-host="' + esc(p.id) + '"></div></div>';
   }).join('') : '<div class="empty">No pieces found.</div>';
   $('prod-list').querySelectorAll('[data-edit]').forEach(function(btn){
@@ -798,6 +810,7 @@ $('f-upload').addEventListener('change', function(){
 
 $('edit-form').addEventListener('submit', function(ev){
   ev.preventDefault();
+  var justAdded = null;   // id of a piece created by THIS save (2026-11-29)
   var num = function(id){ var v = $(id).value.trim(); return v === '' ? null : Math.max(0, parseInt(v, 10) || 0); };
   var payload = {
     name: unesc($('f-name').value.trim()),
@@ -812,7 +825,18 @@ $('edit-form').addEventListener('submit', function(ev){
   var done = function(r){
     btn.disabled = false; btn.textContent = 'Save changes';
     if(r.error){ showMsg($('edit-msg'), 'Sorry, it could not be saved. Please try again.', false); return; }
-    showMsg($('edit-msg'), 'Saved. Your website is updated.', true);
+    if (justAdded) {
+      /* a brand-new piece: the success message carries its live link,
+         so she can check it on the website right away (2026-11-29) */
+      var em = $('edit-msg');
+      em.innerHTML = (payload.is_active ? 'Added \u2014 your website is updated. ' : 'Added \u2014 but this piece is hidden, so customers cannot see it yet. ')
+        + '<a class="view-link" href="' + siteUrl(justAdded) + '" target="_blank" rel="noopener">View it on your website \u2197</a>';
+      em.className = 'msg good';
+      openTab('products');   /* land back on the list: loadAll seats this
+         form inside the new card, message + link visible (2026-11-29) */
+    } else {
+      showMsg($('edit-msg'), 'Saved. Your website is updated.', true);
+    }
     loadAll();
   };
   if(editing){
@@ -821,7 +845,7 @@ $('edit-form').addEventListener('submit', function(ev){
     payload.id = 'piece-' + Date.now().toString(36);
     payload.sort = PRODUCTS.reduce(function(m, p){ return Math.max(m, p.sort || 0); }, 0) + 10;
     sb.from('products').insert(payload).then(function(r){
-      if(!r.error){ editing = Object.assign({}, payload); $('edit-title').textContent = 'Edit piece'; }
+      if(!r.error){ editing = Object.assign({}, payload); $('edit-title').textContent = 'Edit piece'; justAdded = payload.id; }
       done(r);
     });
   }
