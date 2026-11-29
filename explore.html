@@ -1421,8 +1421,19 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
           'necklace-sets': function(m){ return m.indexOf('Necklace Set') > -1; },
           'earrings':      function(m){ return m === 'Earrings'; }
         };
+        var fresh = [];
         rows.forEach(function(r){
           if(r.is_active === false || document.getElementById(r.id)) return;
+          fresh.push(r);
+        });
+        /* newest first (2026-11-29): a piece Saba just added sits at
+           the TOP of Explore, not the bottom — her studio ids carry
+           their creation time (piece-<base36 ms>); anything without
+           one keeps the catalogue order underneath. */
+        function pieceTime(r){ var m = /^piece-([0-9a-z]+)/.exec(r.id); return m ? parseInt(m[1], 36) : null; }
+        fresh.sort(function(a, b){ var ta = pieceTime(a), tb = pieceTime(b); if(ta != null && tb != null) return tb - ta; if(ta != null) return -1; if(tb != null) return 1; return 0; });
+        var built = [];
+        fresh.forEach(function(r){
           total++;
           var art = document.createElement('article');
           art.className = 'prod rv in'; art.id = r.id;
@@ -1438,9 +1449,10 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
           stockBadge(art, r);
           art.addEventListener('click', function(){ location.href = 'product?p=' + r.id; });
           if(slug && CATS[slug] && !CATS[slug](r.category || '')) art.style.display = 'none';
-          grid.appendChild(art);
+          built.push(art);
           if(window.NM_ARM_IMG) window.NM_ARM_IMG(im);
         });
+        if(built.length){ var frag = document.createDocumentFragment(); built.forEach(function(a){ frag.appendChild(a); }); grid.insertBefore(frag, grid.firstChild); }
         var note = document.querySelector('.sec-note');
         if(note) note.textContent = total + ' pieces';
       }

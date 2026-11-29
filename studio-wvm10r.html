@@ -662,12 +662,18 @@ function siteUrl(id){ return 'https://noormaisonbysaba.com/product?p=' + encodeU
 function viewLink(p){
   return '<a class="view-link" href="' + siteUrl(p.id) + '" target="_blank" rel="noopener">View on website \u2197</a>';
 }
+/* creation time of a studio-added piece: its id is 'piece-' +
+   base36 milliseconds (2026-11-29) */
+function pieceTime(p){ var m = /^piece-([0-9a-z]+)/.exec(p.id); return m ? parseInt(m[1], 36) : null; }
 function renderProducts(){
   parkEditForm();
   var q = ($('prod-search').value || '').toLowerCase();
   var list = PRODUCTS.filter(function(p){
     return !q || unesc(p.name).toLowerCase().indexOf(q) > -1 || (p.category || '').toLowerCase().indexOf(q) > -1;
   });
+  /* newest first (2026-11-29): her latest piece on top; the seeded
+     catalogue keeps its order underneath (stable sort). */
+  list.sort(function(a, b){ var ta = pieceTime(a), tb = pieceTime(b); if(ta != null && tb != null) return tb - ta; if(ta != null) return -1; if(tb != null) return 1; return 0; });
   $('prod-list').innerHTML = list.length ? list.map(function(p){
     return '<div class="card prod-card" data-card="' + esc(p.id) + '">'
       + '<div class="prod-head"><div class="prod-info">'
