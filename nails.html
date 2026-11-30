@@ -305,6 +305,13 @@
   .mq-seq i{font-style:normal;color:#a37f2c;padding:0 .9em}
   @keyframes mqScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion: reduce){ .mq-track{animation:none} }
+
+  /* NAIL PRICES (2026-11-30): the price row inside a nail card's
+     plate, same dress as Explore's .p-price. */
+  .prod .p-price{margin:2px 0 0}
+  .prod .p-price .p-now{font-weight:800;font-size:16px;color:var(--paper-ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .prod .p-price .p-mrp{color:var(--paper-mut);text-decoration:line-through;font-size:12.5px;white-space:nowrap}
+  .prod .p-price .p-off{color:#1a7f37;font-weight:700;font-size:12.5px;white-space:nowrap}
 </style>
 
 <style>
@@ -1040,6 +1047,35 @@
   fetch('https://iysracetedbkjfpsizah.supabase.co/rest/v1/visits', { method:'POST', keepalive:true,
     headers:{ apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', 'Content-Type':'application/json', Prefer:'return=minimal' },
     body: JSON.stringify({ page: location.pathname }) }).catch(function(){});
+} catch(e){} })();
+</script>
+
+<script>
+/* NAIL PRICES (2026-11-30): the nail sets are products-table rows
+   now (so Saba can price them in her Studio); this page reads their
+   prices live and stamps each card's plate — a price she edits in
+   the Studio shows here on the next load. Display only; a failed
+   read simply leaves the cards unpriced, like before. */
+(function(){ try {
+  fetch('https://iysracetedbkjfpsizah.supabase.co/rest/v1/products?select=id,price,mrp&category=eq.Nail%20Set',
+    { headers: { apikey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4' } })
+    .then(function(r){ return r.ok ? r.json() : []; })
+    .then(function(rows){
+      (rows || []).forEach(function(row){
+        if(row.price == null) return;
+        var card = document.getElementById(row.id);
+        var meta = card && card.querySelector('.meta');
+        if(!meta || meta.querySelector('.p-price')) return;
+        var p = document.createElement('p'); p.className = 'p-price';
+        var html = '<span class="p-now">₹' + Number(row.price).toLocaleString('en-IN') + '</span>';
+        if(row.mrp && row.mrp > row.price)
+          html += ' <span class="p-mrp">₹' + Number(row.mrp).toLocaleString('en-IN') + '</span>'
+                + ' <span class="p-off">' + Math.round((1 - row.price / row.mrp) * 100) + '% off</span>';
+        p.innerHTML = html;
+        meta.appendChild(p);
+      });
+    })
+    .catch(function(){});
 } catch(e){} })();
 </script>
 </body>

@@ -1679,6 +1679,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
         };
         rows.forEach(function(r){
           if(r.is_active === false || document.getElementById(r.id)) return;
+          if(r.category === 'Nail Set') return; /* nails live on the Nails page, never as Explore cards (2026-11-30) */
           total++;
           var art = document.createElement('article');
           art.className = 'prod rv in'; art.id = r.id;
