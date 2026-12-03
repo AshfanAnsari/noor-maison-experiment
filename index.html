@@ -1076,6 +1076,12 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   @keyframes acctRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
   @media (prefers-reduced-motion: reduce){#setSheet.open #acctBody>*{animation:none}}
 </style>
+
+<style>
+/* SEO FIXES 2026-12-03: the hero tagline is the page <h1> now — same words, same look (weight neutralised). */
+h1.tagline{font-weight:400}
+.cat-sub{max-width:560px;margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted)}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1207,7 +1213,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
     <div class="chrome-bottom">
       <div>
         <div class="wordmark">NOOR MAISON<span class="wm-sub">BY SABA</span></div>
-        <p class="tagline">Timeless elegance, made for you.</p>
+        <h1 class="tagline">Timeless elegance, made for you.</h1>
       </div>
       <div class="chrome-actions">
         <a class="pill ghost" href="explore">Explore</a>
@@ -1221,6 +1227,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
     <div class="cat-head rv">
       <div>
         <h2 class="cat-title">Categories</h2>
+        <p class="cat-sub">Noor Maison by Saba is a jewellery shop in Noorkhan Bazar, Hyderabad, selling Korean-imported, anti-tarnish jewellery and press-on nail sets — with free shipping on orders above ₹499.</p>
       </div>
       <div class="rail-btns">
         <button class="rail-btn" id="railPrev" aria-label="Previous categories">&#8592;</button>
@@ -2796,7 +2803,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
           var im = art.querySelector('img');
           im.src = (r.photos && r.photos[0]) || '';
           im.alt = unesc(r.name || '');
-          art.querySelector('h3').textContent = unesc(r.name || 'Piece');
+          var lk = document.createElement('a'); lk.href = 'product?p=' + r.id; lk.textContent = unesc(r.name || 'Piece'); art.querySelector('h3').appendChild(lk);
           if(r.price != null) art.querySelector('.meta').appendChild(priceRow(r));
           art.addEventListener('click', function(){ location.href = 'product?p=' + r.id; });
           if(slug && CATS[slug] && !CATS[slug](r.category || '')) art.style.display = 'none';
@@ -2821,6 +2828,23 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
             }
             rowEl.hidden = false;
           }
+        }
+        /* SEO (2026-12-03): give the Product schema its offers block
+           from the same row that fills the visible price, so the two
+           can never disagree; the node's url is this piece's own
+           address. Fixes the Search Console Product-snippets issue. */
+        if(cur.price != null){
+          try {
+            var ldn = document.getElementById('nm-product-ld');
+            var ldd = null;
+            if(ldn){ try { ldd = JSON.parse(ldn.textContent); } catch(e){} }
+            if(!ldd){ ldd = { '@context': 'https://schema.org', '@type': 'Product', name: unesc(cur.name || ''), description: unesc(cur.description || ''), brand: { '@type': 'Brand', name: 'Noor Maison by Saba' } }; }
+            ldd.url = 'https://noormaisonbysaba.com/product?p=' + pid;
+            ldd.offers = { '@type': 'Offer', url: ldd.url, priceCurrency: 'INR', price: cur.price,
+              availability: cur.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock' };
+            if(!ldn){ ldn = document.createElement('script'); ldn.type = 'application/ld+json'; ldn.id = 'nm-product-ld'; document.head.appendChild(ldn); }
+            ldn.textContent = JSON.stringify(ldd);
+          } catch(e){}
         }
         if(cur.stock === 0){
           ['pdOrder', 'pdOrderDesk'].forEach(function(bid){

@@ -1,0 +1,39 @@
+{
+  "@context": "https://schema.org",
+  "@type": "JewelryStore",
+  "@id": "https://noormaisonbysaba.com/#store",
+  "name": "Noor Maison by Saba",
+  "url": "https://noormaisonbysaba.com/",
+  "telephone": "+91-8686690764",
+  "email": "noormaisonbysaba@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "22-1-809, Noorkhan Bazar",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "500024",
+    "addressCountry": "IN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 17.37761,
+    "longitude": 78.48805
+  },
+  "sameAs": [
+    "https://www.instagram.com/noormaison_by_saba"
+  ],
+  "factsPage": "https://noormaisonbysaba.com/facts",
+  "pages": {
+    "home": "https://noormaisonbysaba.com/",
+    "catalogue": "https://noormaisonbysaba.com/explore",
+    "nails": "https://noormaisonbysaba.com/nails",
+    "privacy": "https://noormaisonbysaba.com/privacy",
+    "terms": "https://noormaisonbysaba.com/terms"
+  },
+  "markdownCopies": [
+    "https://noormaisonbysaba.com/home.md",
+    "https://noormaisonbysaba.com/explore.md",
+    "https://noormaisonbysaba.com/nails.md"
+  ],
+  "lastChecked": "2026-12-03"
+}

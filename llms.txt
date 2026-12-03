@@ -21,3 +21,8 @@
 - Home: https://noormaisonbysaba.com/
 - Full catalogue: https://noormaisonbysaba.com/explore
 - Press-on nails: https://noormaisonbysaba.com/nails
+
+## Machine-readable copies
+- Facts page (every key fact with source + date): https://noormaisonbysaba.com/facts
+- Entity map (JSON): https://noormaisonbysaba.com/entitymap.json
+- Markdown copies: https://noormaisonbysaba.com/home.md · https://noormaisonbysaba.com/explore.md · https://noormaisonbysaba.com/nails.md

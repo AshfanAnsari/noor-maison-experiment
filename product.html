@@ -508,6 +508,41 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   .acct-orow{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#262019;padding:5px 0}
   .acct-oid{color:rgba(58,42,18,.55);font-size:12.5px}
 </style>
+
+<script type="application/ld+json">
+/* SEO FIXES 2026-12-03: FAQPage schema generated FROM the visible
+   "Questions, answered" block on this page — identical words. */
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Noor Maison jewellery anti-tarnish?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Every piece at Noor Maison by Saba is Korean-imported and anti-tarnish, made to stay bright with everyday wear."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is Noor Maison by Saba?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The shop is at 22-1-809 Noorkhan Bazar, Hyderabad 500024, opposite JJ Textile Lane. You can also order any piece from this website and get it delivered to your home."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I order a piece?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open the piece you like, tap Order, and fill in your name, phone number and address. Saba confirms every order herself before anything is sent. Shipping is free on orders above ₹499."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1690,7 +1725,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
           var im = art.querySelector('img');
           im.src = (r.photos && r.photos[0]) || '';
           im.alt = unesc(r.name || '');
-          art.querySelector('h3').textContent = unesc(r.name || 'Piece');
+          var lk = document.createElement('a'); lk.href = 'product?p=' + r.id; lk.textContent = unesc(r.name || 'Piece'); art.querySelector('h3').appendChild(lk);
           if(r.price != null) art.querySelector('.meta').appendChild(priceRow(r));
           art.addEventListener('click', function(){ location.href = 'product?p=' + r.id; });
           if(slug && CATS[slug] && !CATS[slug](r.category || '')) art.style.display = 'none';
@@ -1715,6 +1750,23 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
             }
             rowEl.hidden = false;
           }
+        }
+        /* SEO (2026-12-03): give the Product schema its offers block
+           from the same row that fills the visible price, so the two
+           can never disagree; the node's url is this piece's own
+           address. Fixes the Search Console Product-snippets issue. */
+        if(cur.price != null){
+          try {
+            var ldn = document.getElementById('nm-product-ld');
+            var ldd = null;
+            if(ldn){ try { ldd = JSON.parse(ldn.textContent); } catch(e){} }
+            if(!ldd){ ldd = { '@context': 'https://schema.org', '@type': 'Product', name: unesc(cur.name || ''), description: unesc(cur.description || ''), brand: { '@type': 'Brand', name: 'Noor Maison by Saba' } }; }
+            ldd.url = 'https://noormaisonbysaba.com/product?p=' + pid;
+            ldd.offers = { '@type': 'Offer', url: ldd.url, priceCurrency: 'INR', price: cur.price,
+              availability: cur.stock === 0 ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock' };
+            if(!ldn){ ldn = document.createElement('script'); ldn.type = 'application/ld+json'; ldn.id = 'nm-product-ld'; document.head.appendChild(ldn); }
+            ldn.textContent = JSON.stringify(ldd);
+          } catch(e){}
         }
         if(cur.stock === 0){
           ['pdOrder', 'pdOrderDesk'].forEach(function(bid){
@@ -1762,7 +1814,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
 
 <script>/* nm-prod-ld: Product schema built from the record this page
    renders, so baked pieces and studio-added pieces both get it.
-   No price fields: none exist yet, and schema must not invent them. */
+   Offers are added by the live layer below when the piece has a price. */
 document.addEventListener('DOMContentLoaded', function(){
   try{
     var id = new URLSearchParams(location.search).get('p');
@@ -1778,6 +1830,16 @@ document.addEventListener('DOMContentLoaded', function(){
     if(src) ld.image = [new URL(src, location.href).href];
     var t = document.createElement('script');
     t.type = 'application/ld+json';
+    t.id = 'nm-product-ld';
+    /* SEO (2026-12-03): this piece's own canonical + description.
+       The bare /product canonical made every piece look like the
+       same page; the live layer adds the offers block when the
+       piece has a price. */
+    ld.url = 'https://noormaisonbysaba.com/product?p=' + id;
+    var cn = document.querySelector('link[rel="canonical"]');
+    if(cn) cn.href = ld.url;
+    var md = document.querySelector('meta[name="description"]');
+    if(md && PRODUCTS[id].desc) md.content = PRODUCTS[id].desc.replace(/\s+/g, ' ').slice(0, 160);
     t.textContent = JSON.stringify(ld);
     document.head.appendChild(t);
   }catch(e){}
