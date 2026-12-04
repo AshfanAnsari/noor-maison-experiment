@@ -1485,6 +1485,32 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
    (RLS) decide what it may do.
    ================================================================ */
 (function(){
+  /* GSC FIX (2026-12-04, WNC-10030322): every Offer carries the shop's
+     shipping zones + no-returns policy, matching the order form and the
+     visible delivery / returns copy. Zones are modelled by state group,
+     Zone 1 by its Hyderabad PIN range (the form itself is PIN-based).
+     Free shipping above \u20B9499 has no schema field \u2014 it lives in the
+     visible copy and the order form. */
+  var NM_SHIP = [
+    { '@type': 'OfferShippingDetails',
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN', addressRegion: 'Telangana', postalCode: '500001-502999' },
+      shippingRate: { '@type': 'MonetaryAmount', value: 39, currency: 'INR' },
+      deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 2, unitCode: 'DAY' } } },
+    { '@type': 'OfferShippingDetails',
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN', addressRegion: ['Telangana', 'Andhra Pradesh'] },
+      shippingRate: { '@type': 'MonetaryAmount', value: 49, currency: 'INR' },
+      deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: { '@type': 'QuantitativeValue', minValue: 2, maxValue: 4, unitCode: 'DAY' } } },
+    { '@type': 'OfferShippingDetails',
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN', addressRegion: ['Karnataka', 'Maharashtra', 'Tamil Nadu', 'Chhattisgarh', 'Odisha'] },
+      shippingRate: { '@type': 'MonetaryAmount', value: 55, currency: 'INR' },
+      deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: { '@type': 'QuantitativeValue', minValue: 3, maxValue: 5, unitCode: 'DAY' } } },
+    { '@type': 'OfferShippingDetails',
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+      shippingRate: { '@type': 'MonetaryAmount', value: 59, currency: 'INR' },
+      deliveryTime: { '@type': 'ShippingDeliveryTime', transitTime: { '@type': 'QuantitativeValue', minValue: 6, maxValue: 7, unitCode: 'DAY' } } }
+  ];
+  var NM_RET = { '@type': 'MerchantReturnPolicy', applicableCountry: 'IN', returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted' };
+
   var BASE = 'https://iysracetedbkjfpsizah.supabase.co/rest/v1/';
   var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4';
   function inr(n){ return '\u20B9' + Number(n).toLocaleString('en-IN'); }
@@ -1643,7 +1669,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
           if(price != null && !isNaN(price)){
             prod.offers = { '@type': 'Offer', price: price, priceCurrency: 'INR',
               availability: (r && r.stock != null && r.stock <= 0) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-              url: prod.url };
+              url: prod.url, shippingDetails: NM_SHIP, hasMerchantReturnPolicy: NM_RET };
           }
           items.push({ '@type': 'ListItem', position: items.length + 1, item: prod });
         });
