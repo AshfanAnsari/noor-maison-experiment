@@ -1405,6 +1405,15 @@ h1.tagline{font-weight:400}
     .foot2-l a{display:inline-block;padding:14px 6px;margin:-14px -6px}
   }
 </style>
+
+<style>
+  /* ===== Guide photo band fix (user: "the photo is half cut", 2026-12-04) =====
+     The band was a thin full-bleed strip over a tall portrait photo,
+     slicing the ring through its middle. Taller band, framed on the
+     ring at the Standard band's proven 42% position. */
+  .gd-photo img{height:300px;object-position:50% 42%}
+  @media (min-width:761px){ .gd-photo{width:100%;max-width:880px;margin:30px auto 6px;border-radius:6px} .gd-photo img{height:480px;object-position:50% 44%} }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
