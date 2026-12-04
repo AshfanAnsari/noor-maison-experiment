@@ -629,6 +629,45 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   .mrp-x,.p-mrp,.pd-mrp{width:max-content;max-width:100%}
   .sim-card .mrp-x,.sim-price .mrp-x{display:inline-block}
 </style>
+
+<style>
+  /* ===== Order sheet motion + total typography (2026-12-04) ===== */
+  .ord-sheet.moving .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .ord-total{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19.5px;letter-spacing:.01em;color:#7c5a1e}
+</style>
+
+<style>
+  /* ===== Order card redesign: Pinterest air (2026-12-04) =====
+     Soft, rounded, breathable: whitespace separates, hairlines
+     retire; the piece name and the total keep the serif. */
+  .ord-sheet .panel{border-radius:30px 30px 0 0;padding:16px 22px 20px}
+  .ord-sheet .grab{width:44px;height:5px;border-radius:99px;background:rgba(122,90,32,.32);margin:2px auto 14px}
+  .ord-head{border-bottom:none;padding-bottom:2px;margin-bottom:0;gap:15px}
+  .ord-head img{width:64px;height:64px;border-radius:18px}
+  .ord-head h3{font-size:25px;line-height:1.05}
+  .ord-cat{margin-top:5px;font-size:10px;letter-spacing:.2em;color:#96762f}
+  .ord-row{border-top:none;margin-top:0;padding:12px 0 0}
+  .ord-lab{font-size:10.5px;letter-spacing:.2em;color:#96762f}
+  .qty{gap:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);padding:5px;border-radius:999px}
+  .qty button{width:36px;height:36px;background:rgba(255,255,255,.88);border:none;box-shadow:0 2px 8px rgba(46,32,10,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .qty span{font-size:16px}
+  .ord-total{font-size:23px}
+  .ord-f{margin-top:15px;font-size:10.5px;letter-spacing:.18em;color:#96762f}
+  .ord-f input,.ord-f textarea{margin-top:8px;padding:15px 16px;border-radius:16px;font-size:16px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9)}
+  .ord-f input::placeholder,.ord-f textarea::placeholder{color:#a8926a}
+  #ordDelInfo{font-size:12.5px;color:#7c5a1e;margin-top:8px}
+  .ord-place{margin-top:18px;padding:16px 0;font-size:15px}
+</style>
+
+<style>
+  /* ===== Fake glass on the order sheet (2026-12-04): ZERO live
+     backdrop blur — tint + gradient edge + specular streak + base
+     thickness shading carry the glass look at no GPU cost. No
+     nested backdrop-filters inside the sheet either. ===== */
+  .ord-sheet .panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(168deg,rgba(255,253,247,.94),rgba(250,243,228,.91) 46%,rgba(243,231,205,.93));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 14px 22px -10px rgba(255,255,255,.6),inset 0 -18px 28px -12px rgba(122,90,32,.38),0 -18px 50px rgba(46,32,10,.28)}
+  .ord-sheet .ord-f input,.ord-sheet .ord-f textarea,.ord-sheet .qty button{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.ord-open .mq-track,body.ord-open .gp-track{animation-play-state:paused}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -2250,6 +2289,75 @@ document.addEventListener('DOMContentLoaded', function(){
     headers:{ apikey:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', Authorization:'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml5c3JhY2V0ZWRia2pmcHNpemFoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU3NzIzOTUsImV4cCI6MjExMTM0ODM5NX0._r5U_dDLzlI161_NYlrsNlLEdDKoI8i1exlBeHguHe4', 'Content-Type':'application/json', Prefer:'return=minimal' },
     body: JSON.stringify({ page: location.pathname }) }).catch(function(){});
 } catch(e){} })();
+</script>
+<script>
+// Order sheet motion: pull-down-to-dismiss + blur pauses while the
+// sheet moves (user, 2026-12-04). Drag = transform only, no layout
+// work per frame. While the sheet carries .moving, the panel's
+// backdrop blur is off (CSS), so opening, closing and dragging
+// never pay for a full-screen blur repaint; it returns at rest.
+(function () {
+  var sheet = document.getElementById('ordSheet');
+  if (!sheet) return;
+  var panel = sheet.querySelector('.panel');
+  if (!panel) return;
+  var grab = sheet.querySelector('.grab');
+  var moveTimer = 0;
+  function moving(ms) {
+    sheet.classList.add('moving');
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(function () { sheet.classList.remove('moving'); }, ms || 380);
+  }
+  if (window.MutationObserver) {
+    var wasOpen = sheet.classList.contains('open');
+    document.body.classList.toggle('ord-open', wasOpen);
+    new MutationObserver(function () {
+      var isOpen = sheet.classList.contains('open');
+      if (isOpen !== wasOpen) { wasOpen = isOpen; document.body.classList.toggle('ord-open', isOpen); moving(400); }
+    }).observe(sheet, { attributes: true, attributeFilter: ['class'] });
+  }
+  var startY = 0, dy = 0, dragging = false;
+  function onDown(e) {
+    if (e.target.closest('button, input, textarea, select, a')) return;
+    var r = panel.getBoundingClientRect();
+    if (e.clientY - r.top > 72) return; /* handle/header zone only */
+    dragging = true; dy = 0; startY = e.clientY;
+    panel.style.transition = 'none';
+    sheet.classList.add('moving');
+    try { panel.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    dy = Math.max(0, e.clientY - startY);
+    panel.style.transform = 'translateY(' + dy + 'px)';
+  }
+  function onUp() {
+    if (!dragging) return;
+    dragging = false;
+    panel.style.transition = 'transform .3s cubic-bezier(.32,.72,.24,1)';
+    if (dy > 110) {
+      panel.style.transform = 'translateY(105%)';
+      setTimeout(function () {
+        var c = sheet.querySelector('[data-close]');
+        if (c) c.click(); else sheet.classList.remove('open');
+        panel.style.transform = ''; panel.style.transition = '';
+      }, 290);
+    } else {
+      panel.style.transform = '';
+      setTimeout(function () { panel.style.transition = ''; }, 310);
+    }
+    moving(340);
+    dy = 0;
+  }
+  if (grab) { grab.style.touchAction = 'none'; grab.style.cursor = 'grab'; }
+  var head = sheet.querySelector('.ord-head');
+  if (head) head.style.touchAction = 'none';
+  panel.addEventListener('pointerdown', onDown);
+  panel.addEventListener('pointermove', onMove);
+  panel.addEventListener('pointerup', onUp);
+  panel.addEventListener('pointercancel', onUp);
+})();
+
 </script>
 </body>
 </html>

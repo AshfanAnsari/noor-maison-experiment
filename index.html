@@ -1603,6 +1603,65 @@ h1.tagline{font-weight:400}
   .mrp-x,.p-mrp,.pd-mrp{width:max-content;max-width:100%}
   .sim-card .mrp-x,.sim-price .mrp-x{display:inline-block}
 </style>
+
+<style>
+  /* ===== Order sheet motion + total typography (2026-12-04) ===== */
+  .ord-sheet.moving .panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .ord-total{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19.5px;letter-spacing:.01em;color:#7c5a1e}
+</style>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/GreatVibes-400-normal.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/CormorantGaramond-600-normal.woff2">
+
+
+<style>
+  /* ===== Guide arc carousel (2026-12-04): coverflow drum ===== */
+  .nm-guide{overflow-x:clip}
+  .gi-stage{position:relative;height:560px;margin:20px 0 0;perspective:1150px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+  .gi-stage.dragging{cursor:grabbing}
+  .gi-stage>*{position:absolute;left:50%;top:0;width:82%;height:560px;margin-top:0;transition:transform .55s cubic-bezier(.25,.8,.3,1),opacity .45s ease;will-change:transform;backface-visibility:hidden}
+  .gi-stage.dragging>*{transition:none}
+  .gi-stage .gi-tile h4{bottom:88px}
+  .gi-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+  .gi-dots{display:flex;gap:7px}
+  .gi-dot{width:8px;height:8px;border-radius:50%;border:1px solid #a37f2c;background:transparent;padding:0;cursor:pointer;transition:background .25s ease,transform .25s ease}
+  .gi-dot.on{background:#a37f2c;transform:scale(1.15)}
+  .gi-count{font-family:'Manrope',sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;color:#8a6420}
+  @media (min-width:900px){ .gi-stage{height:600px} .gi-stage>*{height:600px;width:54%} }
+</style>
+
+<style>
+  /* ===== Order card redesign: Pinterest air (2026-12-04) =====
+     Soft, rounded, breathable: whitespace separates, hairlines
+     retire; the piece name and the total keep the serif. */
+  .ord-sheet .panel{border-radius:30px 30px 0 0;padding:16px 22px 20px}
+  .ord-sheet .grab{width:44px;height:5px;border-radius:99px;background:rgba(122,90,32,.32);margin:2px auto 14px}
+  .ord-head{border-bottom:none;padding-bottom:2px;margin-bottom:0;gap:15px}
+  .ord-head img{width:64px;height:64px;border-radius:18px}
+  .ord-head h3{font-size:25px;line-height:1.05}
+  .ord-cat{margin-top:5px;font-size:10px;letter-spacing:.2em;color:#96762f}
+  .ord-row{border-top:none;margin-top:0;padding:12px 0 0}
+  .ord-lab{font-size:10.5px;letter-spacing:.2em;color:#96762f}
+  .qty{gap:12px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);padding:5px;border-radius:999px}
+  .qty button{width:36px;height:36px;background:rgba(255,255,255,.88);border:none;box-shadow:0 2px 8px rgba(46,32,10,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .qty span{font-size:16px}
+  .ord-total{font-size:23px}
+  .ord-f{margin-top:15px;font-size:10.5px;letter-spacing:.18em;color:#96762f}
+  .ord-f input,.ord-f textarea{margin-top:8px;padding:15px 16px;border-radius:16px;font-size:16px;background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.9)}
+  .ord-f input::placeholder,.ord-f textarea::placeholder{color:#a8926a}
+  #ordDelInfo{font-size:12.5px;color:#7c5a1e;margin-top:8px}
+  .ord-place{margin-top:18px;padding:16px 0;font-size:15px}
+</style>
+
+<style>
+  /* ===== Fake glass on the order sheet (2026-12-04): ZERO live
+     backdrop blur — tint + gradient edge + specular streak + base
+     thickness shading carry the glass look at no GPU cost. No
+     nested backdrop-filters inside the sheet either. ===== */
+  .ord-sheet .panel{backdrop-filter:none;-webkit-backdrop-filter:none;background:linear-gradient(168deg,rgba(255,253,247,.94),rgba(250,243,228,.91) 46%,rgba(243,231,205,.93));box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 14px 22px -10px rgba(255,255,255,.6),inset 0 -18px 28px -12px rgba(122,90,32,.38),0 -18px 50px rgba(46,32,10,.28)}
+  .ord-sheet .ord-f input,.ord-sheet .ord-f textarea,.ord-sheet .qty button{backdrop-filter:none;-webkit-backdrop-filter:none}
+  body.ord-open .mq-track,body.ord-open .gp-track{animation-play-state:paused}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1866,7 +1925,7 @@ h1.tagline{font-weight:400}
       <h2 class="gd-title">Made to Stay Gold</h2>
       <i class="gd-rule" aria-hidden="true"></i>
 
-      <article class="gi-card gi-def rv">
+      <div class="gi-stage" id="giStage"><article class="gi-card gi-def rv">
         <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring — sapphire clover ring in anti-tarnish gold"></figure>
         <div class="gi-onph"><span class="gi-ch">The finish</span><span class="gi-cl">A protective coating over the gold tone</span></div>
         <h3 class="gi-display">Anti-tarnish —<br>made to stay gold</h3>
@@ -1886,8 +1945,7 @@ h1.tagline{font-weight:400}
         <div class="gi-lab gi-lab-3"><span class="gi-ch">Perfume first, jewellery last</span><span class="gi-cl">Spray before it goes on, never after</span></div>
       </article>
 
-      <div class="gi-cmp rv">
-        <article class="gi-hero">
+      <article class="gi-hero">
           <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-gold-02.webp" alt="Round Pendant Set — gold plated pendant set on maroon velvet"></figure>
           <span class="gi-badge">Noor Maison</span>
           <div class="gi-hero-meta">
@@ -1898,7 +1956,7 @@ h1.tagline{font-weight:400}
             </div>
           </div>
         </article>
-        <div class="gi-side">
+        
           <article class="gi-tile"><figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/cmp-faded.webp" alt="Regular fashion plating, faded and dulled on plain cloth"></figure>
             <h4>Regular fashion plating</h4>
             <div class="gi-stats">
@@ -1912,9 +1970,8 @@ h1.tagline{font-weight:400}
             <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Lasts for generations</span></div>
             <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The highest price</span></div>
             </div>
-          </article>
-        </div>
-      </div>
+          </article></div>
+      <div class="gi-nav"><div class="gi-dots" id="giDots" role="tablist" aria-label="Guide slides"><button type="button" class="gi-dot on" data-i="0" aria-label="Slide 1"></button><button type="button" class="gi-dot" data-i="1" aria-label="Slide 2"></button><button type="button" class="gi-dot" data-i="2" aria-label="Slide 3"></button><button type="button" class="gi-dot" data-i="3" aria-label="Slide 4"></button><button type="button" class="gi-dot" data-i="4" aria-label="Slide 5"></button></div><span class="gi-count" id="giCount">1 / 5</span></div>
   </section>
   <section class="nm-love" aria-label="Customer love">
       <div class="lv-stage">
@@ -4000,6 +4057,126 @@ h1.tagline{font-weight:400}
   });
   rail.classList.add('gp-live');
 })();
+</script>
+<script>
+// Order sheet motion: pull-down-to-dismiss + blur pauses while the
+// sheet moves (user, 2026-12-04). Drag = transform only, no layout
+// work per frame. While the sheet carries .moving, the panel's
+// backdrop blur is off (CSS), so opening, closing and dragging
+// never pay for a full-screen blur repaint; it returns at rest.
+(function () {
+  var sheet = document.getElementById('ordSheet');
+  if (!sheet) return;
+  var panel = sheet.querySelector('.panel');
+  if (!panel) return;
+  var grab = sheet.querySelector('.grab');
+  var moveTimer = 0;
+  function moving(ms) {
+    sheet.classList.add('moving');
+    clearTimeout(moveTimer);
+    moveTimer = setTimeout(function () { sheet.classList.remove('moving'); }, ms || 380);
+  }
+  if (window.MutationObserver) {
+    var wasOpen = sheet.classList.contains('open');
+    document.body.classList.toggle('ord-open', wasOpen);
+    new MutationObserver(function () {
+      var isOpen = sheet.classList.contains('open');
+      if (isOpen !== wasOpen) { wasOpen = isOpen; document.body.classList.toggle('ord-open', isOpen); moving(400); }
+    }).observe(sheet, { attributes: true, attributeFilter: ['class'] });
+  }
+  var startY = 0, dy = 0, dragging = false;
+  function onDown(e) {
+    if (e.target.closest('button, input, textarea, select, a')) return;
+    var r = panel.getBoundingClientRect();
+    if (e.clientY - r.top > 72) return; /* handle/header zone only */
+    dragging = true; dy = 0; startY = e.clientY;
+    panel.style.transition = 'none';
+    sheet.classList.add('moving');
+    try { panel.setPointerCapture(e.pointerId); } catch (err) {}
+  }
+  function onMove(e) {
+    if (!dragging) return;
+    dy = Math.max(0, e.clientY - startY);
+    panel.style.transform = 'translateY(' + dy + 'px)';
+  }
+  function onUp() {
+    if (!dragging) return;
+    dragging = false;
+    panel.style.transition = 'transform .3s cubic-bezier(.32,.72,.24,1)';
+    if (dy > 110) {
+      panel.style.transform = 'translateY(105%)';
+      setTimeout(function () {
+        var c = sheet.querySelector('[data-close]');
+        if (c) c.click(); else sheet.classList.remove('open');
+        panel.style.transform = ''; panel.style.transition = '';
+      }, 290);
+    } else {
+      panel.style.transform = '';
+      setTimeout(function () { panel.style.transition = ''; }, 310);
+    }
+    moving(340);
+    dy = 0;
+  }
+  if (grab) { grab.style.touchAction = 'none'; grab.style.cursor = 'grab'; }
+  var head = sheet.querySelector('.ord-head');
+  if (head) head.style.touchAction = 'none';
+  panel.addEventListener('pointerdown', onDown);
+  panel.addEventListener('pointermove', onMove);
+  panel.addEventListener('pointerup', onUp);
+  panel.addEventListener('pointercancel', onUp);
+})();
+
+</script>
+
+
+<script>
+  /* Guide arc carousel driver (2026-12-04): drag rotates the drum,
+     tap centres a side card. Transform-only; transitions carry the
+     settle, disabled while dragging. */
+  (function () {
+    var stage = document.getElementById('giStage'); if (!stage) return;
+    var cards = Array.prototype.slice.call(stage.children);
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.gi-dot'));
+    var count = document.getElementById('giCount');
+    var cur = 0, dragging = false, startX = 0, startCur = 0, moved = 0, downCard = -1;
+    function render() {
+      cards.forEach(function (c, i) {
+        var o = i - cur, ao = Math.abs(o);
+        c.style.transform = 'translateX(' + (-50 + o * 80) + '%) translateZ(' + (-ao * 90) + 'px) rotateY(' + (-o * 30) + 'deg)';
+        c.style.zIndex = String(20 - Math.round(ao * 3));
+        c.style.opacity = ao > 2.3 ? '0' : String(1 - Math.max(0, ao - 1.5) * 0.6);
+        c.style.pointerEvents = ao > 2.3 ? 'none' : 'auto';
+      });
+      var idx = Math.max(0, Math.min(4, Math.round(cur)));
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === idx); });
+      if (count) count.textContent = (idx + 1) + ' / 5';
+    }
+    function go(i) { cur = Math.max(0, Math.min(4, i)); render(); }
+    stage.addEventListener('pointerdown', function (e) {
+      dragging = true; moved = 0; startX = e.clientX; startCur = cur;
+      downCard = cards.indexOf(e.target.closest ? e.target.closest('.gi-stage > *') : null);
+      if (downCard < 0) { var n = e.target; while (n && n.parentElement !== stage) n = n.parentElement; downCard = cards.indexOf(n); }
+      stage.classList.add('dragging');
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      moved = Math.max(moved, Math.abs(dx));
+      var w = cards[0].getBoundingClientRect().width || 300;
+      cur = Math.max(-0.35, Math.min(4.35, startCur - dx / (w * 0.80)));
+      render();
+    });
+    function up() {
+      if (!dragging) return;
+      dragging = false; stage.classList.remove('dragging');
+      if (moved < 8 && downCard >= 0) go(downCard); else go(Math.round(cur));
+    }
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(+d.getAttribute('data-i')); }); });
+    render();
+  })();
 </script>
 </body>
 </html>
