@@ -9,3 +9,20 @@ Noor Maison by Saba is a jewellery shop in Noorkhan Bazar, Hyderabad, Telangana,
 - Order: pick a piece, tap Order, fill in name, phone and address; Saba confirms every order; pay by UPI after she confirms.
 
 Pages: [Home](https://noormaisonbysaba.com/) · [Catalogue](https://noormaisonbysaba.com/explore) · [Press-on nails](https://noormaisonbysaba.com/nails) · [Facts](https://noormaisonbysaba.com/facts)
+
+## Questions, answered
+
+**How do I order?**
+Tap ORDER on any piece and fill in your name, WhatsApp number and address — or message Saba on Instagram. No account and no payment are needed to place an order.
+
+**When do I pay?**
+Only after Saba confirms your piece. She checks it herself, confirms your order, and then you pay by UPI. Every order gets an Order ID.
+
+**How long does delivery take?**
+Saba confirms the delivery time with your order before you pay, so you know before any money moves. Shipping is free on orders above ₹499.
+
+**What if my piece arrives damaged?**
+Message Saba on Instagram or call 86866 90764 — she will sort it out with you personally.
+
+**Is it really anti-tarnish? How do I keep it that way?**
+Yes — every piece carries an anti-tarnish finish that slows the darkening normal fashion jewellery picks up from air, sweat and perfume. Wipe it with a soft, dry cloth after wearing, store it dry and separate, and put perfume on before your jewellery, never after.

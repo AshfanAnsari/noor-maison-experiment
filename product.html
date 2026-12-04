@@ -1693,13 +1693,23 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
           total++;
           var nm = unesc(r.name);
           var h3 = card.querySelector('.meta h3');
-          if(h3 && nm && h3.textContent !== nm) h3.textContent = nm;
+          if(h3 && nm && h3.textContent !== nm){
+            /* 2026-12-04: card names are real links since the SEO pass —
+               write the new name into the <a>, never over it. */
+            var h3a = h3.querySelector('a');
+            if(h3a) h3a.textContent = nm; else h3.textContent = nm;
+          }
           var ph0 = r.photos && r.photos[0];
           var img = card.querySelector('.ph img');
           if(img && ph0 && /^http/.test(ph0) && img.getAttribute('src') !== ph0) img.src = ph0;
-          if(r.price != null && !card.querySelector('.p-price')){
-            var meta = card.querySelector('.meta'); if(meta) meta.appendChild(priceRow(r));
-          }
+          /* 2026-12-04: prices are baked into the served HTML now —
+             refresh the baked row from the live data (and drop it if
+             Saba clears the price) so the page can never go stale. */
+          var metaEl = card.querySelector('.meta');
+          var prow = card.querySelector('.p-price');
+          if(r.price != null && metaEl){
+            if(prow) prow.replaceWith(priceRow(r)); else metaEl.appendChild(priceRow(r));
+          } else if(prow && r.price == null){ prow.remove(); }
         });
         /* a piece Saba added in her studio has no baked card: build
            one in the same markup, wired the same way (whole card is
@@ -1734,6 +1744,42 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
         });
         var note = document.querySelector('.sec-note');
         if(note) note.textContent = total + ' pieces';
+      }
+
+      /* ItemList schema (SuperSEO audit, 2026-12-04): mirrors the cards
+         actually on this page — name and price read from the card itself
+         (on Explore the live layer has just refreshed them from Saba's
+         database; on the frozen home page they are the baked prices), so
+         the schema can never disagree with what the shopper sees. */
+      if(!document.getElementById('pdPrice') && !document.getElementById('nm-itemlist')){
+        var items = [];
+        document.querySelectorAll('.prod[id]').forEach(function(card){
+          if(card.style.display === 'none') return;
+          var r = byId[card.id];
+          if(r && r.is_active === false) return;
+          var h3El = card.querySelector('.meta h3');
+          var nmT = h3El ? h3El.textContent.trim() : (r ? unesc(r.name) : '');
+          if(!nmT) return;
+          var prod = { '@type': 'Product', name: nmT,
+            url: 'https://noormaisonbysaba.com/product?p=' + card.id };
+          var cim = card.querySelector('.ph img');
+          if(cim && cim.src) prod.image = cim.src;
+          var pEl = card.querySelector('.p-price .p-now');
+          var price = pEl ? parseInt(pEl.textContent.replace(/[^0-9]/g, ''), 10)
+                          : (r && r.price != null ? r.price : null);
+          if(price != null && !isNaN(price)){
+            prod.offers = { '@type': 'Offer', price: price, priceCurrency: 'INR',
+              availability: (r && r.stock != null && r.stock <= 0) ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+              url: prod.url };
+          }
+          items.push({ '@type': 'ListItem', position: items.length + 1, item: prod });
+        });
+        if(items.length){
+          var ild = document.createElement('script');
+          ild.type = 'application/ld+json'; ild.id = 'nm-itemlist';
+          ild.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: items });
+          document.head.appendChild(ild);
+        }
       }
 
       /* ---------- Product page: price, stock, similars ---------- */
