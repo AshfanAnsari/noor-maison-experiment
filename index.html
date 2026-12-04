@@ -1244,6 +1244,27 @@ h1.tagline{font-weight:400}
     .faq2-in{padding-bottom:110px} /* the last rows always scroll clear of the Talk to Saba pill */
   }
 </style>
+
+<style>
+  /* ===== Ground swap: hero takes the deep bronze, Best Sellers goes
+     white (user order, 2026-12-04) =====
+     Best Sellers never had a painted ground of its own — it shows the
+     page's deep bronze body gradient. The hero stage now carries that
+     deep bronze (the site's bronze stops, in the hero's own radial),
+     with its chrome flipped to the cream treatment; Best Sellers is
+     painted white full-bleed and its title goes dark ink. Tiles, card
+     labels and every other section are untouched. */
+  .stage{background:radial-gradient(120% 90% at 50% 0%, #54401e 0%, #33240e 58%)}
+  .stage .wordmark{color:#f0dcae}
+  .stage .wordmark .wm-sub{color:rgba(240,220,174,.66)}
+  .stage .tagline{color:var(--ink)}
+  .stage .tagline-sub{color:rgba(240,220,174,.72)}
+  .stage .pill.ghost{background:rgba(20,19,17,.35);color:var(--ink);border-color:rgba(242,239,233,.42)}
+  .stage .icon-btn{background:rgba(20,19,17,.35);border-color:rgba(242,239,233,.35);color:var(--ink)}
+  #best-sellers{position:relative;z-index:0}
+  #best-sellers::before{content:"";position:absolute;inset:0;width:100vw;left:50%;transform:translateX(-50%);background:#ffffff;z-index:-1}
+  #best-sellers .bs-title{color:#1c1710}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
