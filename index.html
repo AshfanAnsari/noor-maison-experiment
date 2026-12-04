@@ -1265,6 +1265,45 @@ h1.tagline{font-weight:400}
   #best-sellers::before{content:"";position:absolute;inset:0;width:100vw;left:50%;transform:translateX(-50%);background:#ffffff;z-index:-1}
   #best-sellers .bs-title{color:#1c1710}
 </style>
+
+<style>
+  /* ===== Customer love as a photo stage (user order, 2026-12-04;
+     reference: Dufour Collaborative's "Our Productions") =====
+     One full-bleed photo per review. Switching crossfades the photo
+     (1s) while it drifts in scale; the active review stands full
+     cream with a gold arrow, the others dim to a single line.
+     Replaces this morning's bronze rail (same words, same facts). */
+  .nm-love{margin:0;padding:0;background:#241806}
+  .lv-stage{position:relative;overflow:hidden;min-height:640px;display:flex}
+  .lv-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.02);transition:opacity 1s ease,transform 7s ease;pointer-events:none}
+  .lv-photo.on{opacity:1;transform:scale(1.09)}
+  .lv-scrim{position:absolute;inset:0;background:linear-gradient(180deg, rgba(24,16,4,.55) 0%, rgba(24,16,4,.42) 34%, rgba(24,16,4,.62) 62%, rgba(24,16,4,.9) 100%);pointer-events:none}
+  .lv-ui{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:34px 22px 96px;display:flex;flex-direction:column}
+  .lv-mark{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-height:.6;color:#d8b25a;height:30px}
+  .nm-love h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:#f7efdb;margin:0 0 12px}
+  .lv-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid rgba(247,239,219,.45);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;color:rgba(247,239,219,.92);margin:0 0 8px;background:rgba(24,16,4,.25)}
+  .lv-chip svg{width:15px;height:15px;color:#d8b25a;flex:0 0 auto}
+  .lv-list{margin-top:auto;display:flex;flex-direction:column}
+  .lv-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(247,239,219,.22);padding:16px 0 14px;cursor:pointer;color:#f7efdb}
+  .lv-row:first-child{border-top:none}
+  .lv-arr{font-size:20px;line-height:1.3;color:#d8b25a;opacity:0;transform:translateX(-8px);transition:opacity .45s ease,transform .45s ease;flex:0 0 auto;width:22px}
+  .lv-row.on .lv-arr{opacity:1;transform:none}
+  .lv-main{display:block;min-width:0}
+  .lv-quote{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:16.5px;line-height:1.4;color:rgba(247,239,219,.5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 12px rgba(0,0,0,.45);transition:color .5s ease,font-size .5s ease}
+  .lv-row:not(.on) .lv-quote .lv-line{display:none}
+  .lv-row:not(.on) .lv-quote .lv-line:first-child{display:block;overflow:hidden;text-overflow:ellipsis}
+  .lv-quote .lv-line{display:block}
+  .lv-row.on .lv-quote{font-size:21.5px;line-height:1.45;color:#fdf9ee;white-space:normal;overflow:visible}
+  .lv-who{display:block;margin-top:8px;font-family:'Manrope',sans-serif;font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,239,219,.5);transition:color .5s ease}
+  .lv-row.on .lv-who{color:#d8b25a}
+  .lv-who::before{content:none}
+  .lv-what{display:block;margin-top:3px;font-family:'Manrope',sans-serif;font-size:12px;color:rgba(247,239,219,.55)}
+  .lv-row:not(.on) .lv-what{display:none}
+  @media (min-width:761px){
+    .lv-stage{min-height:600px}
+    .lv-row.on .lv-quote{font-size:24px}
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1601,29 +1640,41 @@ h1.tagline{font-weight:400}
       </div>
   </section>
   <section class="nm-love" aria-label="Customer love">
-      <div class="lv-in">
-      <span class="lv-mark" aria-hidden="true">&ldquo;</span>
-      <h2>Customer love</h2>
-      <p class="lv-chip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>Real words from real orders — from her Instagram highlights</p>
-      <div class="lv-rail">
-      <div class="lv-card feat">
-        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
-        <p class="lv-quote"><span class="lv-line">I received the order</span><span class="lv-line">Beautiful Saba</span><span class="lv-line">I loved it</span><span class="lv-line">Inn sha Allah your business will go far in terms of achievements 🤲🏻</span></p>
-        <p class="lv-who">Her first customer</p>
-      </div>
-      <div class="lv-card tilt">
-        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
-        <p class="lv-quote">Hi Saba, I have received the order, amazing quality of bracelet nd beautiful necklace and earings, I reely loved it🥰 will buy more soon</p>
-        <p class="lv-who">A happy customer</p>
-        <p class="lv-what">Bracelet, necklace &amp; earrings order</p>
-      </div>
-      <div class="lv-card">
-        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
-        <p class="lv-quote">Hello, order receive ho chuka hai, pendant bohat achi hai, may god bless you with lot of success</p>
-        <p class="lv-who">A happy customer</p>
-        <p class="lv-what">Pendant order</p>
-      </div>
-      </div>
+      <div class="lv-stage">
+        <img class="lv-photo on" src="assets-stock/site-06.webp" alt="" aria-hidden="true">
+        <img class="lv-photo" src="assets-stock/site-08.webp" alt="" aria-hidden="true" loading="lazy">
+        <img class="lv-photo" src="assets-stock/arc-pendant.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="lv-scrim" aria-hidden="true"></div>
+        <div class="lv-ui">
+          <span class="lv-mark" aria-hidden="true">&ldquo;</span>
+          <h2>Customer love</h2>
+          <p class="lv-chip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>Real words from real orders — from her Instagram highlights</p>
+          <div class="lv-list">
+            <button type="button" class="lv-row on" aria-current="true">
+              <span class="lv-arr" aria-hidden="true">&rarr;</span>
+              <span class="lv-main">
+                <span class="lv-quote"><span class="lv-line">I received the order</span><span class="lv-line">Beautiful Saba</span><span class="lv-line">I loved it</span><span class="lv-line">Inn sha Allah your business will go far in terms of achievements 🤲🏻</span></span>
+                <span class="lv-who">Her first customer</span>
+              </span>
+            </button>
+            <button type="button" class="lv-row">
+              <span class="lv-arr" aria-hidden="true">&rarr;</span>
+              <span class="lv-main">
+                <span class="lv-quote">Hi Saba, I have received the order, amazing quality of bracelet nd beautiful necklace and earings, I reely loved it🥰 will buy more soon</span>
+                <span class="lv-who">A happy customer</span>
+                <span class="lv-what">Bracelet, necklace &amp; earrings order</span>
+              </span>
+            </button>
+            <button type="button" class="lv-row">
+              <span class="lv-arr" aria-hidden="true">&rarr;</span>
+              <span class="lv-main">
+                <span class="lv-quote">Hello, order receive ho chuka hai, pendant bohat achi hai, may god bless you with lot of success</span>
+                <span class="lv-who">A happy customer</span>
+                <span class="lv-what">Pendant order</span>
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
   </section>
   
@@ -3573,6 +3624,43 @@ h1.tagline{font-weight:400}
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+})();
+</script>
+
+<script>
+/* Customer love photo stage (2026-12-04): tapping a review makes it
+   active and crossfades its photo in; the stage auto-advances while
+   it is on screen and pauses after a manual tap. Reduced motion:
+   no auto-advance. */
+(function(){
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.lv-row'));
+  var photos = Array.prototype.slice.call(document.querySelectorAll('.lv-photo'));
+  if(!rows.length || rows.length !== photos.length) return;
+  var cur = 0, timer = null, holdUntil = 0;
+  function go(n){
+    if(n === cur) return;
+    rows[cur].classList.remove('on'); rows[cur].removeAttribute('aria-current');
+    photos[cur].classList.remove('on');
+    cur = n;
+    rows[cur].classList.add('on'); rows[cur].setAttribute('aria-current', 'true');
+    photos[cur].classList.add('on');
+  }
+  rows.forEach(function(r, i){
+    r.addEventListener('click', function(){ go(i); holdUntil = Date.now() + 12000; });
+  });
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduced || !('IntersectionObserver' in window)) return;
+  var stage = document.querySelector('.lv-stage');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        if(!timer){ timer = setInterval(function(){ if(Date.now() > holdUntil) go((cur + 1) % rows.length); }, 5500); }
+      } else {
+        if(timer){ clearInterval(timer); timer = null; }
+      }
+    });
+  }, { threshold: .35 });
+  io.observe(stage);
 })();
 </script>
 </body>
