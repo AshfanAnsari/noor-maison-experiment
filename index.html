@@ -1455,24 +1455,28 @@ h1.tagline{font-weight:400}
   .gi-def .gi-photo{height:290px}
   .gi-def .gi-photo img{object-position:50% 42%}
   .gi-display{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:41px;line-height:.98;letter-spacing:-.01em;color:#fdf6e3;text-shadow:0 2px 22px rgba(24,14,2,.55);margin:-96px 20px 0;position:relative;z-index:2}
+  .gi-onph{position:absolute;top:16px;left:18px;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:55%}
+  .gi-onph .gi-ch{color:#e8c97a}
+  .gi-onph .gi-cl{color:#fdf6e3}
   .gi-calls{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:18px 20px 4px}
   .gi-call{display:flex;flex-direction:column;gap:2px}
-  .gi-call:last-child{grid-column:1/-1}
+  .gi-call:last-child{grid-column:auto}
   .gi-ch{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6420}
   .gi-cl{font-size:13px;line-height:1.45;color:#43300f;font-weight:600}
   .gi-fine{margin:14px 20px 0;padding:12px 0 18px;border-top:1px solid rgba(67,48,15,.18);font-size:11.5px;line-height:1.55;color:rgba(67,48,15,.72)}
-  .gi-ritual .gi-photo{height:350px}
-  .gi-card .gi-card-t{position:absolute;top:16px;left:20px;z-index:3;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:27px;color:#fdf6e3;text-shadow:0 1px 14px rgba(20,12,2,.45);margin:0}
-  .gi-chip{position:absolute;z-index:3;background:rgba(38,26,8,.85);border:1px solid rgba(232,201,122,.35);border-radius:12px;padding:8px 11px;display:flex;flex-direction:column;gap:1px;max-width:62%}
-  .gi-chip .gi-ch{color:#e8c97a}
-  .gi-chip .gi-cl{color:#fdf6e3;font-size:12px}
-  .gi-chip-1{top:58px;left:14px}
-  .gi-chip-2{top:150px;right:14px}
-  .gi-chip-3{bottom:16px;left:14px}
+  .gi-ritual .gi-photo{height:460px}
+  .gi-ritual .gi-photo img{object-position:50% 40%}
+  .gi-card .gi-card-t{position:absolute;top:14px;right:16px;z-index:3;font-family:'Manrope',sans-serif;font-weight:800;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#8a6420;margin:0}
+  .gi-lab{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;max-width:56%}
+  .gi-lab .gi-ch{color:#8a6420}
+  .gi-lab .gi-cl{color:#43300f;font-size:12.5px}
+  .gi-lab-1{top:16px;left:16px}
+  .gi-lab-2{top:172px;right:16px;text-align:left}
+  .gi-lab-3{bottom:16px;left:16px}
   .gi-cmp{margin-top:26px;text-align:left}
   .gi-hero{position:relative;border-radius:22px;overflow:hidden;background:#43300f}
   .gi-hero .gi-photo{height:250px}
-  .gi-badge{position:absolute;top:14px;left:14px;z-index:3;background:#e8c97a;color:#43300f;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .gi-badge{position:absolute;top:14px;left:16px;z-index:3;color:#e8c97a;font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;text-shadow:0 1px 10px rgba(20,12,2,.5)}
   .gi-hero-meta{padding:16px 20px 20px}
   .gi-hero h4{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:25px;color:#f5e7c6;margin:0 0 12px}
   .gi-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -1486,10 +1490,10 @@ h1.tagline{font-weight:400}
   @media (min-width:761px){
     .gi-def .gi-photo{height:400px}
     .gi-display{font-size:58px;margin:-128px 34px 0}
-    .gi-calls{grid-template-columns:1fr 1fr 1fr;padding:22px 34px 6px}
+    .gi-calls{grid-template-columns:1fr 1fr;padding:22px 34px 6px}
     .gi-call:last-child{grid-column:auto}
     .gi-fine{margin:16px 34px 0;padding-bottom:22px}
-    .gi-ritual .gi-photo{height:430px}
+    .gi-ritual .gi-photo{height:520px}
     .gi-cmp{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
     .gi-hero .gi-photo{height:300px}
     .gi-side{grid-template-columns:1fr;margin-top:0}
@@ -1780,9 +1784,10 @@ h1.tagline{font-weight:400}
 
       <article class="gi-card gi-def rv">
         <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring — sapphire clover ring in anti-tarnish gold"></figure>
+        <div class="gi-onph"><span class="gi-ch">The finish</span><span class="gi-cl">A protective coating over the gold tone</span></div>
         <h3 class="gi-display">Anti-tarnish —<br>made to stay gold</h3>
         <div class="gi-calls">
-          <div class="gi-call"><span class="gi-ch">The finish</span><span class="gi-cl">A protective coating over the gold tone</span></div>
+          
           <div class="gi-call"><span class="gi-ch">Slows the darkening</span><span class="gi-cl">From air, sweat and perfume</span></div>
           <div class="gi-call"><span class="gi-ch">Everyday wear</span><span class="gi-cl">The gold tone stays bright, worn daily</span></div>
         </div>
@@ -1790,11 +1795,11 @@ h1.tagline{font-weight:400}
       </article>
 
       <article class="gi-card gi-ritual rv">
-        <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-03.webp" alt="Gulposh Pendant Set — floral pendant set with multicolour stones"></figure>
+        <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/ritual-flatlay.webp" alt="Gulposh Pendant Set laid flat on cream silk beside a folded care cloth"></figure>
         <h3 class="gi-card-t">The ritual</h3>
-        <div class="gi-chip gi-chip-1"><span class="gi-ch">Wipe after wear</span><span class="gi-cl">A soft, dry cloth, every time</span></div>
-        <div class="gi-chip gi-chip-2"><span class="gi-ch">Store dry, kept separate</span><span class="gi-cl">Away from other pieces</span></div>
-        <div class="gi-chip gi-chip-3"><span class="gi-ch">Perfume first, jewellery last</span><span class="gi-cl">Spray before it goes on, never after</span></div>
+        <div class="gi-lab gi-lab-1"><span class="gi-ch">Wipe after wear</span><span class="gi-cl">A soft, dry cloth, every time</span></div>
+        <div class="gi-lab gi-lab-2"><span class="gi-ch">Store dry, kept separate</span><span class="gi-cl">Away from other pieces</span></div>
+        <div class="gi-lab gi-lab-3"><span class="gi-ch">Perfume first, jewellery last</span><span class="gi-cl">Spray before it goes on, never after</span></div>
       </article>
 
       <div class="gi-cmp rv">
