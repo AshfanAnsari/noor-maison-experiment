@@ -1139,6 +1139,75 @@ h1.tagline{font-weight:400}
     .cat-points li{width:100px}
   }
 </style>
+
+<style>
+  /* ===== Guide + Customer love, redesigned (user design order, 2026-12-04) =====
+     The guide becomes editorial chapters with a photo band and three
+     comparison cards; Customer love moves onto a deep bronze ground
+     as a snap-scroll rail. All words and facts unchanged. */
+  .gd-eyebrow{font-family:'Manrope',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a6420;margin:6px 0 8px}
+  .gd-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(38px,9vw,54px);line-height:1.02;color:#3a2a12;margin:0}
+  .gd-rule{display:block;height:1px;background:linear-gradient(90deg, rgba(176,141,87,.85), rgba(176,141,87,.15));margin:16px 0 8px;transform:scaleX(0);transform-origin:left center;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .15s}
+  .gd-rule.in{transform:scaleX(1)}
+  .gd-ch{display:flex;gap:16px;margin-top:26px}
+  .gd-num{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:58px;line-height:.9;color:rgba(176,141,87,.38);flex:0 0 auto}
+  .gd-body{max-width:56ch}
+  .gd-body h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:26px;color:#3a2a12;margin:2px 0 8px}
+  .gd-body p{font-size:14.5px;line-height:1.65;color:rgba(58,42,18,.82);margin:0}
+  .gd-steps{list-style:none;margin:4px 0 0;padding:0}
+  .gd-steps li{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid rgba(176,141,87,.35)}
+  .gd-steps li:first-child{border-top:none;padding-top:2px}
+  .gd-steps .gd-sn{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;color:#b08d57;flex:0 0 auto}
+  .gd-steps p{margin:0}
+  .gd-steps strong{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:18px;color:#3a2a12;margin-right:6px}
+  .gd-photo{margin:30px 0 6px;width:100vw;margin-left:calc(50% - 50vw);position:relative;overflow:hidden}
+  .gd-photo img{width:100%;height:250px;object-fit:cover;display:block}
+  .gd-photo figcaption{position:absolute;left:22px;bottom:14px;z-index:2;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:21px;color:#fdf9ee;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+  .gd-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top, rgba(20,14,4,.45), rgba(20,14,4,0))}
+  .gd-cmp-h{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:24px;color:#3a2a12;margin:22px 0 12px}
+  .gd-cards{display:grid;gap:12px;margin-bottom:10px}
+  .gd-card{background:#fffdf7;border:1px solid rgba(58,42,18,.14);border-radius:18px;padding:20px}
+  .gd-card h4{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:22px;color:#3a2a12;margin:0 0 10px}
+  .gd-card .gd-row{display:flex;gap:12px;padding:7px 0;border-top:1px solid rgba(58,42,18,.1)}
+  .gd-lab{flex:0 0 108px;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#b08d57;padding-top:3px}
+  .gd-val{font-size:13.5px;line-height:1.5;color:rgba(58,42,18,.85)}
+  .gd-card.hero{background:#43300f;border-color:#43300f;padding:24px 20px;position:relative}
+  .gd-card.hero h4{color:#f7efdb}
+  .gd-card.hero .gd-val{color:rgba(247,239,219,.88)}
+  .gd-card.hero .gd-row{border-top-color:rgba(247,239,219,.16)}
+  .gd-badge{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#43300f;background:linear-gradient(120deg,#e8c97a,#c9a24b);border-radius:999px;padding:5px 10px;margin-bottom:12px}
+  @media (min-width:761px){
+    .gd-cards{grid-template-columns:1fr 1fr 1fr;align-items:start}
+    .gd-card.hero{padding:28px 20px}
+    .gd-photo img{height:320px}
+  }
+  /* Customer love on deep bronze */
+  .nm-love{max-width:none;margin:26px 0 0;padding:40px 0 52px;background:#43300f}
+  .lv-in{max-width:760px;margin:0 auto;padding:0 22px}
+  .lv-mark{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:64px;line-height:.6;color:#d8b25a;height:34px}
+  .nm-love h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:#f7efdb;margin:0 0 12px}
+  .lv-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(247,239,219,.45);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;color:rgba(247,239,219,.92);margin:0 0 20px}
+  .lv-chip svg{width:15px;height:15px;color:#d8b25a;flex:0 0 auto}
+  .lv-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:none}
+  .lv-rail::-webkit-scrollbar{display:none}
+  .lv-card{flex:0 0 82%;scroll-snap-align:start;background:#fffdf7;border-radius:18px;padding:20px 18px 16px;margin:0;--tilt:0deg;opacity:0;transform:rotate(var(--tilt)) translateY(12px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
+  .lv-rail.in .lv-card{opacity:1;transform:rotate(var(--tilt)) translateY(0)}
+  .lv-rail.in .lv-card:nth-child(2){transition-delay:.09s}
+  .lv-rail.in .lv-card:nth-child(3){transition-delay:.18s}
+  .lv-card.tilt{--tilt:-1deg;box-shadow:inset 0 0 0 1px rgba(216,178,90,.85), 0 16px 32px rgba(0,0,0,.28)}
+  .lv-glyph{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;line-height:.8;color:#b08d57;height:18px}
+  .lv-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:19.5px;line-height:1.45;color:#3a2a12;margin:0}
+  .lv-card.feat .lv-quote{font-size:22px}
+  .lv-who{margin:14px 0 0;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(58,42,18,.62)}
+  .lv-who::before{content:"";display:block;width:24px;height:1px;background:#b08d57;margin-bottom:9px}
+  .lv-what{font-size:12.5px;color:rgba(58,42,18,.66);margin-top:3px}
+  @media (min-width:761px){
+    .lv-card{flex-basis:31.5%}
+  }
+  @media (max-width:760px){
+    .nm-love{padding-bottom:88px} /* room for the Talk to Saba pill — it never sits on card text */
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1423,34 +1492,78 @@ h1.tagline{font-weight:400}
        Wording uses only facts already on this site; the materials
        paragraph (base metal, plating) waits for Saba's real specs. -->
   <section class="nm-guide" aria-label="What anti-tarnish means and how to care for your jewellery">
-      <h3>What “anti-tarnish” means</h3>
-      <p>Anti-tarnish jewellery is finished with a protective coating that slows the darkening normal fashion jewellery picks up from air, sweat and perfume — so the gold tone stays bright with everyday wear.</p>
-      <h3>How to keep it bright</h3>
-      <p>Wipe each piece with a soft, dry cloth after wearing, store it dry and separate from other pieces, and put perfume on before your jewellery, never after.</p>
-      <h3>Plated, vermeil, or solid gold?</h3>
-      <table class="nm-cmp">
-        <tr><th></th><th>Shine</th><th>How long it lasts</th><th>Price</th></tr>
-        <tr><th>Anti-tarnish gold plated (Noor Maison)</th><td>Bright gold shine</td><td>Stays bright with daily wear, with simple care</td><td>A fraction of solid gold</td></tr>
-        <tr><th>Regular fashion plating</th><td>Bright at first</td><td>Fades the fastest</td><td>The cheapest</td></tr>
-        <tr><th>Solid gold</th><td>Bright gold shine</td><td>Lasts for generations</td><td>The highest price</td></tr>
-      </table>
+      <p class="gd-eyebrow">The Noor Standard</p>
+      <h2 class="gd-title">Made to Stay Gold</h2>
+      <i class="gd-rule" aria-hidden="true"></i>
+      <div class="gd-ch rv">
+        <span class="gd-num" aria-hidden="true">01</span>
+        <div class="gd-body">
+          <h3>What “anti-tarnish” means</h3>
+          <p>Anti-tarnish jewellery is finished with a protective coating that slows the darkening normal fashion jewellery picks up from air, sweat and perfume — so the gold tone stays bright with everyday wear.</p>
+        </div>
+      </div>
+      <div class="gd-ch rv" style="--d:.08s">
+        <span class="gd-num" aria-hidden="true">02</span>
+        <div class="gd-body">
+          <h3>The ritual</h3>
+          <ol class="gd-steps">
+            <li><span class="gd-sn" aria-hidden="true">1</span><p><strong>Wipe</strong> with a soft, dry cloth after wearing</p></li>
+            <li><span class="gd-sn" aria-hidden="true">2</span><p><strong>Store</strong> dry and separate from other pieces</p></li>
+            <li><span class="gd-sn" aria-hidden="true">3</span><p><strong>Perfume first</strong> — before your jewellery, never after</p></li>
+          </ol>
+        </div>
+      </div>
+      <figure class="gd-photo">
+        <img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring">
+        <figcaption>Finished to stay bright.</figcaption>
+      </figure>
+      <h3 class="gd-cmp-h">Plated, vermeil, or solid gold?</h3>
+      <div class="gd-cards">
+        <article class="gd-card hero">
+          <span class="gd-badge">Noor Maison</span>
+          <h4>Anti-tarnish gold plated</h4>
+          <div class="gd-row"><span class="gd-lab">Shine</span><span class="gd-val">Bright gold shine</span></div>
+          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Stays bright with daily wear, with simple care</span></div>
+          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">A fraction of solid gold</span></div>
+        </article>
+        <article class="gd-card">
+          <h4>Regular fashion plating</h4>
+          <div class="gd-row"><span class="gd-lab">Shine</span><span class="gd-val">Bright at first</span></div>
+          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Fades the fastest</span></div>
+          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">The cheapest</span></div>
+        </article>
+        <article class="gd-card">
+          <h4>Solid gold</h4>
+          <div class="gd-row"><span class="gd-lab">Shine</span><span class="gd-val">Bright gold shine</span></div>
+          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Lasts for generations</span></div>
+          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">The highest price</span></div>
+        </article>
+      </div>
   </section>
   <section class="nm-love" aria-label="Customer love">
+      <div class="lv-in">
+      <span class="lv-mark" aria-hidden="true">&ldquo;</span>
       <h2>Customer love</h2>
-      <p class="lv-intro">Real words from real orders, from Saba's Instagram highlights.</p>
-      <div class="lv-card">
+      <p class="lv-chip"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"/></svg>Real words from real orders — from her Instagram highlights</p>
+      <div class="lv-rail">
+      <div class="lv-card feat">
+        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
         <p class="lv-quote"><span class="lv-line">I received the order</span><span class="lv-line">Beautiful Saba</span><span class="lv-line">I loved it</span><span class="lv-line">Inn sha Allah your business will go far in terms of achievements 🤲🏻</span></p>
         <p class="lv-who">Her first customer</p>
       </div>
-      <div class="lv-card">
+      <div class="lv-card tilt">
+        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
         <p class="lv-quote">Hi Saba, I have received the order, amazing quality of bracelet nd beautiful necklace and earings, I reely loved it🥰 will buy more soon</p>
         <p class="lv-who">A happy customer</p>
         <p class="lv-what">Bracelet, necklace &amp; earrings order</p>
       </div>
       <div class="lv-card">
+        <span class="lv-glyph" aria-hidden="true">&ldquo;</span>
         <p class="lv-quote">Hello, order receive ho chuka hai, pendant bohat achi hai, may god bless you with lot of success</p>
         <p class="lv-who">A happy customer</p>
         <p class="lv-what">Pendant order</p>
+      </div>
+      </div>
       </div>
   </section>
   <section class="nm-aeo nm-home-faq" aria-label="Questions, answered">
@@ -3328,5 +3441,22 @@ h1.tagline{font-weight:400}
 } catch(e){} })();
 </script>
 
+
+<script>
+/* Guide + Customer love entrances (2026-12-04): the gold rule draws
+   in and the review cards rise, staggered, as they arrive. Without
+   IntersectionObserver the cards are simply shown. */
+(function(){
+  var rail = document.querySelector('.lv-rail');
+  if(!('IntersectionObserver' in window)){
+    if(rail) rail.classList.add('in');
+    var r0 = document.querySelector('.gd-rule'); if(r0) r0.classList.add('in');
+    return;
+  }
+  var rule = document.querySelector('.gd-rule');
+  if(rule){ var io1 = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ rule.classList.add('in'); io1.disconnect(); } }); }, { threshold: .4 }); io1.observe(rule); }
+  if(rail){ var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ rail.classList.add('in'); io2.disconnect(); } }); }, { threshold: .25 }); io2.observe(rail); }
+})();
+</script>
 </body>
 </html>
