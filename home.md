@@ -22,7 +22,7 @@ Only after Saba confirms your piece. She checks it herself, confirms your order,
 Your order is sent by post, so delivery takes as long as the post office takes — there is no fixed number of days. Shipping is free on orders above ₹499.
 
 **Can I return a piece if I change my mind?**
-No — we do not take returns, and every sale is final. We are a small shop, and returns are a big loss for us, so please choose carefully. If you are not sure about a piece, message Saba on Instagram or call 86866 90764 before you order; she is happy to answer your questions.
+No — all sales are final, and we do not accept returns. Please choose carefully. If you are not sure about a piece, message Saba on Instagram or call 86866 90764 before you order; she is happy to answer your questions.
 
 **Is it really anti-tarnish? How do I keep it that way?**
 Yes — every piece carries an anti-tarnish finish that slows the darkening normal fashion jewellery picks up from air, sweat and perfume. Wipe it with a soft, dry cloth after wearing, store it dry and separate, and put perfume on before your jewellery, never after.
