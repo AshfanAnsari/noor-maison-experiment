@@ -1208,6 +1208,39 @@ h1.tagline{font-weight:400}
     .nm-love{padding-bottom:88px} /* room for the Talk to Saba pill — it never sits on card text */
   }
 </style>
+
+<style>
+  /* ===== FAQ, rebuilt as the portfolio accordion (user order, 2026-12-04) =====
+     The portfolio's FaqItem on white: centred header, hairline rows,
+     + / - sign (grey closed, gold open), 300ms grid-rows answers.
+     Noor's questions and answers verbatim; her gold is the accent. */
+  .faq2{background:#ffffff}
+  .faq2-in{max-width:980px;margin:0 auto;padding:64px 22px 76px}
+  .faq2-eyebrow{text-align:center;font-family:'Manrope',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a6420;margin:0 0 10px}
+  .faq2-title{text-align:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:34px;line-height:1.1;letter-spacing:-.01em;color:#1c1710;margin:0 0 38px}
+  .faq2-list{border-bottom:1px solid rgba(28,23,16,.14)}
+  .faq2-item{border-top:1px solid rgba(28,23,16,.14)}
+  .faq2-qh{margin:0}
+  .faq2-q{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;background:none;border:none;cursor:pointer;text-align:left;font-family:'Manrope',sans-serif;font-weight:500;font-size:18px;line-height:1.4;color:#1c1710;padding:20px 0}
+  .faq2-sign{flex:0 0 auto;position:relative;width:26px;height:26px}
+  .faq2-sign::before,.faq2-sign::after{content:"";position:absolute;background:#9a917f;transition:background .25s ease,transform .3s ease-out}
+  .faq2-sign::before{left:3px;right:3px;top:12px;height:2px}
+  .faq2-sign::after{top:3px;bottom:3px;left:12px;width:2px}
+  .faq2-item.open .faq2-sign::before,.faq2-item.open .faq2-sign::after{background:#b08d57}
+  .faq2-item.open .faq2-sign::after{transform:scaleY(0)}
+  .faq2-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease-out}
+  .faq2-item.open .faq2-a{grid-template-rows:1fr}
+  .faq2-a-in{overflow:hidden;min-height:0}
+  .faq2-a p{font-size:16.5px;line-height:1.6;color:rgba(28,23,16,.62);max-width:940px;margin:0;padding:0 0 28px}
+  @media (min-width:761px){
+    .faq2-title{font-size:48px}
+    .faq2-q{font-size:20px}
+    .faq2-in{padding-top:84px;padding-bottom:96px}
+  }
+  @media (max-width:760px){
+    .faq2-in{padding-bottom:110px} /* the last rows always scroll clear of the Talk to Saba pill */
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1566,21 +1599,38 @@ h1.tagline{font-weight:400}
       </div>
       </div>
   </section>
-  <section class="nm-aeo nm-home-faq" aria-label="Questions, answered">
-      <h2>Questions, answered</h2>
-      <h3>How do I order?</h3>
-      <p>Tap ORDER on any piece and fill in your name, WhatsApp number and address — or message Saba on Instagram. No account and no payment are needed to place an order.</p>
-      <h3>When do I pay?</h3>
-      <p>Only after Saba confirms your piece. She checks it herself, confirms your order, and then you pay by UPI. Every order gets an Order ID.</p>
-      <h3>How long does delivery take?</h3>
-      <p>Delivery is by post, and the time depends on your PIN code: 1–2 days in Hyderabad, 2–4 days in Telangana and Andhra Pradesh, 3–5 days in nearby states, and 6–7 days in the rest of India. Delivery charges are ₹39 to ₹59 by distance — free on orders above ₹499.</p>
-      <h3>Can I return a piece if I change my mind?</h3>
-      <p>No — all sales are final, and we do not accept returns. Please choose carefully. If you are not sure about a piece, message Saba on Instagram or call 86866 90764 before you order; she is happy to answer your questions.</p>
-      <h3>Is it really anti-tarnish? How do I keep it that way?</h3>
-      <p>Yes — every piece carries an anti-tarnish finish that slows the darkening normal fashion jewellery picks up from air, sweat and perfume. Wipe it with a soft, dry cloth after wearing, store it dry and separate, and put perfume on before your jewellery, never after.</p>
-  </section>
+  
   </div>
-<footer class="foot">
+  <section class="faq2" aria-label="Questions, answered">
+    <div class="faq2-in">
+      <p class="faq2-eyebrow">Questions</p>
+      <h2 class="faq2-title">Asked, answered.</h2>
+      <div class="faq2-list">
+      <div class="faq2-item open">
+        <h3 class="faq2-qh"><button type="button" class="faq2-q" aria-expanded="true">How do I order?<span class="faq2-sign" aria-hidden="true"></span></button></h3>
+        <div class="faq2-a"><div class="faq2-a-in"><p>Tap ORDER on any piece and fill in your name, WhatsApp number and address — or message Saba on Instagram. No account and no payment are needed to place an order.</p></div></div>
+      </div>
+      <div class="faq2-item">
+        <h3 class="faq2-qh"><button type="button" class="faq2-q" aria-expanded="false">When do I pay?<span class="faq2-sign" aria-hidden="true"></span></button></h3>
+        <div class="faq2-a"><div class="faq2-a-in"><p>Only after Saba confirms your piece. She checks it herself, confirms your order, and then you pay by UPI. Every order gets an Order ID.</p></div></div>
+      </div>
+      <div class="faq2-item">
+        <h3 class="faq2-qh"><button type="button" class="faq2-q" aria-expanded="false">How long does delivery take?<span class="faq2-sign" aria-hidden="true"></span></button></h3>
+        <div class="faq2-a"><div class="faq2-a-in"><p>Delivery is by post, and the time depends on your PIN code: 1–2 days in Hyderabad, 2–4 days in Telangana and Andhra Pradesh, 3–5 days in nearby states, and 6–7 days in the rest of India. Delivery charges are ₹39 to ₹59 by distance — free on orders above ₹499.</p></div></div>
+      </div>
+      <div class="faq2-item">
+        <h3 class="faq2-qh"><button type="button" class="faq2-q" aria-expanded="false">Can I return a piece if I change my mind?<span class="faq2-sign" aria-hidden="true"></span></button></h3>
+        <div class="faq2-a"><div class="faq2-a-in"><p>No — all sales are final, and we do not accept returns. Please choose carefully. If you are not sure about a piece, message Saba on Instagram or call 86866 90764 before you order; she is happy to answer your questions.</p></div></div>
+      </div>
+      <div class="faq2-item">
+        <h3 class="faq2-qh"><button type="button" class="faq2-q" aria-expanded="false">Is it really anti-tarnish? How do I keep it that way?<span class="faq2-sign" aria-hidden="true"></span></button></h3>
+        <div class="faq2-a"><div class="faq2-a-in"><p>Yes — every piece carries an anti-tarnish finish that slows the darkening normal fashion jewellery picks up from air, sweat and perfume. Wipe it with a soft, dry cloth after wearing, store it dry and separate, and put perfume on before your jewellery, never after.</p></div></div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
     <p class="foot-c">© 2026 Noor Maison by Saba</p>
     <p class="foot-l">Noor Maison by Saba · <a href="https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad" target="_blank" rel="noopener">22-1-809 Noorkhan Bazar, Hyderabad 500024</a><span class="dot" aria-hidden="true">&middot;</span><a href="tel:+91-8686690764">Call 86866 90764</a></p>
     <p class="foot-l"><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="dot" aria-hidden="true">·</span><a href="#collection">The Collection</a><span class="dot" aria-hidden="true">·</span><a href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a><span class="dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
@@ -3456,6 +3506,20 @@ h1.tagline{font-weight:400}
   var rule = document.querySelector('.gd-rule');
   if(rule){ var io1 = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ rule.classList.add('in'); io1.disconnect(); } }); }, { threshold: .4 }); io1.observe(rule); }
   if(rail){ var io2 = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ rail.classList.add('in'); io2.disconnect(); } }); }, { threshold: .25 }); io2.observe(rail); }
+})();
+</script>
+
+<script>
+/* FAQ accordion (2026-12-04): each question toggles its own answer;
+   the first starts open, exactly like the portfolio's. */
+(function(){
+  document.querySelectorAll('.faq2-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq2-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
 })();
 </script>
 </body>
