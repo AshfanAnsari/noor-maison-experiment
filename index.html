@@ -1281,7 +1281,7 @@ h1.tagline{font-weight:400}
   .lv-ui{position:relative;z-index:2;width:100%;max-width:760px;margin:0 auto;padding:34px 22px 96px;display:flex;flex-direction:column}
   .lv-mark{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:56px;line-height:.6;color:#d8b25a;height:30px}
   .nm-love h2{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:34px;color:#f7efdb;margin:0 0 12px}
-  .lv-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid rgba(247,239,219,.45);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;color:rgba(247,239,219,.92);margin:0 0 8px;background:rgba(24,16,4,.25)}
+  .lv-chip{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid rgba(247,239,219,.45);border-radius:999px;padding:8px 14px;font-size:12px;font-weight:600;color:rgba(247,239,219,.92);margin:0 0 8px;background:rgba(24,16,4,.55)}
   .lv-chip svg{width:15px;height:15px;color:#d8b25a;flex:0 0 auto}
   .lv-list{margin-top:auto;display:flex;flex-direction:column}
   .lv-row{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:none;border-top:1px solid rgba(247,239,219,.22);padding:16px 0 14px;cursor:pointer;color:#f7efdb}
@@ -1381,6 +1381,28 @@ h1.tagline{font-weight:400}
   @media (prefers-reduced-motion: reduce){
     .gd-card.hero.in::after{animation:none}
     .prod .ph img,.ccard img,.std-photo img,.gd-photo img{transition:none}
+  }
+</style>
+
+<style>
+  /* ===== Customer love correction (user order, 2026-12-04) =====
+     Scroll-scrubbed pinning + a clear zone for the words. */
+  .lv-stage{height:100svh;min-height:600px}
+  .lv-photo{object-position:50% 30%}
+  .lv-scrim{background:linear-gradient(180deg, rgba(24,16,4,.42) 0%, rgba(24,16,4,.10) 16%, rgba(29,18,4,.55) 30%, #1d1204 44%)}
+</style>
+
+<style>
+  /* ===== Perfect Portfolio footer on white (user order, 2026-12-04) ===== */
+  .foot2{background:#fff;width:100vw;margin-left:calc(50% - 50vw);text-align:center;padding:48px 20px 64px}
+  .foot2-c{font-family:'Manrope',sans-serif;font-size:14px;color:#8a8172;margin:0}
+  .foot2-l{font-family:'Manrope',sans-serif;font-size:14px;color:#8a8172;margin:10px 0 0}
+  .foot2-l a{color:#8a8172;text-decoration:none;transition:color .25s ease}
+  .foot2-l a:hover{color:#1c1710}
+  .foot2-dot{margin:0 12px}
+  @media (max-width:760px){
+    .foot2{padding-bottom:128px}
+    .foot2-l a{display:inline-block;padding:14px 6px;margin:-14px -6px}
   }
 </style>
 </head>
@@ -1813,10 +1835,9 @@ h1.tagline{font-weight:400}
     </div>
   </section>
 
-  <footer class="foot">
-    <p class="foot-c">© 2026 Noor Maison by Saba</p>
-    <p class="foot-l">Noor Maison by Saba · <a href="https://www.google.com/maps/search/?api=1&query=Noor+Maison+by+Saba+Noorkhan+Bazar+Hyderabad" target="_blank" rel="noopener">22-1-809 Noorkhan Bazar, Hyderabad 500024</a><span class="dot" aria-hidden="true">&middot;</span><a href="tel:+91-8686690764">Call 86866 90764</a></p>
-    <p class="foot-l"><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="dot" aria-hidden="true">·</span><a href="#collection">The Collection</a><span class="dot" aria-hidden="true">·</span><a href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a><span class="dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
+  <footer class="foot2">
+    <p class="foot2-c">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
+    <p class="foot2-l"><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram @noormaison_by_saba</a><span class="foot2-dot" aria-hidden="true">·</span><a href="#collection">The Collection</a><span class="foot2-dot" aria-hidden="true">·</span><a href="privacy">Privacy</a><span class="foot2-dot" aria-hidden="true">·</span><a href="terms">Terms</a></p>
   </footer>
 </div>
 
@@ -3747,39 +3768,47 @@ h1.tagline{font-weight:400}
 </script>
 
 <script>
-/* Customer love photo stage (2026-12-04): tapping a review makes it
-   active and crossfades its photo in; the stage auto-advances while
-   it is on screen and pauses after a manual tap. Reduced motion:
-   no auto-advance. */
+/* Customer love, scroll-scrubbed (correction, 2026-12-04): the
+   section pins and scroll progress chooses the active review —
+   down advances, up goes back — crossfading the photo each time.
+   Tapping a review scrolls the page to that review's segment.
+   No timer. Without ScrollTrigger (or with reduced motion) the
+   taps alone switch, unpinned. */
 (function(){
   var rows = Array.prototype.slice.call(document.querySelectorAll('.lv-row'));
   var photos = Array.prototype.slice.call(document.querySelectorAll('.lv-photo'));
   if(!rows.length || rows.length !== photos.length) return;
-  var cur = 0, timer = null, holdUntil = 0;
+  var cur = 0;
   function go(n){
-    if(n === cur) return;
+    if(n === cur || n < 0 || n >= rows.length) return;
     rows[cur].classList.remove('on'); rows[cur].removeAttribute('aria-current');
     photos[cur].classList.remove('on');
     cur = n;
     rows[cur].classList.add('on'); rows[cur].setAttribute('aria-current', 'true');
     photos[cur].classList.add('on');
   }
-  rows.forEach(function(r, i){
-    r.addEventListener('click', function(){ go(i); holdUntil = Date.now() + 12000; });
-  });
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced || !('IntersectionObserver' in window)) return;
-  var stage = document.querySelector('.lv-stage');
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        if(!timer){ timer = setInterval(function(){ if(Date.now() > holdUntil) go((cur + 1) % rows.length); }, 5500); }
-      } else {
-        if(timer){ clearInterval(timer); timer = null; }
+  var st = null;
+  if(window.gsap && window.ScrollTrigger && !reduced){
+    gsap.registerPlugin(ScrollTrigger);
+    st = ScrollTrigger.create({
+      trigger: '.nm-love', start: 'top top', end: '+=180%',
+      pin: true, scrub: true, anticipatePin: 1,
+      onUpdate: function(self){
+        go(Math.min(rows.length - 1, Math.floor(self.progress * rows.length)));
       }
     });
-  }, { threshold: .35 });
-  io.observe(stage);
+  }
+  rows.forEach(function(r, i){
+    r.addEventListener('click', function(){
+      if(st){
+        var y = st.start + ((i + 0.5) / rows.length) * (st.end - st.start);
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      } else {
+        go(i);
+      }
+    });
+  });
 })();
 </script>
 
