@@ -1499,6 +1499,61 @@ h1.tagline{font-weight:400}
     .gi-side{grid-template-columns:1fr;margin-top:0}
   }
 </style>
+
+<style>
+  /* ===== Guide cards full-bleed: photo IS the card (2026-12-04) ===== */
+  .gi-def{height:600px;background:#2a1c07}
+  .gi-def .gi-photo{position:absolute;inset:0;height:auto}
+  .gi-def .gi-photo img{object-position:50% 30%}
+  .gi-def::after{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(24,14,2,0) 0%,rgba(24,14,2,.38) 46%,rgba(24,14,2,.78) 100%);z-index:1;pointer-events:none}
+  .gi-def .gi-display{position:absolute;left:20px;right:20px;bottom:158px;margin:0;z-index:2}
+  .gi-def .gi-calls{position:absolute;left:20px;right:20px;bottom:78px;z-index:2;padding:0}
+  .gi-def .gi-call .gi-ch{color:#e8c97a}
+  .gi-def .gi-call .gi-cl{color:#fdf6e3}
+  .gi-def .gi-fine{position:absolute;left:20px;right:20px;bottom:0;z-index:2;margin:0;padding:10px 0 14px;border-top:1px solid rgba(253,246,227,.25);color:rgba(253,246,227,.85)}
+  .gi-hero{height:440px}
+  .gi-hero .gi-photo{position:absolute;inset:0;height:auto}
+  .gi-hero-meta{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:44px 20px 18px;background:linear-gradient(180deg,rgba(29,18,4,0) 0%,rgba(29,18,4,.82) 52%)}
+  .gi-tile{position:relative;overflow:hidden;padding:0;height:208px;background:#2a1c07}
+  .gi-tile .gi-photo{position:absolute;inset:0;height:auto}
+  .gi-tile .gi-photo img{object-position:50% 42%}
+  .gi-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:78%;background:linear-gradient(180deg,rgba(24,14,2,0) 0%,rgba(24,14,2,.72) 100%);z-index:1;pointer-events:none}
+  .gi-tile h4{position:absolute;left:16px;right:16px;bottom:64px;z-index:2;color:#fdf6e3}
+  .gi-tile .gi-stats{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+  .gi-tile .gi-ch{color:#e8c97a}
+  .gi-tile .gi-sv{color:#fdf6e3;font-size:12.5px}
+  .gi-side{grid-template-columns:1fr}
+  @media (min-width:761px){
+    .gi-def{height:640px}
+    .gi-def .gi-display{left:34px;right:34px;bottom:170px}
+    .gi-def .gi-calls{left:34px;right:34px;bottom:88px}
+    .gi-def .gi-fine{left:34px;right:34px}
+    .gi-hero{height:100%;min-height:440px}
+    .gi-side{grid-template-columns:1fr}
+    .gi-tile{height:auto;min-height:214px}
+  }
+</style>
+
+<style>
+  /* ===== Full-bleed definition stack spacing (2026-12-04) ===== */
+  .gi-def::after{height:70%;background:linear-gradient(180deg,rgba(24,14,2,0) 0%,rgba(24,14,2,.55) 42%,rgba(24,14,2,.88) 100%)}
+  .gi-def .gi-display{bottom:212px;text-shadow:0 2px 26px rgba(24,14,2,.8)}
+  .gi-def .gi-calls{bottom:128px}
+  .gi-def .gi-fine{font-size:11px;line-height:1.5}
+  @media (min-width:761px){
+    .gi-def .gi-display{bottom:224px}
+    .gi-def .gi-calls{bottom:138px}
+  }
+</style>
+
+<style>
+  /* ===== Full-bleed type colour fix (2026-12-04) ===== */
+  .gi-def h3.gi-display{color:#fdf6e3;font-size:41px}
+  .gi-def p.gi-fine{color:rgba(253,246,227,.88)}
+  @media (min-width:761px){
+    .gi-def h3.gi-display{font-size:58px}
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1795,15 +1850,19 @@ h1.tagline{font-weight:400}
           </div>
         </article>
         <div class="gi-side">
-          <article class="gi-tile">
+          <article class="gi-tile"><figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/cmp-faded.webp" alt="Regular fashion plating, faded and dulled on plain cloth"></figure>
             <h4>Regular fashion plating</h4>
+            <div class="gi-stats">
             <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Fades the fastest</span></div>
             <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The cheapest</span></div>
+            </div>
           </article>
-          <article class="gi-tile">
+          <article class="gi-tile"><figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/cmp-solid.webp" alt="A solid gold bangle on deep bronze silk"></figure>
             <h4>Solid gold</h4>
+            <div class="gi-stats">
             <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Lasts for generations</span></div>
             <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The highest price</span></div>
+            </div>
           </article>
         </div>
       </div>
