@@ -26,3 +26,13 @@ Message Saba on Instagram or call 86866 90764 — she will sort it out with you 
 
 **Is it really anti-tarnish? How do I keep it that way?**
 Yes — every piece carries an anti-tarnish finish that slows the darkening normal fashion jewellery picks up from air, sweat and perfume. Wipe it with a soft, dry cloth after wearing, store it dry and separate, and put perfume on before your jewellery, never after.
+
+## Customer love
+
+Real words from real orders, from Saba's Instagram highlights.
+
+**Her first customer:** "I received the order" / "Beautiful Saba" / "I loved it" / "Inn sha Allah your business will go far in terms of achievements"
+
+**A happy customer (bracelet, necklace & earrings order):** "Hi Saba, I have received the order, amazing quality of bracelet nd beautiful necklace and earings, I reely loved it will buy more soon"
+
+**A happy customer (pendant order):** "Hello, order receive ho chuka hai, pendant bohat achi hai, may god bless you with lot of success"
