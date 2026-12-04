@@ -1443,6 +1443,58 @@ h1.tagline{font-weight:400}
     .gp-rail.gp-live .gp-track{animation:none}
   }
 </style>
+
+<style>
+  /* ===== Guide as an infographic set (user order, 2026-12-04) =====
+     One gradient family (plaster melting into a bronze-gold wash)
+     ties the three cards together; photos dominate; the display
+     line overlaps the photo; facts ride as callouts. */
+  .gi-card{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(155deg,#f7f2e7 0%,#efdcb2 58%,#e3c48c 100%);margin-top:26px;text-align:left}
+  .gi-photo{margin:0;overflow:hidden}
+  .gi-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .gi-def .gi-photo{height:290px}
+  .gi-def .gi-photo img{object-position:50% 42%}
+  .gi-display{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:41px;line-height:.98;letter-spacing:-.01em;color:#fdf6e3;text-shadow:0 2px 22px rgba(24,14,2,.55);margin:-96px 20px 0;position:relative;z-index:2}
+  .gi-calls{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:18px 20px 4px}
+  .gi-call{display:flex;flex-direction:column;gap:2px}
+  .gi-call:last-child{grid-column:1/-1}
+  .gi-ch{font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6420}
+  .gi-cl{font-size:13px;line-height:1.45;color:#43300f;font-weight:600}
+  .gi-fine{margin:14px 20px 0;padding:12px 0 18px;border-top:1px solid rgba(67,48,15,.18);font-size:11.5px;line-height:1.55;color:rgba(67,48,15,.72)}
+  .gi-ritual .gi-photo{height:350px}
+  .gi-card .gi-card-t{position:absolute;top:16px;left:20px;z-index:3;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:27px;color:#fdf6e3;text-shadow:0 1px 14px rgba(20,12,2,.45);margin:0}
+  .gi-chip{position:absolute;z-index:3;background:rgba(38,26,8,.85);border:1px solid rgba(232,201,122,.35);border-radius:12px;padding:8px 11px;display:flex;flex-direction:column;gap:1px;max-width:62%}
+  .gi-chip .gi-ch{color:#e8c97a}
+  .gi-chip .gi-cl{color:#fdf6e3;font-size:12px}
+  .gi-chip-1{top:58px;left:14px}
+  .gi-chip-2{top:150px;right:14px}
+  .gi-chip-3{bottom:16px;left:14px}
+  .gi-cmp{margin-top:26px;text-align:left}
+  .gi-hero{position:relative;border-radius:22px;overflow:hidden;background:#43300f}
+  .gi-hero .gi-photo{height:250px}
+  .gi-badge{position:absolute;top:14px;left:14px;z-index:3;background:#e8c97a;color:#43300f;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+  .gi-hero-meta{padding:16px 20px 20px}
+  .gi-hero h4{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:25px;color:#f5e7c6;margin:0 0 12px}
+  .gi-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .gi-stat{display:flex;flex-direction:column;gap:2px}
+  .gi-hero .gi-ch{color:#c9a24d}
+  .gi-sv{font-size:13.5px;line-height:1.45;font-weight:600;color:#fdf6e3}
+  .gi-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .gi-tile{border-radius:18px;background:linear-gradient(155deg,#f7f2e7 0%,#efdcb2 58%,#e3c48c 100%);padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px}
+  .gi-tile h4{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:19px;line-height:1.1;color:#43300f;margin:0}
+  .gi-tile .gi-sv{color:#43300f}
+  @media (min-width:761px){
+    .gi-def .gi-photo{height:400px}
+    .gi-display{font-size:58px;margin:-128px 34px 0}
+    .gi-calls{grid-template-columns:1fr 1fr 1fr;padding:22px 34px 6px}
+    .gi-call:last-child{grid-column:auto}
+    .gi-fine{margin:16px 34px 0;padding-bottom:22px}
+    .gi-ritual .gi-photo{height:430px}
+    .gi-cmp{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+    .gi-hero .gi-photo{height:300px}
+    .gi-side{grid-template-columns:1fr;margin-top:0}
+  }
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -1725,49 +1777,50 @@ h1.tagline{font-weight:400}
       <p class="gd-eyebrow">The Noor Standard</p>
       <h2 class="gd-title">Made to Stay Gold</h2>
       <i class="gd-rule" aria-hidden="true"></i>
-      <div class="gd-ch rv">
-        <span class="gd-num" aria-hidden="true">01</span>
-        <div class="gd-body">
-          <h3>What “anti-tarnish” means</h3>
-          <p>Anti-tarnish jewellery is finished with a protective coating that slows the darkening normal fashion jewellery picks up from air, sweat and perfume — so the gold tone stays bright with everyday wear.</p>
+
+      <article class="gi-card gi-def rv">
+        <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring — sapphire clover ring in anti-tarnish gold"></figure>
+        <h3 class="gi-display">Anti-tarnish —<br>made to stay gold</h3>
+        <div class="gi-calls">
+          <div class="gi-call"><span class="gi-ch">The finish</span><span class="gi-cl">A protective coating over the gold tone</span></div>
+          <div class="gi-call"><span class="gi-ch">Slows the darkening</span><span class="gi-cl">From air, sweat and perfume</span></div>
+          <div class="gi-call"><span class="gi-ch">Everyday wear</span><span class="gi-cl">The gold tone stays bright, worn daily</span></div>
         </div>
-      </div>
-      <div class="gd-ch rv" style="--d:.08s">
-        <span class="gd-num" aria-hidden="true">02</span>
-        <div class="gd-body">
-          <h3>The ritual</h3>
-          <ol class="gd-steps">
-            <li><span class="gd-sn" aria-hidden="true">1</span><p><strong>Wipe</strong> with a soft, dry cloth after wearing</p></li>
-            <li><span class="gd-sn" aria-hidden="true">2</span><p><strong>Store</strong> dry and separate from other pieces</p></li>
-            <li><span class="gd-sn" aria-hidden="true">3</span><p><strong>Perfume first</strong> — before your jewellery, never after</p></li>
-          </ol>
+        <p class="gi-fine">Anti-tarnish jewellery is finished with a protective coating that slows the darkening normal fashion jewellery picks up from air, sweat and perfume — so the gold tone stays bright with everyday wear.</p>
+      </article>
+
+      <article class="gi-card gi-ritual rv">
+        <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-03.webp" alt="Gulposh Pendant Set — floral pendant set with multicolour stones"></figure>
+        <h3 class="gi-card-t">The ritual</h3>
+        <div class="gi-chip gi-chip-1"><span class="gi-ch">Wipe after wear</span><span class="gi-cl">A soft, dry cloth, every time</span></div>
+        <div class="gi-chip gi-chip-2"><span class="gi-ch">Store dry, kept separate</span><span class="gi-cl">Away from other pieces</span></div>
+        <div class="gi-chip gi-chip-3"><span class="gi-ch">Perfume first, jewellery last</span><span class="gi-cl">Spray before it goes on, never after</span></div>
+      </article>
+
+      <div class="gi-cmp rv">
+        <article class="gi-hero">
+          <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-gold-02.webp" alt="Round Pendant Set — gold plated pendant set on maroon velvet"></figure>
+          <span class="gi-badge">Noor Maison</span>
+          <div class="gi-hero-meta">
+            <h4>Anti-tarnish gold plated</h4>
+            <div class="gi-stats">
+              <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Stays bright with daily wear, with simple care</span></div>
+              <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">A fraction of solid gold</span></div>
+            </div>
+          </div>
+        </article>
+        <div class="gi-side">
+          <article class="gi-tile">
+            <h4>Regular fashion plating</h4>
+            <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Fades the fastest</span></div>
+            <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The cheapest</span></div>
+          </article>
+          <article class="gi-tile">
+            <h4>Solid gold</h4>
+            <div class="gi-stat"><span class="gi-ch">How long it lasts</span><span class="gi-sv">Lasts for generations</span></div>
+            <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The highest price</span></div>
+          </article>
         </div>
-      </div>
-      <figure class="gd-photo">
-        <img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring">
-        
-      </figure>
-      <h3 class="gd-cmp-h">Plated, vermeil, or solid gold?</h3>
-      <div class="gd-cards">
-        <article class="gd-card hero">
-          <span class="gd-badge">Noor Maison</span>
-          <h4>Anti-tarnish gold plated</h4>
-          
-          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Stays bright with daily wear, with simple care</span></div>
-          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">A fraction of solid gold</span></div>
-        </article>
-        <article class="gd-card">
-          <h4>Regular fashion plating</h4>
-          
-          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Fades the fastest</span></div>
-          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">The cheapest</span></div>
-        </article>
-        <article class="gd-card">
-          <h4>Solid gold</h4>
-          
-          <div class="gd-row"><span class="gd-lab">How long it lasts</span><span class="gd-val">Lasts for generations</span></div>
-          <div class="gd-row"><span class="gd-lab">Price</span><span class="gd-val">The highest price</span></div>
-        </article>
       </div>
   </section>
   <section class="nm-love" aria-label="Customer love">
