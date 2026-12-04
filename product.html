@@ -668,6 +668,46 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   .ord-sheet .ord-f input,.ord-sheet .ord-f textarea,.ord-sheet .qty button,.ord-sheet .ord-del{backdrop-filter:none;-webkit-backdrop-filter:none}
   body.ord-open .mq-track,body.ord-open .gp-track{animation-play-state:paused}
 </style>
+
+<style>
+  /* ===== Header drawer (Jakob pass, EXPERIMENT 2026-12-05): the account
+     sheet becomes a right-side cream drawer at every width; the base sheet
+     was phone-only (display:none above 760px), so the root is un-hidden
+     here. Functional placement only — no visual redesign. */
+  #setSheet{display:block;position:fixed;inset:0;z-index:120;pointer-events:none}
+  #setSheet.open{pointer-events:auto}
+  #setSheet .scrim{position:absolute;inset:0;background:rgba(12,10,7,.45);opacity:0;transition:opacity .32s ease}
+  #setSheet.open .scrim{opacity:1}
+  #setSheet .panel{position:absolute}
+  #setSheet .panel{left:auto;right:10px;top:10px;bottom:10px;width:min(84vw,332px);
+    border-radius:26px;transform:translateX(calc(100% + 24px));
+    transition:transform .55s cubic-bezier(.32,.72,.24,1);
+    background:linear-gradient(165deg,#FCF8F0,#F5EDDC);
+    box-shadow:-24px 0 60px rgba(43,32,16,.22),inset 0 1px 0 rgba(255,255,255,.75),inset 0 -14px 24px rgba(124,90,30,.08);
+    display:flex;flex-direction:column;overflow:hidden}
+  #setSheet.open .panel{transform:none}
+  #setSheet .grab{display:none}
+  #setSheet #acctBody{flex:1;overflow-y:auto;padding:6px 20px 14px}
+  .drw-head{display:flex;align-items:center;gap:11px;padding:18px 18px 13px;border-bottom:1px solid rgba(124,90,30,.14)}
+  .drw-logo{width:42px;height:42px;border-radius:13px;object-fit:cover;flex:none;box-shadow:0 4px 12px rgba(124,90,30,.18)}
+  .drw-name{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#2B2010;line-height:1.05}
+  .drw-sub{font-size:10.5px;letter-spacing:.14em;color:#8A6D3B;margin-top:2px}
+  .drw-x{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(124,90,30,.25);background:rgba(255,255,255,.65);color:#5C4517;font-size:17px;line-height:1;cursor:pointer;flex:none}
+  .drw-nav{padding:14px 16px 4px}
+  .drw-lab{font-size:10px;font-weight:700;letter-spacing:.18em;color:#A5854E;padding:0 6px 8px}
+  .drw-link{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;margin-bottom:8px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(124,90,30,.12);color:#33270F;text-decoration:none;font-size:14.5px;font-weight:600;box-shadow:0 3px 10px rgba(124,90,30,.06)}
+  .drw-link .arr{color:#B08D45;font-weight:400}
+  .drw-foot{padding:12px 16px 16px;border-top:1px solid rgba(124,90,30,.14)}
+  .drw-talk{display:block;text-align:center;background:#241A0C;color:#F5EDDC;text-decoration:none;font-size:14.5px;font-weight:700;padding:14px;border-radius:16px}
+  .drw-fine{text-align:center;font-size:10.5px;color:#9A7F52;margin-top:10px;letter-spacing:.04em}
+  #menuBtn{position:relative}
+  #menuBtn .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#C9A227;border:1.5px solid #fff;display:none}
+  #menuBtn.signed .dot{display:block}
+  .bag-bdg{position:absolute;top:1px;right:0;min-width:17px;height:17px;border-radius:99px;background:#B3261E;color:#fff;font-size:10px;font-weight:700;line-height:17px;text-align:center;padding:0 4px}
+  .nb-bag{position:relative}
+  #cartBtn{position:relative}
+  .ord-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,90,30,.25);background:rgba(255,255,255,.8);color:#5C4517;font-size:16px;line-height:1;cursor:pointer;z-index:3}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -693,11 +733,12 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
        do not fake one. Cart opens the saved-orders sheet (the product
        script wires #cartBtn to window.__openOrders). -->
   <div class="topbar">
-    <a class="tb-btn" href="explore" aria-label="Back to Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-    <span class="tb-title">NOOR MAISON</span>
+    <a class="tb-btn" id="backBtn" href="explore" aria-label="Back to Explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <a class="tb-title" href="./" style="text-decoration:none">NOOR MAISON</a>
     <span class="tb-sp"></span>
     <a class="tb-btn" href="explore" aria-label="Browse the catalogue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16.7 16.7"/></svg></a>
-    <button type="button" class="tb-btn" id="cartBtn" aria-label="Your orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg></button>
+    <button type="button" class="tb-btn" id="cartBtn" aria-label="Your orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 11.2a1.8 1.8 0 0 1-1.8 1.6H8.1a1.8 1.8 0 0 1-1.8-1.6z"/><path d="M8.6 10V6.8a3.4 3.4 0 0 1 6.8 0V10"/></svg><span class="bdg bag-bdg" hidden></span></button>
+    <button type="button" class="tb-btn nb-acct" id="menuBtn" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/></svg><span class="dot" aria-hidden="true"></span></button>
     <!-- Nav-links row (added 2026-11-27): the same centre links as the
          other pages, with the GooeyNav ball (.goo, decorative only).
          Explore is the active page for every product page. -->
@@ -865,15 +906,17 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   <div class="scrim" data-close></div>
   <div class="panel">
     <div class="grab" aria-hidden="true"></div>
-    <div id="ordForm">
+    <button type="button" class="ord-x" data-ordx aria-label="Close">&times;</button>
+      <div id="ordForm">
       <div class="ord-head"><img id="ordImg" alt=""><div><h3 id="ordName"></h3><p class="ord-cat" id="ordCat"></p></div></div>
       <div class="ord-row"><span class="ord-lab">Quantity</span><span class="qty"><button type="button" id="qMinus" aria-label="Less">&minus;</button><span id="qVal">1</span><button type="button" id="qPlus" aria-label="More">+</button></span></div>
       <div class="ord-row" id="ordTotalRow" hidden><span class="ord-lab">Total</span><span class="ord-total" id="ordTotal"></span></div>
       <label class="ord-f">Your name<input id="fName" type="text" autocomplete="name" placeholder="Full name"></label>
       <label class="ord-f">Phone (WhatsApp)<input id="fPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit number"></label>
+      <label class="ord-f">Full address<textarea id="fAddr" rows="3" placeholder="House, street, city"></textarea></label>
         <label class="ord-f">PIN code<input id="fPin" type="tel" inputmode="numeric" maxlength="6" placeholder="6-digit PIN code"></label>
         <p class="ord-del" id="ordDelInfo" hidden></p>
-      <label class="ord-f">Full address<textarea id="fAddr" rows="3" placeholder="House, street, city"></textarea></label>
+
       <label class="ord-f">Note (optional)<input id="fNote" type="text" placeholder="Anything Saba should know"></label>
       <p class="ord-err" id="ordErr" hidden></p>
       <button type="button" class="ord-place" id="ordPlace">Place Order</button>
@@ -2359,6 +2402,84 @@ document.addEventListener('DOMContentLoaded', function(){
   panel.addEventListener('pointercancel', onUp);
 })();
 
+</script>
+
+  <!-- Customer account sheet — becomes the header drawer (Jakob pass,
+       EXPERIMENT 2026-12-05). NM_AUTH (already on this page) fills
+       #acctBody; the drawer chrome mirrors the other pages. -->
+  <div class="set-sheet" id="setSheet" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="scrim" data-close></div>
+    <div class="panel">
+      <div class="grab" aria-hidden="true"></div>
+    <div class="drw-head">
+      <img class="drw-logo" src="assets/logo-mark-sm.webp" alt="">
+      <div><div class="drw-name">Noor Maison</div><div class="drw-sub">BY SABA</div></div>
+      <button type="button" class="drw-x" data-drw-close aria-label="Close menu">&times;</button>
+    </div>
+    <div id="acctBody"><p class="acct-note">Loading your account…</p></div>
+    <nav class="drw-nav" aria-label="Browse">
+      <div class="drw-lab">BROWSE</div>
+      <a class="drw-link" href="./">Home <span class="arr">&rsaquo;</span></a>
+      <a class="drw-link" href="./#collection">The Collection <span class="arr">&rsaquo;</span></a>
+      <a class="drw-link" href="explore">Explore <span class="arr">&rsaquo;</span></a>
+      <a class="drw-link" href="nails">Nails <span class="arr">&rsaquo;</span></a>
+    </nav>
+    <div class="drw-foot">
+      <a class="drw-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a>
+      <p class="drw-fine">Anti-tarnish &middot; Korean imported &middot; Hyderabad</p>
+    </div>
+    </div>
+  </div>
+
+<script>
+/* Back = where the buyer came from (Jakob pass, EXPERIMENT 2026-12-05):
+   same-site referrer -> history.back(); direct/shared links keep the
+   Explore fallback in the href. */
+(function () {
+  var b = document.getElementById('backBtn');
+  if (!b) return;
+  try {
+    var r = document.referrer ? new URL(document.referrer) : null;
+    if (r && r.origin === location.origin && !/\/product/.test(r.pathname) && history.length > 1) {
+      b.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
+    }
+  } catch (e) {}
+})();
+</script>
+
+<script>
+/* Header drawer wiring (Jakob pass, EXPERIMENT 2026-12-05). */
+(function () {
+  var sheet = document.getElementById('setSheet');
+  var btn = document.getElementById('menuBtn');
+  if (!sheet || !btn) return;
+  var panel = sheet.querySelector('.panel');
+  function open() { sheet.classList.add('open'); document.body.classList.add('no-scroll'); }
+  function close() { sheet.classList.remove('open'); document.body.classList.remove('no-scroll'); }
+  btn.addEventListener('click', open);
+  sheet.querySelectorAll('[data-close],[data-drw-close]').forEach(function (el) { el.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var sx = 0, dx = 0, drag = false;
+  panel.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; dx = 0; drag = true; panel.style.transition = 'none'; }, { passive: true });
+  panel.addEventListener('touchmove', function (e) { if (!drag) return; dx = Math.max(0, e.touches[0].clientX - sx); panel.style.transform = 'translateX(' + dx + 'px)'; }, { passive: true });
+  panel.addEventListener('touchend', function () { if (!drag) return; drag = false; panel.style.transition = ''; panel.style.transform = ''; if (dx > 90) close(); });
+  function dot() { try { btn.classList.toggle('signed', !!(window.NM_AUTH && NM_AUTH.user())); } catch (e) {} }
+  dot(); [800, 2000, 4000].forEach(function (t) { setTimeout(dot, t); });
+  function paint() {
+    var n = 0; try { n = (JSON.parse(localStorage.getItem('nm_orders') || '[]') || []).length; } catch (e) {}
+    document.querySelectorAll('.bag-bdg').forEach(function (b) { b.textContent = n; b.hidden = !n; });
+  }
+  paint();
+  if (typeof window.__nmCartBadge === 'function' && !window.__nmCartBadge.__wrapped) {
+    var orig = window.__nmCartBadge;
+    var w = function () { var r = orig.apply(this, arguments); paint(); return r; };
+    w.__wrapped = true; window.__nmCartBadge = w;
+  }
+  var bag = document.getElementById('bagBtn');
+  if (bag) bag.addEventListener('click', function () { if (window.__openOrders) window.__openOrders(); });
+  var ord = document.getElementById('ordSheet');
+  if (ord) { var x = ord.querySelector('[data-ordx]'); if (x) x.addEventListener('click', function () { var sc = ord.querySelector('.scrim'); if (sc) sc.click(); }); }
+})();
 </script>
 </body>
 </html>
