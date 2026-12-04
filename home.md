@@ -19,7 +19,7 @@ Tap ORDER on any piece and fill in your name, WhatsApp number and address — or
 Only after Saba confirms your piece. She checks it herself, confirms your order, and then you pay by UPI. Every order gets an Order ID.
 
 **How long does delivery take?**
-Your order is sent by post, so delivery takes as long as the post office takes — there is no fixed number of days. Shipping is free on orders above ₹499.
+Delivery is by post, and the time depends on your PIN code: 1–2 days in Hyderabad, 2–4 days in Telangana and Andhra Pradesh, 3–5 days in nearby states, and 6–7 days in the rest of India. Delivery charges are ₹39 to ₹59 by distance — free on orders above ₹499.
 
 **Can I return a piece if I change my mind?**
 No — all sales are final, and we do not accept returns. Please choose carefully. If you are not sure about a piece, message Saba on Instagram or call 86866 90764 before you order; she is happy to answer your questions.
