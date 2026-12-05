@@ -1729,6 +1729,22 @@ body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!impo
 .prod .meta{background:#FFFFFF!important}
 .set-sheet .panel,.panel{background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sm-panel{background:#FFFFFF!important}
+/* Gold Plated = the Lush spread (user ref 2026-12-05): tilted, overlapping
+   cards, an established brand board. Drift/drag/wheel/phone-scroll keep
+   working; hover straightens the card out of the spread. The 22px track
+   padding absorbs the first card's negative margin so the -50% drift
+   loop stays seamless. */
+#gpRail{padding:34px 0 42px}
+#gpTrack{padding-left:22px}
+#gpTrack>*{margin-left:-22px}
+#gpTrack .bt{border-radius:14px;box-shadow:0 22px 38px rgba(0,0,0,.42)}
+#gpTrack .bt:nth-child(4n+1){transform:rotate(-3.2deg)}
+#gpTrack .bt:nth-child(4n+2){transform:rotate(2.6deg) translateY(12px)}
+#gpTrack .bt:nth-child(4n+3){transform:rotate(-1.8deg) translateY(5px)}
+#gpTrack .bt:nth-child(4n+4){transform:rotate(3.4deg) translateY(14px)}
+#gpTrack .disc{transform:rotate(-2deg)}
+#gpTrack .bt:hover{transform:rotate(0deg) scale(1.05) translateY(-4px);z-index:6}
+
 /* Gold Plated strip interaction (user order 2026-12-05): the original
    hover-pause (.gp-rail:hover .gp-track, in the strip's own block) only
    TIES the drift shorthand .gp-rail.gp-live .gp-track on specificity
