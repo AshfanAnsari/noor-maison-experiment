@@ -697,9 +697,16 @@ body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!impo
 .fa-col a:hover{color:#A37F2C}
 .fa-giant{position:relative;overflow:hidden;margin-top:30px;background:radial-gradient(120% 95% at 18% 0%,rgba(255,238,196,.95),rgba(255,238,196,0) 55%),linear-gradient(180deg,#FFFFFF 0%,#F5E5BC 26%,#E3C078 52%,#B98A2F 78%,#7A5A18 100%)}
 .fa-word{display:block;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(54px,14.2vw,250px);line-height:.78;letter-spacing:.015em;text-align:center;color:#FFFBEE;white-space:nowrap;transform:translateY(14%)}
-.fa-bar{position:relative;display:flex;justify-content:space-between;gap:14px;padding:13px var(--pad,4vw);background:#6E4E14;font-size:12px;color:rgba(255,251,238,.94)}
-.fa-bar a{color:rgba(255,251,238,.92);text-decoration:none}
-@media(max-width:760px){.fa-top{grid-template-columns:1fr 1fr;padding-top:40px}.fa-brand{grid-column:1/-1}.fa-bar{flex-wrap:wrap}}
+.fa-copy{margin-top:14px;font-size:12px;color:#8A6D35}
+/* The tabbar's global body padding left an 80px void under the footer -
+   on the emerald ground it showed as a green block. The footer now owns
+   the end of the page: no body padding, and on phone the tabbar clearance
+   lives inside the gold gradient instead. Wordmark shows in full. */
+html body{padding-bottom:0}
+.fa-word{transform:none}
+@media(max-width:760px){.fa-giant{padding-bottom:calc(80px + env(safe-area-inset-bottom))}}
+
+@media(max-width:760px){.fa-top{grid-template-columns:1fr 1fr;padding-top:40px}.fa-brand{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -827,12 +834,13 @@ body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!impo
         <p class="fa-name">NOOR MAISON <span>BY SABA</span></p>
         <p class="fa-blurb">Korean-imported, anti-tarnish jewellery — necklace sets, earrings, Turkish bracelets, pendants and rings.</p>
         <p class="fa-addr">22-1-809 NOORKHAN BAZAR, HYDERABAD 500024</p>
+        <p class="fa-copy">&copy; 2026 Noor Maison by Saba — Hyderabad, India</p>
       </div>
       <nav class="fa-col"><h4>SHOP</h4><a href="explore">Explore</a><a href="./#collection">The Collection</a><a href="./#gold-plated">Gold Plated</a><a href="nails">Nails</a></nav>
       <nav class="fa-col"><h4>HELP</h4><a href="terms">Terms</a><a href="privacy">Privacy</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a></nav>
       <nav class="fa-col"><h4>CONNECT</h4><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">@noormaison_by_saba</a></nav>
     </div>
-    <div class="fa-giant"><span class="fa-word" aria-hidden="true">NOOR MAISON</span><div class="fa-bar"><p>&copy; 2026 Noor Maison by Saba — Hyderabad, India</p><p><a href="privacy">Privacy</a> &nbsp;·&nbsp; <a href="terms">Terms</a></p></div></div>
+    <div class="fa-giant"><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
   </footer>
 </div>
 
