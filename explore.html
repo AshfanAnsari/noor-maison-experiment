@@ -664,6 +664,14 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   #cartBtn{position:relative}
   .ord-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,90,30,.25);background:rgba(255,255,255,.8);color:#5C4517;font-size:16px;line-height:1;cursor:pointer;z-index:3}
 </style>
+
+<style>
+/* Deep Obsidian-Emerald ground - EXPERIMENT ONLY (user order 2026-12-05).
+   Page ground goes near-black emerald; page-level text flips to warm cream
+   so type stays readable. Cards and panels keep their own surfaces. */
+:root{--ink:#F2E9D5;--muted:#C3B08A}
+body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!important;color:#F2E9D5}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -925,7 +933,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
         <a class="ord-place ord-pay" id="ordPayBtn" href="#">Pay with UPI</a>
         <p class="ord-fine" id="ordPayNote"></p>
       </div>
-      <p class="ord-fine">Saba will confirm your order, then you pay by UPI. Your order is saved under Cart &rarr; Your Orders.</p>
+      <p class="ord-fine">Saba will confirm your order, then you pay by UPI. Your order is saved under Bag &rarr; Your Orders.</p>
       <button type="button" class="ord-place" id="ordDoneBtn">Done</button>
     </div>
   </div>

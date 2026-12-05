@@ -708,6 +708,14 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
   #cartBtn{position:relative}
   .ord-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(124,90,30,.25);background:rgba(255,255,255,.8);color:#5C4517;font-size:16px;line-height:1;cursor:pointer;z-index:3}
 </style>
+
+<style>
+/* Deep Obsidian-Emerald ground - EXPERIMENT ONLY (user order 2026-12-05).
+   Page ground goes near-black emerald; page-level text flips to warm cream
+   so type stays readable. Cards and panels keep their own surfaces. */
+:root{--ink:#F2E9D5;--muted:#C3B08A}
+body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!important;color:#F2E9D5}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -930,9 +938,7 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
         <a class="ord-place ord-pay" id="ordPayBtn" href="#">Pay with UPI</a>
         <p class="ord-fine" id="ordPayNote"></p>
       </div>
-      <p class="ord-fine">Saba will confirm your order, then you pay by UPI. Your order is saved under Cart &rarr; Your Orders.</p>
-      <a class="ord-place ord-ig" id="ordIgBtn" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener">Send this order to Saba on Instagram</a>
-        <p class="ord-ig-note">Tap the button above — your order details are copied for you. Just paste them in the Instagram chat and press send.</p>
+      <p class="ord-fine">Saba will confirm your order, then you pay by UPI. Your order is saved under Bag &rarr; Your Orders.</p>
         <button type="button" class="ord-place" id="ordDoneBtn">Done</button>
     </div>
   </div>
@@ -1783,7 +1789,7 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
   window.__openOrders = function(){
     var box = document.getElementById('ordList'); var all = orders();
     if(!all.length){ box.innerHTML = '<p class="ord-empty">No orders yet. Pick a piece from the Catalogue and tap Order.</p>'; }
-    else { box.innerHTML = all.map(function(o){ return '<div class="ord-item"><b>' + o.name + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + o.oid + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00B7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p><a class="ord-ig-link" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener" data-oid="' + o.oid + '">Send this order to Saba on Instagram</a></div>'; }).join('');
+    else { box.innerHTML = all.map(function(o){ return '<div class="ord-item"><b>' + o.name + ' \u00d7 ' + o.qty + '</b><p>Order ID ' + o.oid + ' \u00b7 ' + new Date(o.when).toLocaleDateString('en-IN', {day:'numeric', month:'short'}) + (o.amount ? ' \u00B7 ' + inr(o.amount) : '') + '<br>Status: Waiting for Saba to confirm</p></div>'; }).join('');
     box.querySelectorAll('.ord-ig-link').forEach(function(a){ a.addEventListener('click', function(){ var hit = orders().filter(function(x){ return x.oid === a.getAttribute('data-oid'); })[0]; if(hit) igCopy(hit); }); }); }
     listSheet.classList.add('open');
   };
