@@ -1729,6 +1729,17 @@ body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!impo
 .prod .meta{background:#FFFFFF!important}
 .set-sheet .panel,.panel{background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .sm-panel{background:#FFFFFF!important}
+/* Gold Plated strip interaction (user order 2026-12-05): the original
+   hover-pause (.gp-rail:hover .gp-track, in the strip's own block) only
+   TIES the drift shorthand .gp-rail.gp-live .gp-track on specificity
+   (0,3,0 each) and wins by source order alone — one later re-declaration
+   of the shorthand silently resets play-state to running. Restated here
+   at ID strength (2,1,0), last in the cascade, so it cannot be beaten.
+   Grab cursor + no native image/link drag, for the drag-scrub script. */
+#gpRail:hover #gpTrack{animation-play-state:paused}
+#gpRail{cursor:grab}
+#gpRail.gp-drag{cursor:grabbing}
+#gpRail a,#gpRail img{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -4143,6 +4154,103 @@ body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!impo
     track.appendChild(c);
   });
   rail.classList.add('gp-live');
+})();
+</script>
+<script>
+/* Gold Plated strip: drag + wheel control (user, 2026-12-05).
+   Hover pauses the drift via CSS. On desktop the drift is a CSS
+   animation, so dragging scrubs the animation's currentTime with
+   the Web Animations API (38000ms of currentTime = half the track
+   width = one full set of cards), and the mouse wheel scrubs it
+   too instead of scrolling the page past it. Everything is gated
+   on the drift animation actually existing — where it does not
+   (prefers-reduced-motion, or any build with the animation off)
+   the rail keeps its native scroll and none of this runs. Touch
+   pointers are ignored, so phone scrolling is never fought. */
+(function(){
+  var rail = document.getElementById('gpRail'), track = document.getElementById('gpTrack');
+  if(!rail || !track) return;
+  var DUR = 38000;
+  function anim(){
+    var list = track.getAnimations();
+    for(var i = 0; i < list.length; i++){
+      if(list[i].playState !== 'idle' && list[i].currentTime !== null) return list[i];
+    }
+    return null;
+  }
+  function pxToMs(dx){
+    var half = track.scrollWidth / 2;
+    return half > 0 ? dx * (DUR / half) : 0;
+  }
+  function wrap(t){ return ((t % DUR) + DUR) % DUR; }
+
+  var dragging = false, startX = 0, startT = 0, moved = 0, suppressClick = false;
+
+  /* a press on a card must not turn into a native image/link drag */
+  rail.addEventListener('dragstart', function(e){ e.preventDefault(); });
+
+  function onMove(e){
+    if(!dragging) return;
+    var a = anim(); if(!a) return;
+    var dx = e.clientX - startX;
+    if(Math.abs(dx) > moved) moved = Math.abs(dx);
+    /* hand moves left -> content follows left -> time advances */
+    a.currentTime = wrap(startT - pxToMs(dx));
+  }
+  function onUp(){
+    if(!dragging) return;
+    dragging = false;
+    rail.classList.remove('gp-drag');
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    if(moved > 6){
+      suppressClick = true;
+      /* the click fires right after pointerup; clear any stale flag
+         shortly after so a later genuine tap is never eaten */
+      setTimeout(function(){ suppressClick = false; }, 400);
+    }
+    var a = anim();
+    if(a && !rail.matches(':hover')) a.play();
+  }
+  rail.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'touch') return;
+    var a = anim(); if(!a) return;
+    suppressClick = false;
+    dragging = true; moved = 0;
+    startX = e.clientX; startT = a.currentTime;
+    a.pause();
+    rail.classList.add('gp-drag');
+    try { rail.setPointerCapture(e.pointerId); } catch(err){}
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+  });
+
+  /* a real drag must not become a card tap on release */
+  rail.addEventListener('click', function(e){
+    if(suppressClick){
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick = false;
+    }
+  }, true);
+
+  /* if a drag left the animation WAAPI-paused, leaving the rail
+     always restarts the drift */
+  rail.addEventListener('mouseleave', function(){
+    if(dragging) return;
+    var a = anim(); if(a) a.play();
+  });
+
+  rail.addEventListener('wheel', function(e){
+    var a = anim(); if(!a) return;
+    var d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if(e.deltaMode === 1) d *= 16; /* lines -> px */
+    if(!d) return;
+    e.preventDefault();
+    a.currentTime = wrap(a.currentTime + pxToMs(d));
+  }, { passive: false });
 })();
 </script>
 <script>
