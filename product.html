@@ -715,6 +715,11 @@ window.NM_PAY = { upiId: '', upiName: '', prices: {} };
    so type stays readable. Cards and panels keep their own surfaces. */
 :root{--ink:#F2E9D5;--muted:#C3B08A}
 body{background:linear-gradient(180deg,#0D3B2B 0%,#07271D 42%,#030D09 100%)!important;color:#F2E9D5}
+/* White where white works (user order 2026-12-05): the buying surfaces go
+   clean white like the big stores - card plates, all sheets, search panel. */
+.prod .meta{background:#FFFFFF!important}
+.set-sheet .panel,.panel{background:#FFFFFF!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.sm-panel{background:#FFFFFF!important}
 </style>
 </head>
 <body>
