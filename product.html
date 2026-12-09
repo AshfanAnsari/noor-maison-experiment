@@ -764,7 +764,6 @@ html body{padding-bottom:0}
 .pd-addbtn[disabled]{opacity:.55;cursor:not-allowed}
 .pd-addbtn-desk{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;letter-spacing:.04em}
 .pd-addbtn-bar{flex:1;padding:12px 0;border-radius:999px;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase}
-.sb-price{flex:0 0 auto;align-self:center;font-size:18px;font-weight:800;color:#3a2a12;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -952,18 +951,14 @@ html body{padding-bottom:0}
   </footer>
 </div>
 
-<!-- Sticky bottom bar (Flipkart signature): TALK TO SABA is exactly the
-     old FAB's action (her Instagram DM link, new tab); ORDER carries
-     id=pdOrder so the product script can stamp its data-order and the
-     order script opens the usual sheet. The FAB itself is gone — this
-     bar replaces it, and it also replaces the phone tab bar here. -->
+<!-- Sticky bottom bar (Flipkart signature): ADD TO BAG + ORDER only
+     (user order, 2026-12-09 — no Talk link and no price in this bar;
+     Talk to Saba lives in the buy column). ORDER carries id=pdOrder
+     so the product script can stamp its data-order and the order
+     script opens the usual sheet. The FAB itself is gone — this bar
+     replaces it, and it also replaces the phone tab bar here. -->
 <div class="sticky-bar">
   <div class="sticky-in">
-    <a class="sb-talk" href="https://ig.me/m/noormaison_by_saba" target="_blank" rel="noopener" aria-label="Talk to Saba on Instagram">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 12a8 8 0 01-8 8H4l2.3-2.9A8 8 0 1121 12z"/></svg>
-      <span>Talk to Saba</span>
-    </a>
-    <span class="sb-price" id="sbPrice"></span>
     <button type="button" class="pd-addbtn pd-addbtn-bar" id="pdAddBar">Add to Bag</button>
     <button type="button" class="sb-order" id="pdOrder">Order</button>
   </div>
@@ -971,7 +966,7 @@ html body{padding-bottom:0}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- No phone tab bar and no Settings sheet on product pages: the top
-     bar carries Cart, and the sticky bottom bar carries Talk + Order. -->
+     bar carries Cart, and the sticky bottom bar carries Add + Order. -->
 
 <div class="set-sheet ord-sheet" id="ordSheet" role="dialog" aria-modal="true" aria-label="Order">
   <div class="scrim" data-close></div>
@@ -2556,8 +2551,8 @@ document.addEventListener('DOMContentLoaded', function(){
    from the live PDP pattern. The emerald buttons fill the nm_bag bag
    (localStorage [{id, qty}]); the customer stays on the page, the
    button confirms with "Added ✓" for 1.5s, and the header bag badge
-   (.bag-bdg) paints the bag's total quantity. The sticky bar also
-   gains the piece price, mirroring the live bar's composition.
+   (.bag-bdg) paints the bag's total quantity. The sticky bar carries
+   only the two buttons (user order, 2026-12-09) — no price in the bar.
    Note: the header script above still repaints .bag-bdg from
    nm_orders when an order is placed — same trade-off the live PDP
    resolved by changing its painter; here the bag count wins on load
@@ -2573,14 +2568,10 @@ document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.bag-bdg').forEach(function(b){ b.textContent = n; b.hidden = !n; });
   }
   paintBadge();
-  /* price and the out-of-stock state land after this script runs
-     (the product script disables the Order buttons for an oos piece;
-     the price row fills from the payment config / live layer), so
-     poll briefly and mirror both — the live PDP's approach. */
-  var barPrice = document.getElementById('sbPrice');
+  /* the out-of-stock state lands after this script runs (the product
+     script disables the Order buttons for an oos piece), so poll
+     briefly and mirror it — the live PDP's approach. */
   function sync(){
-    var pp = document.getElementById('pdPrice');
-    if(barPrice && pp && pp.textContent) barPrice.textContent = pp.textContent;
     var ob = document.getElementById('pdOrder');
     var oos = !!(ob && ob.disabled);
     addBtns.forEach(function(b){ b.disabled = oos; });
