@@ -1783,6 +1783,19 @@ html body{padding-bottom:0}
 
 @media(max-width:760px){.fa-top{grid-template-columns:1fr 1fr;padding-top:40px}.fa-brand{grid-column:1/-1}}
 </style>
+<style>
+/* EMERALD PASS (experiment, 2026-12-09) */
+/* Third brand colour: emerald. Eyebrows, the low-stock badge and the
+   footer column headings take it; the giant footer band trades its
+   gold gradient for the same structure in emerald. Gold stays the
+   metal everywhere else. */
+.cc-eyebrow,.gd-eyebrow,.faq2-eyebrow,.std-eyebrow,.arc-eyebrow{color:#14532D}
+.nm-guide .gd-eyebrow{color:#14532D} /* .nm-guide p (page rule) outranks the single class above */
+.badge.low{background:linear-gradient(180deg,#1F7B4B,#14532D);color:#F2F9F3;box-shadow:0 8px 22px rgba(20,83,45,.35)}
+.badge.low::before{background:#A7E8BC}
+.fa-col h4{color:#14532D}
+.fa-giant{background:radial-gradient(120% 95% at 18% 0%,rgba(214,236,220,.9),rgba(214,236,220,0) 55%),linear-gradient(180deg,#FFFFFF 0%,#E7F1E8 6%,#A8C6AE 13%,#5E8F6E 22%,#2F7350 34%,#14532D 55%,#14532D 100%)}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
