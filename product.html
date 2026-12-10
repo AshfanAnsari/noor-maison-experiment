@@ -1814,6 +1814,21 @@ if(window.__nmExtra){ for(var __k in window.__nmExtra){ PRODUCTS[__k] = window._
       sheet.classList.add('open');
     });
   });
+  /* Cart Buy-this-now / Place Order entry (2026-12-10): open the order
+     sheet for any piece by id, same state as a card Order tap. */
+  window.__openOrderFor = function(id, name, cat, img, q){
+    cur = { id: id, name: name, cat: cat, img: img || '' };
+    qty = q || 1; qVal.textContent = String(qty); err.hidden = true;
+    document.getElementById('ordImg').src = cur.img;
+    document.getElementById('ordName').textContent = cur.name;
+    document.getElementById('ordCat').textContent = cur.cat;
+    updTotal();
+    document.getElementById('ordForm').hidden = false;
+    document.getElementById('ordDone').hidden = true;
+    var pb = document.getElementById('ordPlace'); if(pb){ pb.disabled = false; pb.textContent = 'Place Order'; }
+    sheet.classList.add('open');
+    if (window.NM_AUTH && NM_AUTH.prefill) NM_AUTH.prefill();
+  };
   document.getElementById('qMinus').addEventListener('click', function(){ if(qty > 1){ qty--; qVal.textContent = qty; updTotal(); } });
   document.getElementById('qPlus').addEventListener('click', function(){ if(qty < 9){ qty++; qVal.textContent = qty; updTotal(); } });
   document.getElementById('ordPlace').addEventListener('click', function(){
@@ -3570,9 +3585,12 @@ document.addEventListener('DOMContentLoaded', function(){
   sheet.querySelector('.ct-close').addEventListener('click', close);
   function buyNow(id){
     close();
-    var btn = document.querySelector('[data-order="' + id + '"]');
-    if (btn) { setTimeout(function(){ btn.click(); }, 420); }
-    else { location.href = 'product?p=' + encodeURIComponent(id); }
+    var p = cache[id] || {};
+    var item = bag().find(function(i){ return i.id === id; });
+    setTimeout(function(){
+      if (window.__openOrderFor) __openOrderFor(id, p.name || id, p.category || '', (p.photos && p.photos[0]) || '', item ? (item.qty||1) : 1);
+      else location.href = 'product?p=' + encodeURIComponent(id);
+    }, 420);
   }
   body.addEventListener('click', function(e){
     var btn = e.target.closest('[data-act]'); if (!btn) return;
