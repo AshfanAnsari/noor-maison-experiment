@@ -733,17 +733,17 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 }
 </script>
 <style>
-/* AURORA FLUID PULL-RISE FOOTER (experiment, 2026-12-10) */
-/* Live undulating fluid aurora rendered on a low-resolution 2D canvas
-   (.fa-fluid) inside .fa-aurora, driven by overscroll pull past the
-   document bottom (level, wave energy, and subtle pointer-x localisation).
-   Particle texture (2026-12-10): ::before carries monochrome SVG
-   feTurbulence grain (overlay) and ::after carries sparse radial-soft
-   cream/champagne/mint dust particles (screen), scaled by --fa-tex so
-   grain and particles live inside the fluid body and vanish when drained.
-   Default CSS is the static risen wavy end state (also used for no-JS
-   and prefers-reduced-motion); html.nm-aurora-js sets the drained resting
-   state before first paint. */
+/* AURORA FLUID PULL-RISE FOOTER (WebGL fluid, 2026-12-10) */
+/* Live undulating fluid aurora rendered via a WebGL1 fullscreen-quad
+   fragment shader (.fa-fluid) inside .fa-aurora, driven by overscroll pull
+   past the document bottom (level, wave energy, and subtle pointer-x
+   localisation). Fine dither grain and suspended cream/champagne/mint
+   particles are computed procedurally in-shader and vanish when drained;
+   CSS ::before/::after texture layers are disabled while .is-gl is active
+   and retained for the 2D canvas / static CSS fallbacks.
+   Default CSS is the static risen wavy end state (also used for no-JS,
+   prefers-reduced-motion, and context-loss fallback); html.nm-aurora-js
+   sets the drained resting state before first paint. */
 .fa-giant{background:#FFFFFF;padding-top:clamp(92px,13vw,172px)}
 .fa-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:opacity;transform:translate3d(0,0,0);opacity:1;--fa-tex:1;background:
   radial-gradient(88% 82% at 24% 104%,#14532D 0%,#14532D 46%,#2F7350 61%,#5E8F6E 74%,#A8C6AE 85%,#E7F1E8 93%,rgba(231,241,232,0) 100%),
@@ -754,9 +754,12 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 .fa-aurora::before,.fa-aurora::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
   -webkit-mask-image:linear-gradient(to top,#000 0%,#000 58%,rgba(0,0,0,.72) 82%,transparent 98%);
   mask-image:linear-gradient(to top,#000 0%,#000 58%,rgba(0,0,0,.72) 82%,transparent 98%)}
+.fa-aurora.is-gl::before,.fa-aurora.is-gl::after{content:none}
+.fa-aurora.is-css-fallback .fa-fluid{display:none}
 .fa-aurora::before{opacity:calc(.16 * var(--fa-tex,1));mix-blend-mode:overlay;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='223' height='223'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:223px 223px}
 .fa-aurora::after{opacity:calc(.92 * var(--fa-tex,1));mix-blend-mode:screen;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'><defs><radialGradient id='c'><stop offset='0%' stop-color='%23FBF3DF'/><stop offset='40%' stop-color='%23FBF3DF' stop-opacity='.5'/><stop offset='100%' stop-color='%23FBF3DF' stop-opacity='0'/></radialGradient><radialGradient id='g'><stop offset='0%' stop-color='%23F5E5BC'/><stop offset='40%' stop-color='%23F5E5BC' stop-opacity='.5'/><stop offset='100%' stop-color='%23F5E5BC' stop-opacity='0'/></radialGradient><radialGradient id='m'><stop offset='0%' stop-color='%23DCF0E2'/><stop offset='40%' stop-color='%23DCF0E2' stop-opacity='.45'/><stop offset='100%' stop-color='%23DCF0E2' stop-opacity='0'/></radialGradient></defs><g fill='url(%23c)' opacity='.42'><circle cx='717' cy='242' r='1.2'/><circle cx='846' cy='202' r='2'/><circle cx='855' cy='86' r='1.6'/><circle cx='468' cy='212' r='1'/><circle cx='242' cy='192' r='2.1'/><circle cx='147' cy='166' r='1.3'/><circle cx='199' cy='97' r='1.5'/><circle cx='483' cy='66' r='1.1'/><circle cx='220' cy='74' r='2'/><circle cx='1057' cy='208' r='1.1'/><circle cx='1384' cy='149' r='1.5'/><circle cx='1224' cy='151' r='2.1'/><circle cx='1288' cy='93' r='1.1'/></g><g fill='url(%23c)' opacity='.22'><circle cx='626' cy='191' r='1.2'/><circle cx='879' cy='154' r='1.4'/><circle cx='739' cy='145' r='2.2'/><circle cx='871' cy='241' r='2.9'/><circle cx='634' cy='119' r='1.3'/><circle cx='770' cy='121' r='1.2'/><circle cx='548' cy='115' r='1.2'/><circle cx='284' cy='145' r='1.4'/><circle cx='47' cy='208' r='1.4'/><circle cx='58' cy='183' r='1'/><circle cx='155' cy='244' r='2.8'/><circle cx='417' cy='140' r='1'/><circle cx='354' cy='121' r='1.3'/><circle cx='992' cy='199' r='1.8'/><circle cx='1090' cy='163' r='3.1'/><circle cx='1164' cy='198' r='2.9'/><circle cx='1023' cy='131' r='1.2'/><circle cx='990' cy='136' r='1.2'/></g><g fill='url(%23g)' opacity='.46'><circle cx='902' cy='149' r='1.4'/><circle cx='782' cy='248' r='1.8'/><circle cx='706' cy='207' r='1.6'/><circle cx='699' cy='75' r='1.2'/><circle cx='784' cy='77' r='1.6'/><circle cx='569' cy='73' r='2'/><circle cx='745' cy='80' r='1.9'/><circle cx='172' cy='162' r='1.3'/><circle cx='25' cy='226' r='1.1'/><circle cx='69' cy='92' r='1.5'/><circle cx='315' cy='82' r='1.8'/><circle cx='1247' cy='196' r='1'/><circle cx='936' cy='188' r='1.5'/><circle cx='1358' cy='166' r='1.8'/><circle cx='1160' cy='85' r='2'/><circle cx='1402' cy='85' r='1.7'/></g><g fill='url(%23g)' opacity='.24'><circle cx='644' cy='234' r='3'/><circle cx='800' cy='184' r='3.2'/><circle cx='911' cy='71' r='1.2'/><circle cx='874' cy='76' r='1.9'/><circle cx='677' cy='67' r='1.4'/><circle cx='730' cy='66' r='1.3'/><circle cx='413' cy='239' r='2.9'/><circle cx='151' cy='77' r='1.4'/><circle cx='1322' cy='88' r='1.7'/><circle cx='1411' cy='115' r='1.1'/></g><g fill='url(%23m)' opacity='.36'><circle cx='724' cy='185' r='1.5'/><circle cx='619' cy='152' r='1.3'/><circle cx='563' cy='187' r='1.4'/><circle cx='591' cy='191' r='1.3'/><circle cx='628' cy='65' r='1.2'/><circle cx='26' cy='183' r='1.2'/><circle cx='257' cy='213' r='2.1'/><circle cx='1199' cy='146' r='1.5'/><circle cx='1326' cy='193' r='2'/><circle cx='1387' cy='240' r='2'/><circle cx='1071' cy='82' r='1.2'/></g></svg>");background-size:1440px 100%;background-position:center bottom;background-repeat:repeat-x}
-html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
+html.nm-aurora-js .fa-aurora{opacity:.16;--fa-tex:0}
+html.nm-aurora-js .fa-aurora:not(.is-css-fallback){background:none}
 .fa-word{position:relative;z-index:2;color:#FBF3DF}
 </style>
 </head>
@@ -2292,19 +2295,19 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
 })();
 </script>
 <script>
-/* Footer fluid aurora pull-to-rise (experiment, 2026-12-10):
+/* Footer fluid aurora pull-to-rise (WebGL fluid, 2026-12-10):
    rises only on overscroll pull past the document bottom (touch drag up or
    wheel down) with rubber-band resistance, renders a live undulating liquid
-   aurora wave on a small 2D canvas with horizontal colour-zone bleeding and
-   subtle pointer-x localisation while risen/pulling, pauses rAF whenever
-   drained or off-screen, and eases back down to residue on release. */
+   aurora wave via a WebGL1 fragment shader with horizontal colour-zone
+   bleeding, subtle pointer-x localisation, and procedural grain/particles
+   inside the body, falls back cleanly to a 2D canvas or static CSS on
+   WebGL unavailability/context loss, pauses rAF whenever drained or
+   off-screen, and eases back down to residue on release. */
 (function(){
   var band = document.querySelector('.fa-giant');
   var aurora = band && band.querySelector('.fa-aurora');
   var canvas = aurora && aurora.querySelector('.fa-fluid');
   if(!band || !aurora || !canvas) return;
-  var ctx = canvas.getContext ? canvas.getContext('2d', { alpha: false }) : null;
-  if(!ctx) return;
 
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -2341,6 +2344,22 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
 
   var cw = 0;
   var ch = 0;
+
+  /* WebGL1 state */
+  var gl = null;
+  var glProg = null;
+  var glBuf = null;
+  var uRes = null;
+  var uLevel = null;
+  var uPtr = null;
+  var uTime = null;
+  var uEnergy = null;
+  var uTex = null;
+  var useGL = false;
+  var glLost = false;
+
+  /* 2D canvas fallback state */
+  var ctx2d = null;
   var imgData = null;
   var surfArr = null;
   var scaleArr = null;
@@ -2351,25 +2370,288 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
     ? function(){ return performance.now(); }
     : function(){ return Date.now(); };
 
+  var VS_SRC =
+    'attribute vec2 a_pos;\n' +
+    'varying vec2 v_uv;\n' +
+    'void main(){\n' +
+    '  v_uv = a_pos * 0.5 + 0.5;\n' +
+    '  gl_Position = vec4(a_pos, 0.0, 1.0);\n' +
+    '}';
+
+  /* Fullscreen-quad fragment shader:
+     - Multi-harmonic + slow value-noise wave horizon that drifts & breathes
+     - Gaussian swell (+7.5% peak) chasing pointer x, scaled by level
+     - Horizontal colour bleed between champagne (#F5E5BC) and mint (#E7F1E8)
+       stepping down through sage (#A8C6AE/#5E8F6E) to deep emerald (#14532D)
+     - Procedural stippled grain, interleaved dither (kills 8-bit banding),
+       and two staggered sparse layers of soft cream/champagne/mint particles
+       suspended inside the body and vanishing completely when drained */
+  var FS_SRC =
+    '#ifdef GL_FRAGMENT_PRECISION_HIGH\n' +
+    'precision highp float;\n' +
+    '#else\n' +
+    'precision mediump float;\n' +
+    '#endif\n' +
+    'varying vec2 v_uv;\n' +
+    'uniform vec2 u_res;\n' +
+    'uniform float u_level;\n' +
+    'uniform vec2 u_ptr;\n' +
+    'uniform float u_time;\n' +
+    'uniform float u_energy;\n' +
+    'uniform float u_tex;\n' +
+    'float hash11(float p){\n' +
+    '  p = fract(p * 0.1031);\n' +
+    '  p *= p + 33.33;\n' +
+    '  return fract(p * (p + p));\n' +
+    '}\n' +
+    'float hash21(vec2 p){\n' +
+    '  vec3 p3 = fract(vec3(p.xyx) * 0.1031);\n' +
+    '  p3 += dot(p3, p3.yzx + 33.33);\n' +
+    '  return fract((p3.x + p3.y) * p3.z);\n' +
+    '}\n' +
+    'vec2 hash22(vec2 p){\n' +
+    '  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));\n' +
+    '  p3 += dot(p3, p3.yzx + 33.33);\n' +
+    '  return fract((p3.xx + p3.yz) * p3.zy);\n' +
+    '}\n' +
+    'float vnoise1(float x){\n' +
+    '  float i = floor(x);\n' +
+    '  float f = fract(x);\n' +
+    '  float u = f * f * (3.0 - 2.0 * f);\n' +
+    '  return mix(hash11(i), hash11(i + 1.0), u);\n' +
+    '}\n' +
+    'void addParticles(vec2 coord, float scale, vec2 seedOff, float thresh,\n' +
+    '                  float rMin, float rMax, float alphaMax, float t,\n' +
+    '                  inout vec3 col, float env){\n' +
+    '  vec2 p = coord * scale + seedOff;\n' +
+    '  vec2 cell = floor(p);\n' +
+    '  vec2 local = fract(p);\n' +
+    '  float keep = hash21(cell + 17.3);\n' +
+    '  if(keep < thresh) return;\n' +
+    '  vec2 rnd = hash22(cell);\n' +
+    '  vec2 drift = vec2(sin(t * 0.34 + keep * 6.283), cos(t * 0.27 + rnd.x * 6.283)) * 0.075;\n' +
+    '  vec2 center = mix(vec2(0.24), vec2(0.76), rnd) + drift;\n' +
+    '  float rad = mix(rMin, rMax, hash21(cell + 41.7));\n' +
+    '  float d = length(local - center);\n' +
+    '  float mask = smoothstep(rad, rad * 0.14, d);\n' +
+    '  if(mask <= 0.001) return;\n' +
+    '  float tint = hash21(cell + 73.1);\n' +
+    '  vec3 pCol = tint < 0.38 ? vec3(0.9843, 0.9529, 0.8745)\n' +
+    '            : (tint < 0.74 ? vec3(0.9608, 0.8980, 0.7373) : vec3(0.8627, 0.9412, 0.8863));\n' +
+    '  col = mix(col, 1.0 - (1.0 - col) * (1.0 - pCol), mask * alphaMax * env);\n' +
+    '}\n' +
+    'void main(){\n' +
+    '  float nx = v_uv.x;\n' +
+    '  float ny = 1.0 - v_uv.y;\n' +
+    '  float rise = 1.0 - pow(1.0 - u_level, 1.85);\n' +
+    '  float baseY = 0.87 - 0.64 * rise;\n' +
+    '  float ampMod = 0.86 + 0.14 * sin(u_time * 0.31);\n' +
+    '  float amp = (0.036 + 0.052 * rise + 0.022 * u_energy) * ampMod;\n' +
+    '  float w1 = sin(nx * 5.4 + u_time * 0.44 + 0.5);\n' +
+    '  float w2 = sin(nx * 9.6 - u_time * 0.33 + 1.8) * 0.58;\n' +
+    '  float w3 = cos(nx * 15.2 + u_time * 0.57 + 0.3) * 0.24;\n' +
+    '  float wn = (vnoise1(nx * 3.8 + u_time * 0.18) - 0.5) * 0.42;\n' +
+    '  float wave = (w1 + w2 + w3 + wn) * 0.54;\n' +
+    '  float loc = u_level * u_ptr.y;\n' +
+    '  float dx = nx - u_ptr.x;\n' +
+    '  float bell = exp(-(dx * dx) / 0.09);\n' +
+    '  float localLift = loc * (0.075 * bell - 0.018 * (1.0 - bell));\n' +
+    '  float poolBoost = 1.0 + loc * 0.20 * bell;\n' +
+    '  float sy = max(0.095, baseY - amp * wave - localLift);\n' +
+    '  float feather = 0.075;\n' +
+    '  float d = ny - sy;\n' +
+    '  if(d <= -feather){ gl_FragColor = vec4(1.0); return; }\n' +
+    '  float bleed = 0.036 * sin(nx * 4.3 - u_time * 0.28 + 2.1) + 0.018 * cos(nx * 8.4 + u_time * 0.24);\n' +
+    '  float bandScale = (0.26 + 0.02 * rise + bleed) / poolBoost;\n' +
+    '  float u = (d + feather) / bandScale;\n' +
+    '  float warm = clamp(0.5 + 0.44 * sin(nx * 3.7 + u_time * 0.26 + 0.9) + 0.12 * sin(nx * 7.1 - ny * 2.2 - u_time * 0.19), 0.0, 1.0);\n' +
+    '  vec3 cWhite = vec3(1.0);\n' +
+    '  vec3 cHorizon = mix(vec3(0.9059, 0.9451, 0.9098), vec3(0.9608, 0.8980, 0.7373), warm);\n' +
+    '  vec3 cSageL = vec3(0.6588, 0.7765, 0.6824);\n' +
+    '  vec3 cSageM = vec3(0.3686, 0.5608, 0.4314);\n' +
+    '  vec3 cEmM = vec3(0.1843, 0.4510, 0.3137);\n' +
+    '  vec3 cEmD = vec3(0.0784, 0.3255, 0.1765);\n' +
+    '  vec3 cEmC = vec3(0.0549, 0.2392, 0.1294);\n' +
+    '  vec3 col;\n' +
+    '  if(u < 0.24) col = mix(cWhite, cHorizon, smoothstep(0.0, 0.24, u));\n' +
+    '  else if(u < 0.44) col = mix(cHorizon, cSageL, (u - 0.24) / 0.20);\n' +
+    '  else if(u < 0.64) col = mix(cSageL, cSageM, (u - 0.44) / 0.20);\n' +
+    '  else if(u < 0.86) col = mix(cSageM, cEmM, (u - 0.64) / 0.22);\n' +
+    '  else if(u < 1.15) col = mix(cEmM, cEmD, (u - 0.86) / 0.29);\n' +
+    '  else col = mix(cEmD, cEmC, clamp((u - 1.15) * 1.4, 0.0, 1.0) * clamp(rise * poolBoost, 0.0, 1.0));\n' +
+    '  if(u_tex > 0.001){\n' +
+    '    float bodyMask = smoothstep(0.06, 0.38, u);\n' +
+    '    float grain = hash21(floor(gl_FragCoord.xy * 0.9));\n' +
+    '    col += (grain - 0.5) * 0.062 * u_tex * bodyMask;\n' +
+    '    float aspect = u_res.x / max(u_res.y, 1.0);\n' +
+    '    vec2 pCoord = vec2(nx * aspect, ny);\n' +
+    '    float partEnv = u_tex * smoothstep(0.16, 0.46, u) * (0.72 + 0.28 * smoothstep(0.45, 1.05, u));\n' +
+    '    addParticles(pCoord, 14.5, vec2(0.0, 0.0), 0.70, 0.045, 0.125, 0.44, u_time, col, partEnv);\n' +
+    '    addParticles(pCoord, 9.5, vec2(3.7, 1.9), 0.78, 0.055, 0.135, 0.34, u_time * 0.8, col, partEnv);\n' +
+    '  }\n' +
+    '  float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));\n' +
+    '  col += (ign - 0.5) * (1.2 / 255.0) * smoothstep(0.0, 0.08, u);\n' +
+    '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);\n' +
+    '}';
+
+  function compileShader(ctx, type, src){
+    var sh = ctx.createShader(type);
+    if(!sh) return null;
+    ctx.shaderSource(sh, src);
+    ctx.compileShader(sh);
+    if(!ctx.getShaderParameter(sh, ctx.COMPILE_STATUS)){
+      ctx.deleteShader(sh);
+      return null;
+    }
+    return sh;
+  }
+
+  function initGL(){
+    try{
+      if(!canvas.getContext) return false;
+      var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true };
+      gl = canvas.getContext('webgl', opts) || canvas.getContext('experimental-webgl', opts);
+      if(!gl) return false;
+      if(gl.isContextLost && gl.isContextLost()) return false;
+
+      var vs = compileShader(gl, gl.VERTEX_SHADER, VS_SRC);
+      var fs = compileShader(gl, gl.FRAGMENT_SHADER, FS_SRC);
+      if(!vs || !fs) return false;
+
+      glProg = gl.createProgram();
+      if(!glProg) return false;
+      gl.attachShader(glProg, vs);
+      gl.attachShader(glProg, fs);
+      gl.linkProgram(glProg);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if(!gl.getProgramParameter(glProg, gl.LINK_STATUS)){
+        gl.deleteProgram(glProg);
+        glProg = null;
+        return false;
+      }
+
+      glBuf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, glBuf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+      var aPos = gl.getAttribLocation(glProg, 'a_pos');
+      if(aPos < 0) return false;
+      gl.useProgram(glProg);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      uRes = gl.getUniformLocation(glProg, 'u_res');
+      uLevel = gl.getUniformLocation(glProg, 'u_level');
+      uPtr = gl.getUniformLocation(glProg, 'u_ptr');
+      uTime = gl.getUniformLocation(glProg, 'u_time');
+      uEnergy = gl.getUniformLocation(glProg, 'u_energy');
+      uTex = gl.getUniformLocation(glProg, 'u_tex');
+      return true;
+    } catch(err){
+      return false;
+    }
+  }
+
+  function init2DFallback(){
+    try{
+      ctx2d = canvas.getContext ? canvas.getContext('2d', { alpha: false }) : null;
+    } catch(err){
+      ctx2d = null;
+    }
+    return !!ctx2d;
+  }
+
+  function handleContextLost(){
+    if(glLost) return;
+    glLost = true;
+    useGL = false;
+    glProg = null;
+    glBuf = null;
+    aurora.classList.remove('is-gl');
+    aurora.classList.add('is-css-fallback');
+  }
+
+  useGL = initGL();
+  if(useGL){
+    aurora.classList.add('is-gl');
+  } else if(!init2DFallback()){
+    aurora.classList.add('is-css-fallback');
+  }
+
+  canvas.addEventListener('webglcontextlost', function(e){
+    if(e && e.preventDefault) e.preventDefault();
+    handleContextLost();
+  }, false);
+
+  canvas.addEventListener('webglcontextrestored', function(){
+    glLost = false;
+    if(initGL()){
+      useGL = true;
+      cw = 0;
+      ch = 0;
+      aurora.classList.remove('is-css-fallback');
+      aurora.classList.add('is-gl');
+      if(reducedMotion) paintStaticReduced();
+      else paint(currentP);
+    }
+  }, false);
+
   function ensureCanvasSize(){
     var rect = band.getBoundingClientRect();
-    var w = Math.max(96, Math.min(160, Math.round((rect.width || 390) / 8)));
-    var h = Math.max(48, Math.min(72, Math.round((rect.height || 215) / 4)));
-    if(w === cw && h === ch && imgData) return;
+    var rw = rect.width || 390;
+    var rh = rect.height || 215;
+    var w, h;
+    if(useGL){
+      /* Cap DPR <= 1.5 and render at reduced resolution for smooth softness & 60fps mobile budget */
+      var scale = Math.min(window.devicePixelRatio || 1, 1.5) * 0.65;
+      w = Math.max(192, Math.min(768, Math.round(rw * scale)));
+      h = Math.max(96, Math.min(360, Math.round(rh * scale)));
+      if(w === cw && h === ch) return false;
+      cw = w;
+      ch = h;
+      canvas.width = cw;
+      canvas.height = ch;
+      return true;
+    }
+    if(!ctx2d) return false;
+    w = Math.max(96, Math.min(160, Math.round(rw / 8)));
+    h = Math.max(48, Math.min(72, Math.round(rh / 4)));
+    if(w === cw && h === ch && imgData) return false;
     cw = w;
     ch = h;
     canvas.width = cw;
     canvas.height = ch;
-    imgData = ctx.createImageData(cw, ch);
+    imgData = ctx2d.createImageData(cw, ch);
     surfArr = new Float32Array(cw);
     scaleArr = new Float32Array(cw);
     warmArr = new Float32Array(cw);
     poolArr = new Float32Array(cw);
+    return true;
   }
 
-  /* Multi-harmonic fluid surface + horizontal colour bleed + pointer-x swell */
-  function drawFluid(p){
+  function drawGL(p, tex){
     ensureCanvasSize();
+    if(!gl || !glProg || glLost) return;
+    if(gl.isContextLost && gl.isContextLost()){
+      handleContextLost();
+      return;
+    }
+    gl.viewport(0, 0, cw, ch);
+    gl.useProgram(glProg);
+    gl.uniform2f(uRes, cw, ch);
+    gl.uniform1f(uLevel, p);
+    gl.uniform2f(uPtr, currentX, locStrength);
+    gl.uniform1f(uTime, fluidTime);
+    gl.uniform1f(uEnergy, motionEnergy);
+    gl.uniform1f(uTex, tex);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  /* 2D canvas fallback: multi-harmonic fluid surface + horizontal colour bleed + pointer-x swell */
+  function drawFluid2D(p){
+    ensureCanvasSize();
+    if(!ctx2d || !imgData) return;
     var rise = 1 - Math.pow(1 - p, 1.85);
     var baseY = 0.87 - 0.64 * rise;
     var ampMod = 0.86 + 0.14 * Math.sin(fluidTime * 0.31);
@@ -2421,7 +2703,6 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
         var warm = warmArr[ix2];
         var r, g, b;
 
-        /* Champagne-mint horizon (#F5E5BC / #E7F1E8) -> sage (#A8C6AE -> #5E8F6E) -> emerald (#2F7350 -> #14532D) */
         if(u < 0.24){
           var k0 = u / 0.24;
           var hr = 231 + 14 * warm;
@@ -2461,7 +2742,6 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
           b = 45 - 12 * k5;
         }
 
-        /* Tiny spatial dither prevents 8-bit gradient banding on upscaled canvas */
         var dith = (((ix2 * 73 + iy * 151) & 7) - 3.5) * 0.16;
         var rv = r + dith;
         var gv = g + dith;
@@ -2472,15 +2752,27 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
         data[idx + 3] = 255;
       }
     }
-    ctx.putImageData(imgData, 0, 0);
+    ctx2d.putImageData(imgData, 0, 0);
+  }
+
+  function drawFluid(p, tex){
+    if(useGL) drawGL(p, tex);
+    else if(ctx2d) drawFluid2D(p);
+  }
+
+  function paintStaticReduced(){
+    if(!aurora.classList.contains('is-css-fallback')) aurora.style.background = 'none';
+    aurora.style.opacity = '1';
+    aurora.style.setProperty('--fa-tex', '1');
+    drawFluid(1, 1);
   }
 
   /* Reduced-motion fallback: paint one static wavy risen frame and exit */
   if(reducedMotion){
-    aurora.style.background = 'none';
-    aurora.style.opacity = '1';
-    aurora.style.setProperty('--fa-tex', '1');
-    drawFluid(1);
+    paintStaticReduced();
+    window.addEventListener('resize', function(){
+      if(ensureCanvasSize()) paintStaticReduced();
+    }, { passive: true });
     return;
   }
 
@@ -2523,7 +2815,7 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
     var tex = p <= 0.001 ? 0 : (1 - Math.pow(1 - p, 1.6));
     aurora.style.opacity = op.toFixed(3);
     aurora.style.setProperty('--fa-tex', tex.toFixed(3));
-    drawFluid(p);
+    drawFluid(p, tex);
   }
 
   function shouldAnimate(){
@@ -2646,16 +2938,25 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
       for(var i = 0; i < entries.length; i++){
         if(entries[i].isIntersecting) vis = true;
       }
-      inView = vis;
+      inView = vis || isNearViewport();
       if(inView){
         if(shouldAnimate()){
           lastFrameTime = 0;
           ensureFrame();
         }
-      } else if(raf){
-        cancelAnimationFrame(raf);
-        raf = 0;
-        lastFrameTime = 0;
+      } else {
+        if(raf){
+          cancelAnimationFrame(raf);
+          raf = 0;
+          lastFrameTime = 0;
+        }
+        if(draining){
+          draining = false;
+          motionEnergy = 0;
+          currentX = 0.5;
+          locStrength = 0;
+          paint(0);
+        }
       }
     }, { rootMargin: '120px 0px' });
     io.observe(band);
@@ -2780,8 +3081,8 @@ html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
   }, { passive: true });
 
   window.addEventListener('resize', function(){
-    ensureCanvasSize();
-    if(!reducedMotion && currentP <= 0.001 && !draining) paint(currentP);
+    if(ensureCanvasSize() && !draining) paint(currentP);
+    else if(!reducedMotion && currentP <= 0.001 && !draining) paint(currentP);
     var m = scrollMetrics();
     if(!m.atBottom && (rawPull > 0 || currentP > 0) && !draining){
       startDrain();
