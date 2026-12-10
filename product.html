@@ -764,18 +764,28 @@ html body{padding-bottom:0}
 .pd-addbtn-desk{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;letter-spacing:.04em}
 .pd-addbtn-bar{flex:1;padding:12px 0;border-radius:999px;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase}
 </style>
+<script>
+/* Pre-paint aurora rest flag (2026-12-10): marks <html> before first paint so
+   the footer aurora starts drained even if the page opens scrolled to the
+   bottom, while leaving no-JS and prefers-reduced-motion at full colour. */
+if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('nm-aurora-js');
+}
+</script>
 <style>
-/* AURORA SCROLL-RISE FOOTER (experiment, 2026-12-09) */
-/* Replaces the static emerald linear-gradient band on .fa-giant with a
-   multi-layer radial-gradient aurora (.fa-aurora) scrubbed by scroll
-   position via transform and opacity only. Default CSS is the full-colour
-   end state (also used for no-JS and prefers-reduced-motion). */
+/* AURORA PULL-RISE FOOTER (experiment, 2026-12-10) */
+/* Keeps the multi-layer radial-gradient aurora (.fa-aurora) driven on
+   transform and opacity only by overscroll pull past the document bottom.
+   Default CSS is the full-colour end state (also used for no-JS and
+   prefers-reduced-motion); html.nm-aurora-js sets the drained resting
+   state before first paint. */
 .fa-giant{background:#FFFFFF;padding-top:clamp(92px,13vw,172px)}
 .fa-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,0,0);opacity:1;background:
   radial-gradient(125% 98% at 40% 106%,rgba(245,229,188,0) 74%,rgba(245,229,188,.48) 85%,rgba(245,229,188,.18) 94%,rgba(245,229,188,0) 100%),
   radial-gradient(135% 104% at 36% 106%,#14532D 0%,#14532D 55%,#2F7350 67%,#5E8F6E 78%,#A8C6AE 87%,#E7F1E8 94%,rgba(231,241,232,0) 100%),
   radial-gradient(135% 96% at 80% 106%,#14532D 0%,#14532D 54%,#2F7350 66%,#5E8F6E 77%,#A8C6AE 87%,rgba(231,241,232,0) 96%),
   radial-gradient(245% 98% at 50% 106%,#14532D 0%,#14532D 62%,rgba(47,115,80,.94) 76%,rgba(94,143,110,.5) 89%,rgba(231,241,232,0) 100%)}
+html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
 .fa-word{position:relative;z-index:2;color:#FBF3DF}
 </style>
 </head>
@@ -2599,33 +2609,235 @@ document.addEventListener('DOMContentLoaded', function(){
 })();
 </script>
 <script>
-/* Footer aurora scroll-rise (experiment, 2026-12-09): rAF-throttled
-   scroll scrub matching index.html's ScrollTrigger traversal. */
+/* Footer aurora pull-to-rise (experiment, 2026-12-10): rises only on
+   overscroll pull past the document bottom (touch drag up or wheel down)
+   with rubber-band resistance, and eases back down to drained on release
+   or upward scroll. */
 (function(){
   var band = document.querySelector('.fa-giant');
   var aurora = band && band.querySelector('.fa-aurora');
   if(!band || !aurora) return;
   if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var REST_Y = 52;         /* % vertical offset at rest (faint pastel residue only) */
+  var REST_OP = 0.16;      /* resting opacity at bottom edge */
+  var MAX_PULL = 280;      /* px of overscroll pull to reach full rise */
+  var RESIST_K = 90;       /* hyperbolic resistance constant (early pull moves more) */
+  var WHEEL_IDLE_MS = 140; /* short beat after last wheel delta before draining */
+  var DRAIN_BASE_MS = 520; /* base return duration (total 520..800ms) */
+  var DRAIN_VAR_MS = 280;  /* extra return duration scaled by rise amount */
+
+  var rawPull = 0;         /* accumulated overscroll pull in px [0..MAX_PULL] */
+  var targetP = 0;         /* mapped pull ratio [0..1] */
+  var currentP = 0;        /* currently painted ratio [0..1] */
+  var touchActive = false;
+  var lastTouchY = null;
+  var lastTouchX = null;
+  var lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  var lastClampedScroll = lastScrollY;
+  var wheelTimer = 0;
+  var drainStartTime = 0;
+  var drainFromP = 0;
+  var drainDuration = 0;
+  var draining = false;
   var raf = 0;
+  var lastFrameTime = 0;
+  var nowFn = (window.performance && performance.now)
+    ? function(){ return performance.now(); }
+    : function(){ return Date.now(); };
+
+  function scrollMetrics(){
+    var top = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var docH = Math.max(
+      document.documentElement.scrollHeight || 0,
+      document.body ? document.body.scrollHeight : 0
+    );
+    var maxScroll = Math.max(0, docH - vh);
+    return { top: top, maxScroll: maxScroll, atBottom: (maxScroll - top) <= 4 };
+  }
+
+  /* Normalized hyperbolic curve: strong initial response, asymptotic slowdown to 1 at MAX_PULL */
+  function mapResistance(pullPx){
+    if(pullPx <= 0) return 0;
+    if(pullPx >= MAX_PULL) return 1;
+    var p = (pullPx / (pullPx + RESIST_K)) * ((MAX_PULL + RESIST_K) / MAX_PULL);
+    return p < 0 ? 0 : p > 1 ? 1 : p;
+  }
+
   function paint(p){
     p = p < 0 ? 0 : p > 1 ? 1 : p;
-    var y = 34 * (1 - p);
-    var op = p < 0.34 ? p / 0.34 : 1;
+    currentP = p;
+    var y = REST_Y * (1 - p);
+    var op = REST_OP + (1 - REST_OP) * (1 - Math.pow(1 - p, 2.2));
     aurora.style.transform = 'translate3d(0,' + y.toFixed(3) + '%,0)';
     aurora.style.opacity = op.toFixed(3);
   }
-  function measure(){
-    var r = band.getBoundingClientRect();
-    var vh = window.innerHeight || document.documentElement.clientHeight;
-    var start = vh - r.height * 0.22;
-    var end = vh - r.height + 2;
-    return (start - r.top) / Math.max(1, start - end);
+
+  function step(){
+    raf = 0;
+    var now = nowFn();
+    var dt = lastFrameTime ? Math.min(64, now - lastFrameTime) : 16;
+    lastFrameTime = now;
+
+    if(draining){
+      var t = drainDuration > 0 ? (now - drainStartTime) / drainDuration : 1;
+      if(t >= 1){
+        draining = false;
+        lastFrameTime = 0;
+        paint(0);
+        return;
+      }
+      var eased = 1 - Math.pow(1 - t, 3); /* cubic ease-out, no bounce */
+      paint(drainFromP * (1 - eased));
+      raf = requestAnimationFrame(step);
+      return;
+    }
+
+    var diff = targetP - currentP;
+    if(Math.abs(diff) < 0.001){
+      paint(targetP);
+      lastFrameTime = 0;
+      return;
+    }
+    var factor = 1 - Math.exp(-dt * 0.024); /* smooth ~42ms chase during pull */
+    paint(currentP + diff * factor);
+    raf = requestAnimationFrame(step);
   }
-  function tick(){ raf = 0; paint(measure()); }
-  function queue(){ if(!raf) raf = requestAnimationFrame(tick); }
-  paint(measure());
-  window.addEventListener('scroll', queue, { passive: true });
-  window.addEventListener('resize', queue, { passive: true });
+
+  function ensureFrame(){
+    if(!raf) raf = requestAnimationFrame(step);
+  }
+
+  function startDrain(){
+    if(wheelTimer){ clearTimeout(wheelTimer); wheelTimer = 0; }
+    rawPull = 0;
+    targetP = 0;
+    if(currentP <= 0.001){
+      draining = false;
+      lastFrameTime = 0;
+      paint(0);
+      return;
+    }
+    draining = true;
+    drainFromP = currentP;
+    drainDuration = DRAIN_BASE_MS + DRAIN_VAR_MS * drainFromP;
+    drainStartTime = nowFn();
+    lastFrameTime = 0;
+    ensureFrame();
+  }
+
+  function applyPullDelta(dy){
+    draining = false;
+    rawPull = Math.max(0, Math.min(MAX_PULL, rawPull + dy));
+    targetP = mapResistance(rawPull);
+    ensureFrame();
+  }
+
+  /* Set drained resting state immediately on init */
+  paint(0);
+
+  /* Touch overscroll at the bottom */
+  window.addEventListener('touchstart', function(e){
+    if(!e.touches || e.touches.length !== 1) return;
+    touchActive = true;
+    lastTouchY = e.touches[0].clientY;
+    lastTouchX = e.touches[0].clientX;
+    var m = scrollMetrics();
+    lastClampedScroll = Math.min(m.top, m.maxScroll);
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function(e){
+    if(!e.touches || e.touches.length !== 1) return;
+    var y = e.touches[0].clientY;
+    var x = e.touches[0].clientX;
+    if(lastTouchY === null){
+      touchActive = true;
+      lastTouchY = y;
+      lastTouchX = x;
+      var initM = scrollMetrics();
+      lastClampedScroll = Math.min(initM.top, initM.maxScroll);
+      return;
+    }
+    var dy = lastTouchY - y;
+    var dx = lastTouchX - x;
+    lastTouchY = y;
+    lastTouchX = x;
+
+    var m = scrollMetrics();
+    var clamped = Math.min(m.top, m.maxScroll);
+    var scrollMoved = Math.max(0, clamped - lastClampedScroll);
+    lastClampedScroll = clamped;
+
+    if(!m.atBottom){
+      if((rawPull > 0 || currentP > 0) && !draining) startDrain();
+      return;
+    }
+    if(rawPull === 0 && Math.abs(dx) > Math.abs(dy)) return;
+
+    if(dy > 0){
+      var overscrollDy = Math.max(0, dy - scrollMoved);
+      if(overscrollDy > 0) applyPullDelta(overscrollDy);
+    } else if(dy < 0 && rawPull > 0){
+      applyPullDelta(dy);
+      if(rawPull <= 0 && !draining) startDrain();
+    }
+  }, { passive: true });
+
+  function onTouchEnd(){
+    if(!touchActive) return;
+    touchActive = false;
+    lastTouchY = null;
+    lastTouchX = null;
+    if((rawPull > 0 || currentP > 0) && !draining) startDrain();
+  }
+  window.addEventListener('touchend', onTouchEnd, { passive: true });
+  window.addEventListener('touchcancel', onTouchEnd, { passive: true });
+
+  /* Wheel / trackpad overscroll at the bottom */
+  window.addEventListener('wheel', function(e){
+    var dy = e.deltaY;
+    if(e.deltaMode === 1) dy *= 18;
+    else if(e.deltaMode === 2) dy *= (window.innerHeight || 800);
+    if(!dy) return;
+
+    var m = scrollMetrics();
+    if(dy > 0){
+      if(!m.atBottom) return;
+      applyPullDelta(dy);
+      if(wheelTimer) clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(startDrain, WHEEL_IDLE_MS);
+    } else if(rawPull > 0 || currentP > 0){
+      if(!m.atBottom){
+        if(!draining) startDrain();
+      } else {
+        applyPullDelta(dy);
+        if(rawPull <= 0){
+          if(!draining) startDrain();
+        } else {
+          if(wheelTimer) clearTimeout(wheelTimer);
+          wheelTimer = setTimeout(startDrain, WHEEL_IDLE_MS);
+        }
+      }
+    }
+  }, { passive: true });
+
+  /* Any upward scroll away from the bottom drains the aurora */
+  window.addEventListener('scroll', function(){
+    var m = scrollMetrics();
+    var scrolledUp = m.top < lastScrollY - 1;
+    lastScrollY = m.top;
+    if((scrolledUp || !m.atBottom) && (rawPull > 0 || currentP > 0) && !draining){
+      startDrain();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', function(){
+    var m = scrollMetrics();
+    if(!m.atBottom && (rawPull > 0 || currentP > 0) && !draining){
+      startDrain();
+    }
+  }, { passive: true });
 })();
 </script>
 </body>
