@@ -2325,7 +2325,6 @@ document.addEventListener('DOMContentLoaded', function(){
     if (!USER) {
       if (!DONE && sess()) { box.innerHTML = '<p class="acct-note">Checking your sign-in&hellip;</p>'; return; }
       box.innerHTML = '<button type="button" class="acct-gbtn" id="acctGoogle">' + GSVG + '<span>Sign in with Google</span></button>'
-        + '<p class="acct-note">Sign in to order faster &mdash; your details and your orders stay in one place.</p>'
         + '<p class="acct-note acct-dim">No account? No problem &mdash; you can always order as a guest.</p>';
       document.getElementById('acctGoogle').addEventListener('click', signIn);
       return;
