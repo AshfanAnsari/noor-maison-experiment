@@ -733,28 +733,30 @@ if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)')
 }
 </script>
 <style>
-/* AURORA PULL-RISE FOOTER + PARTICLE TEXTURE (experiment, 2026-12-10) */
-/* Keeps the multi-layer radial-gradient aurora (.fa-aurora) driven on
-   transform and opacity only by overscroll pull past the document bottom.
-   Particle texture added (2026-12-10): ::before carries monochrome SVG
+/* AURORA FLUID PULL-RISE FOOTER (experiment, 2026-12-10) */
+/* Live undulating fluid aurora rendered on a low-resolution 2D canvas
+   (.fa-fluid) inside .fa-aurora, driven by overscroll pull past the
+   document bottom (level, wave energy, and subtle pointer-x localisation).
+   Particle texture (2026-12-10): ::before carries monochrome SVG
    feTurbulence grain (overlay) and ::after carries sparse radial-soft
-   cream/champagne/mint dust particles (screen), both masked to fade out
-   toward the white top and riding .fa-aurora's transform/opacity.
-   Default CSS is the full-colour end state (also used for no-JS and
-   prefers-reduced-motion); html.nm-aurora-js sets the drained resting
+   cream/champagne/mint dust particles (screen), scaled by --fa-tex so
+   grain and particles live inside the fluid body and vanish when drained.
+   Default CSS is the static risen wavy end state (also used for no-JS
+   and prefers-reduced-motion); html.nm-aurora-js sets the drained resting
    state before first paint. */
 .fa-giant{background:#FFFFFF;padding-top:clamp(92px,13vw,172px)}
-.fa-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,0,0);opacity:1;background:
-  radial-gradient(125% 98% at 40% 106%,rgba(245,229,188,0) 74%,rgba(245,229,188,.48) 85%,rgba(245,229,188,.18) 94%,rgba(245,229,188,0) 100%),
-  radial-gradient(135% 104% at 36% 106%,#14532D 0%,#14532D 55%,#2F7350 67%,#5E8F6E 78%,#A8C6AE 87%,#E7F1E8 94%,rgba(231,241,232,0) 100%),
-  radial-gradient(135% 96% at 80% 106%,#14532D 0%,#14532D 54%,#2F7350 66%,#5E8F6E 77%,#A8C6AE 87%,rgba(231,241,232,0) 96%),
-  radial-gradient(245% 98% at 50% 106%,#14532D 0%,#14532D 62%,rgba(47,115,80,.94) 76%,rgba(94,143,110,.5) 89%,rgba(231,241,232,0) 100%)}
-.fa-aurora::before,.fa-aurora::after{content:'';position:absolute;inset:0;pointer-events:none;
-  -webkit-mask-image:radial-gradient(145% 102% at 48% 106%,#000 0%,#000 54%,rgba(0,0,0,.78) 74%,rgba(0,0,0,.28) 89%,transparent 98%);
-  mask-image:radial-gradient(145% 102% at 48% 106%,#000 0%,#000 54%,rgba(0,0,0,.78) 74%,rgba(0,0,0,.28) 89%,transparent 98%)}
-.fa-aurora::before{opacity:.15;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='223' height='223'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:223px 223px}
-.fa-aurora::after{opacity:.92;mix-blend-mode:screen;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'><defs><radialGradient id='c'><stop offset='0%' stop-color='%23FBF3DF'/><stop offset='40%' stop-color='%23FBF3DF' stop-opacity='.5'/><stop offset='100%' stop-color='%23FBF3DF' stop-opacity='0'/></radialGradient><radialGradient id='g'><stop offset='0%' stop-color='%23F5E5BC'/><stop offset='40%' stop-color='%23F5E5BC' stop-opacity='.5'/><stop offset='100%' stop-color='%23F5E5BC' stop-opacity='0'/></radialGradient><radialGradient id='m'><stop offset='0%' stop-color='%23DCF0E2'/><stop offset='40%' stop-color='%23DCF0E2' stop-opacity='.45'/><stop offset='100%' stop-color='%23DCF0E2' stop-opacity='0'/></radialGradient></defs><g fill='url(%23c)' opacity='.42'><circle cx='717' cy='242' r='1.2'/><circle cx='846' cy='202' r='2'/><circle cx='855' cy='86' r='1.6'/><circle cx='468' cy='212' r='1'/><circle cx='242' cy='192' r='2.1'/><circle cx='147' cy='166' r='1.3'/><circle cx='199' cy='97' r='1.5'/><circle cx='483' cy='66' r='1.1'/><circle cx='220' cy='74' r='2'/><circle cx='1057' cy='208' r='1.1'/><circle cx='1384' cy='149' r='1.5'/><circle cx='1224' cy='151' r='2.1'/><circle cx='1288' cy='93' r='1.1'/></g><g fill='url(%23c)' opacity='.22'><circle cx='626' cy='191' r='1.2'/><circle cx='879' cy='154' r='1.4'/><circle cx='739' cy='145' r='2.2'/><circle cx='871' cy='241' r='2.9'/><circle cx='634' cy='119' r='1.3'/><circle cx='770' cy='121' r='1.2'/><circle cx='548' cy='115' r='1.2'/><circle cx='284' cy='145' r='1.4'/><circle cx='47' cy='208' r='1.4'/><circle cx='58' cy='183' r='1'/><circle cx='155' cy='244' r='2.8'/><circle cx='417' cy='140' r='1'/><circle cx='354' cy='121' r='1.3'/><circle cx='992' cy='199' r='1.8'/><circle cx='1090' cy='163' r='3.1'/><circle cx='1164' cy='198' r='2.9'/><circle cx='1023' cy='131' r='1.2'/><circle cx='990' cy='136' r='1.2'/></g><g fill='url(%23g)' opacity='.46'><circle cx='902' cy='149' r='1.4'/><circle cx='782' cy='248' r='1.8'/><circle cx='706' cy='207' r='1.6'/><circle cx='699' cy='75' r='1.2'/><circle cx='784' cy='77' r='1.6'/><circle cx='569' cy='73' r='2'/><circle cx='745' cy='80' r='1.9'/><circle cx='172' cy='162' r='1.3'/><circle cx='25' cy='226' r='1.1'/><circle cx='69' cy='92' r='1.5'/><circle cx='315' cy='82' r='1.8'/><circle cx='1247' cy='196' r='1'/><circle cx='936' cy='188' r='1.5'/><circle cx='1358' cy='166' r='1.8'/><circle cx='1160' cy='85' r='2'/><circle cx='1402' cy='85' r='1.7'/></g><g fill='url(%23g)' opacity='.24'><circle cx='644' cy='234' r='3'/><circle cx='800' cy='184' r='3.2'/><circle cx='911' cy='71' r='1.2'/><circle cx='874' cy='76' r='1.9'/><circle cx='677' cy='67' r='1.4'/><circle cx='730' cy='66' r='1.3'/><circle cx='413' cy='239' r='2.9'/><circle cx='151' cy='77' r='1.4'/><circle cx='1322' cy='88' r='1.7'/><circle cx='1411' cy='115' r='1.1'/></g><g fill='url(%23m)' opacity='.36'><circle cx='724' cy='185' r='1.5'/><circle cx='619' cy='152' r='1.3'/><circle cx='563' cy='187' r='1.4'/><circle cx='591' cy='191' r='1.3'/><circle cx='628' cy='65' r='1.2'/><circle cx='26' cy='183' r='1.2'/><circle cx='257' cy='213' r='2.1'/><circle cx='1199' cy='146' r='1.5'/><circle cx='1326' cy='193' r='2'/><circle cx='1387' cy='240' r='2'/><circle cx='1071' cy='82' r='1.2'/></g></svg>");background-size:1440px 100%;background-position:center bottom;background-repeat:repeat-x}
-html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
+.fa-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:opacity;transform:translate3d(0,0,0);opacity:1;--fa-tex:1;background:
+  radial-gradient(88% 82% at 24% 104%,#14532D 0%,#14532D 46%,#2F7350 61%,#5E8F6E 74%,#A8C6AE 85%,#E7F1E8 93%,rgba(231,241,232,0) 100%),
+  radial-gradient(96% 96% at 58% 106%,rgba(245,229,188,0) 70%,rgba(245,229,188,.48) 83%,rgba(245,229,188,.18) 93%,rgba(245,229,188,0) 100%),
+  radial-gradient(92% 94% at 56% 106%,#14532D 0%,#14532D 50%,#2F7350 64%,#5E8F6E 77%,#A8C6AE 87%,#E7F1E8 94%,rgba(231,241,232,0) 100%),
+  radial-gradient(82% 80% at 86% 104%,#14532D 0%,#14532D 44%,#2F7350 60%,#5E8F6E 74%,#A8C6AE 86%,#E7F1E8 94%,rgba(231,241,232,0) 100%)}
+.fa-fluid{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none}
+.fa-aurora::before,.fa-aurora::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to top,#000 0%,#000 58%,rgba(0,0,0,.72) 82%,transparent 98%);
+  mask-image:linear-gradient(to top,#000 0%,#000 58%,rgba(0,0,0,.72) 82%,transparent 98%)}
+.fa-aurora::before{opacity:calc(.16 * var(--fa-tex,1));mix-blend-mode:overlay;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='223' height='223'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='1.6 0 0 0 -.3 1.6 0 0 0 -.3 1.6 0 0 0 -.3 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");background-size:223px 223px}
+.fa-aurora::after{opacity:calc(.92 * var(--fa-tex,1));mix-blend-mode:screen;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'><defs><radialGradient id='c'><stop offset='0%' stop-color='%23FBF3DF'/><stop offset='40%' stop-color='%23FBF3DF' stop-opacity='.5'/><stop offset='100%' stop-color='%23FBF3DF' stop-opacity='0'/></radialGradient><radialGradient id='g'><stop offset='0%' stop-color='%23F5E5BC'/><stop offset='40%' stop-color='%23F5E5BC' stop-opacity='.5'/><stop offset='100%' stop-color='%23F5E5BC' stop-opacity='0'/></radialGradient><radialGradient id='m'><stop offset='0%' stop-color='%23DCF0E2'/><stop offset='40%' stop-color='%23DCF0E2' stop-opacity='.45'/><stop offset='100%' stop-color='%23DCF0E2' stop-opacity='0'/></radialGradient></defs><g fill='url(%23c)' opacity='.42'><circle cx='717' cy='242' r='1.2'/><circle cx='846' cy='202' r='2'/><circle cx='855' cy='86' r='1.6'/><circle cx='468' cy='212' r='1'/><circle cx='242' cy='192' r='2.1'/><circle cx='147' cy='166' r='1.3'/><circle cx='199' cy='97' r='1.5'/><circle cx='483' cy='66' r='1.1'/><circle cx='220' cy='74' r='2'/><circle cx='1057' cy='208' r='1.1'/><circle cx='1384' cy='149' r='1.5'/><circle cx='1224' cy='151' r='2.1'/><circle cx='1288' cy='93' r='1.1'/></g><g fill='url(%23c)' opacity='.22'><circle cx='626' cy='191' r='1.2'/><circle cx='879' cy='154' r='1.4'/><circle cx='739' cy='145' r='2.2'/><circle cx='871' cy='241' r='2.9'/><circle cx='634' cy='119' r='1.3'/><circle cx='770' cy='121' r='1.2'/><circle cx='548' cy='115' r='1.2'/><circle cx='284' cy='145' r='1.4'/><circle cx='47' cy='208' r='1.4'/><circle cx='58' cy='183' r='1'/><circle cx='155' cy='244' r='2.8'/><circle cx='417' cy='140' r='1'/><circle cx='354' cy='121' r='1.3'/><circle cx='992' cy='199' r='1.8'/><circle cx='1090' cy='163' r='3.1'/><circle cx='1164' cy='198' r='2.9'/><circle cx='1023' cy='131' r='1.2'/><circle cx='990' cy='136' r='1.2'/></g><g fill='url(%23g)' opacity='.46'><circle cx='902' cy='149' r='1.4'/><circle cx='782' cy='248' r='1.8'/><circle cx='706' cy='207' r='1.6'/><circle cx='699' cy='75' r='1.2'/><circle cx='784' cy='77' r='1.6'/><circle cx='569' cy='73' r='2'/><circle cx='745' cy='80' r='1.9'/><circle cx='172' cy='162' r='1.3'/><circle cx='25' cy='226' r='1.1'/><circle cx='69' cy='92' r='1.5'/><circle cx='315' cy='82' r='1.8'/><circle cx='1247' cy='196' r='1'/><circle cx='936' cy='188' r='1.5'/><circle cx='1358' cy='166' r='1.8'/><circle cx='1160' cy='85' r='2'/><circle cx='1402' cy='85' r='1.7'/></g><g fill='url(%23g)' opacity='.24'><circle cx='644' cy='234' r='3'/><circle cx='800' cy='184' r='3.2'/><circle cx='911' cy='71' r='1.2'/><circle cx='874' cy='76' r='1.9'/><circle cx='677' cy='67' r='1.4'/><circle cx='730' cy='66' r='1.3'/><circle cx='413' cy='239' r='2.9'/><circle cx='151' cy='77' r='1.4'/><circle cx='1322' cy='88' r='1.7'/><circle cx='1411' cy='115' r='1.1'/></g><g fill='url(%23m)' opacity='.36'><circle cx='724' cy='185' r='1.5'/><circle cx='619' cy='152' r='1.3'/><circle cx='563' cy='187' r='1.4'/><circle cx='591' cy='191' r='1.3'/><circle cx='628' cy='65' r='1.2'/><circle cx='26' cy='183' r='1.2'/><circle cx='257' cy='213' r='2.1'/><circle cx='1199' cy='146' r='1.5'/><circle cx='1326' cy='193' r='2'/><circle cx='1387' cy='240' r='2'/><circle cx='1071' cy='82' r='1.2'/></g></svg>");background-size:1440px 100%;background-position:center bottom;background-repeat:repeat-x}
+html.nm-aurora-js .fa-aurora{background:none;opacity:.16;--fa-tex:0}
 .fa-word{position:relative;z-index:2;color:#FBF3DF}
 </style>
 </head>
@@ -889,7 +891,7 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
       <nav class="fa-col"><h4>HELP</h4><a href="terms">Terms</a><a href="privacy">Privacy</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a></nav>
       <nav class="fa-col"><h4>CONNECT</h4><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">@noormaison_by_saba</a></nav>
     </div>
-    <div class="fa-giant"><span class="fa-aurora" aria-hidden="true"></span><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
+    <div class="fa-giant"><span class="fa-aurora" aria-hidden="true"><canvas class="fa-fluid"></canvas></span><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
   </footer>
 </div>
 
@@ -2290,17 +2292,22 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
 })();
 </script>
 <script>
-/* Footer aurora pull-to-rise (experiment, 2026-12-10): rises only on
-   overscroll pull past the document bottom (touch drag up or wheel down)
-   with rubber-band resistance, and eases back down to drained on release
-   or upward scroll. */
+/* Footer fluid aurora pull-to-rise (experiment, 2026-12-10):
+   rises only on overscroll pull past the document bottom (touch drag up or
+   wheel down) with rubber-band resistance, renders a live undulating liquid
+   aurora wave on a small 2D canvas with horizontal colour-zone bleeding and
+   subtle pointer-x localisation while risen/pulling, pauses rAF whenever
+   drained or off-screen, and eases back down to residue on release. */
 (function(){
   var band = document.querySelector('.fa-giant');
   var aurora = band && band.querySelector('.fa-aurora');
-  if(!band || !aurora) return;
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var canvas = aurora && aurora.querySelector('.fa-fluid');
+  if(!band || !aurora || !canvas) return;
+  var ctx = canvas.getContext ? canvas.getContext('2d', { alpha: false }) : null;
+  if(!ctx) return;
 
-  var REST_Y = 52;         /* % vertical offset at rest (faint pastel residue only) */
+  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
   var REST_OP = 0.16;      /* resting opacity at bottom edge */
   var MAX_PULL = 280;      /* px of overscroll pull to reach full rise */
   var RESIST_K = 90;       /* hyperbolic resistance constant (early pull moves more) */
@@ -2311,6 +2318,11 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
   var rawPull = 0;         /* accumulated overscroll pull in px [0..MAX_PULL] */
   var targetP = 0;         /* mapped pull ratio [0..1] */
   var currentP = 0;        /* currently painted ratio [0..1] */
+  var targetX = 0.5;       /* normalized pointer x [0..1], 0.5 = neutral centre */
+  var currentX = 0.5;      /* smoothly chased pointer x [0..1] */
+  var locStrength = 0;     /* smoothed cursor localisation activity [0..1] */
+  var pointerActive = false;
+  var lastTouchTime = 0;
   var touchActive = false;
   var lastTouchY = null;
   var lastTouchX = null;
@@ -2323,9 +2335,160 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
   var draining = false;
   var raf = 0;
   var lastFrameTime = 0;
+  var fluidTime = 1.4;
+  var motionEnergy = 0;
+  var inView = true;
+
+  var cw = 0;
+  var ch = 0;
+  var imgData = null;
+  var surfArr = null;
+  var scaleArr = null;
+  var warmArr = null;
+  var poolArr = null;
+
   var nowFn = (window.performance && performance.now)
     ? function(){ return performance.now(); }
     : function(){ return Date.now(); };
+
+  function ensureCanvasSize(){
+    var rect = band.getBoundingClientRect();
+    var w = Math.max(96, Math.min(160, Math.round((rect.width || 390) / 8)));
+    var h = Math.max(48, Math.min(72, Math.round((rect.height || 215) / 4)));
+    if(w === cw && h === ch && imgData) return;
+    cw = w;
+    ch = h;
+    canvas.width = cw;
+    canvas.height = ch;
+    imgData = ctx.createImageData(cw, ch);
+    surfArr = new Float32Array(cw);
+    scaleArr = new Float32Array(cw);
+    warmArr = new Float32Array(cw);
+    poolArr = new Float32Array(cw);
+  }
+
+  /* Multi-harmonic fluid surface + horizontal colour bleed + pointer-x swell */
+  function drawFluid(p){
+    ensureCanvasSize();
+    var rise = 1 - Math.pow(1 - p, 1.85);
+    var baseY = 0.87 - 0.64 * rise;
+    var ampMod = 0.86 + 0.14 * Math.sin(fluidTime * 0.31);
+    var amp = (0.036 + 0.052 * rise + 0.022 * motionEnergy) * ampMod;
+    var loc = p * locStrength;
+    var t = fluidTime;
+    var xDen = cw > 1 ? cw - 1 : 1;
+    var yDen = ch > 1 ? ch - 1 : 1;
+
+    for(var ix = 0; ix < cw; ix++){
+      var nx = ix / xDen;
+      var w1 = Math.sin(nx * 5.4 + t * 0.44 + 0.5);
+      var w2 = Math.sin(nx * 9.6 - t * 0.33 + 1.8) * 0.58;
+      var w3 = Math.cos(nx * 15.2 + t * 0.57 + 0.3) * 0.24;
+      var wave = (w1 + w2 + w3) * 0.56;
+
+      var dx = nx - currentX;
+      var bell = Math.exp(-(dx * dx) / 0.09);
+      var localLift = loc * (0.075 * bell - 0.018 * (1 - bell));
+      var poolBoost = 1 + loc * 0.20 * bell;
+
+      var bleed = 0.036 * Math.sin(nx * 4.3 - t * 0.28 + 2.1)
+                + 0.018 * Math.cos(nx * 8.4 + t * 0.24);
+
+      var sy = baseY - amp * wave - localLift;
+      if(sy < 0.095) sy = 0.095;
+      surfArr[ix] = sy;
+      scaleArr[ix] = (0.26 + 0.02 * rise + bleed) / poolBoost;
+      warmArr[ix] = 0.5 + 0.48 * Math.sin(nx * 3.7 + t * 0.26 + 0.9);
+      poolArr[ix] = rise * poolBoost;
+    }
+
+    var data = imgData.data;
+    var feather = 0.075;
+    for(var iy = 0; iy < ch; iy++){
+      var ny = iy / yDen;
+      var rowOff = iy * cw * 4;
+      for(var ix2 = 0; ix2 < cw; ix2++){
+        var idx = rowOff + ix2 * 4;
+        var d = ny - surfArr[ix2];
+        if(d <= -feather){
+          data[idx] = 255;
+          data[idx + 1] = 255;
+          data[idx + 2] = 255;
+          data[idx + 3] = 255;
+          continue;
+        }
+        var u = (d + feather) / scaleArr[ix2];
+        var warm = warmArr[ix2];
+        var r, g, b;
+
+        /* Champagne-mint horizon (#F5E5BC / #E7F1E8) -> sage (#A8C6AE -> #5E8F6E) -> emerald (#2F7350 -> #14532D) */
+        if(u < 0.24){
+          var k0 = u / 0.24;
+          var hr = 231 + 14 * warm;
+          var hg = 241 - 12 * warm;
+          var hb = 232 - 44 * warm;
+          var s = k0 * k0 * (3 - 2 * k0);
+          r = 255 + (hr - 255) * s;
+          g = 255 + (hg - 255) * s;
+          b = 255 + (hb - 255) * s;
+        } else if(u < 0.44){
+          var k1 = (u - 0.24) / 0.20;
+          var hr1 = 231 + 14 * warm;
+          var hg1 = 241 - 12 * warm;
+          var hb1 = 232 - 44 * warm;
+          r = hr1 + (168 - hr1) * k1;
+          g = hg1 + (198 - hg1) * k1;
+          b = hb1 + (174 - hb1) * k1;
+        } else if(u < 0.64){
+          var k2 = (u - 0.44) / 0.20;
+          r = 168 + (94 - 168) * k2;
+          g = 198 + (143 - 198) * k2;
+          b = 174 + (110 - 174) * k2;
+        } else if(u < 0.86){
+          var k3 = (u - 0.64) / 0.22;
+          r = 94 + (47 - 94) * k3;
+          g = 143 + (115 - 143) * k3;
+          b = 110 + (80 - 110) * k3;
+        } else if(u < 1.15){
+          var k4 = (u - 0.86) / 0.29;
+          r = 47 + (20 - 47) * k4;
+          g = 115 + (83 - 115) * k4;
+          b = 80 + (45 - 80) * k4;
+        } else {
+          var k5 = Math.min(1, (u - 1.15) * 1.4) * Math.min(1, poolArr[ix2]);
+          r = 20 - 6 * k5;
+          g = 83 - 22 * k5;
+          b = 45 - 12 * k5;
+        }
+
+        /* Tiny spatial dither prevents 8-bit gradient banding on upscaled canvas */
+        var dith = (((ix2 * 73 + iy * 151) & 7) - 3.5) * 0.16;
+        var rv = r + dith;
+        var gv = g + dith;
+        var bv = b + dith;
+        data[idx] = rv < 0 ? 0 : rv > 255 ? 255 : rv;
+        data[idx + 1] = gv < 0 ? 0 : gv > 255 ? 255 : gv;
+        data[idx + 2] = bv < 0 ? 0 : bv > 255 ? 255 : bv;
+        data[idx + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  /* Reduced-motion fallback: paint one static wavy risen frame and exit */
+  if(reducedMotion){
+    aurora.style.background = 'none';
+    aurora.style.opacity = '1';
+    aurora.style.setProperty('--fa-tex', '1');
+    drawFluid(1);
+    return;
+  }
+
+  function isNearViewport(){
+    var rect = band.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    return rect.bottom > -120 && rect.top < vh + 120;
+  }
 
   function scrollMetrics(){
     var top = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -2336,6 +2499,13 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
     );
     var maxScroll = Math.max(0, docH - vh);
     return { top: top, maxScroll: maxScroll, atBottom: (maxScroll - top) <= 4 };
+  }
+
+  function normPointerX(clientX){
+    var rect = band.getBoundingClientRect();
+    var w = rect.width || window.innerWidth || 1;
+    var x = (clientX - rect.left) / w;
+    return x < 0 ? 0 : x > 1 ? 1 : x;
   }
 
   /* Normalized hyperbolic curve: strong initial response, asymptotic slowdown to 1 at MAX_PULL */
@@ -2349,54 +2519,93 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
   function paint(p){
     p = p < 0 ? 0 : p > 1 ? 1 : p;
     currentP = p;
-    var y = REST_Y * (1 - p);
     var op = REST_OP + (1 - REST_OP) * (1 - Math.pow(1 - p, 2.2));
-    aurora.style.transform = 'translate3d(0,' + y.toFixed(3) + '%,0)';
+    var tex = p <= 0.001 ? 0 : (1 - Math.pow(1 - p, 1.6));
     aurora.style.opacity = op.toFixed(3);
+    aurora.style.setProperty('--fa-tex', tex.toFixed(3));
+    drawFluid(p);
+  }
+
+  function shouldAnimate(){
+    return inView && (currentP > 0.001 || targetP > 0.001 || draining);
   }
 
   function step(){
     raf = 0;
+    if(!inView){
+      lastFrameTime = 0;
+      return;
+    }
     var now = nowFn();
     var dt = lastFrameTime ? Math.min(64, now - lastFrameTime) : 16;
     lastFrameTime = now;
+
+    var xTargetLoc = pointerActive ? 1 : 0;
+    locStrength += (xTargetLoc - locStrength) * (1 - Math.exp(-dt * 0.016));
 
     if(draining){
       var t = drainDuration > 0 ? (now - drainStartTime) / drainDuration : 1;
       if(t >= 1){
         draining = false;
         lastFrameTime = 0;
+        motionEnergy = 0;
+        currentX = 0.5;
+        locStrength = 0;
         paint(0);
         return;
       }
+      var xRelax = 1 - Math.exp(-dt * 0.016);
+      currentX += (0.5 - currentX) * xRelax;
+      motionEnergy += (0.65 - motionEnergy) * (1 - Math.exp(-dt * 0.014));
+      fluidTime += (dt * 0.001) * (1 + 0.55 * motionEnergy);
       var eased = 1 - Math.pow(1 - t, 3); /* cubic ease-out, no bounce */
       paint(drainFromP * (1 - eased));
       raf = requestAnimationFrame(step);
       return;
     }
 
-    var diff = targetP - currentP;
-    if(Math.abs(diff) < 0.001){
-      paint(targetP);
-      lastFrameTime = 0;
-      return;
-    }
-    var factor = 1 - Math.exp(-dt * 0.024); /* smooth ~42ms chase during pull */
-    paint(currentP + diff * factor);
-    raf = requestAnimationFrame(step);
+    var pDiff = targetP - currentP;
+    var xDiff = targetX - currentX;
+    var pFactor = 1 - Math.exp(-dt * 0.024); /* smooth ~42ms chase during pull */
+    var xFactor = 1 - Math.exp(-dt * 0.020); /* smooth ~50ms horizontal chase */
+    if(Math.abs(xDiff) < 0.001) currentX = targetX;
+    else currentX += xDiff * xFactor;
+    var nextP = Math.abs(pDiff) < 0.001 ? targetP : currentP + pDiff * pFactor;
+
+    var targetEnergy = Math.min(1, Math.abs(pDiff) * 5);
+    motionEnergy += (targetEnergy - motionEnergy) * (1 - Math.exp(-dt * 0.012));
+    fluidTime += (dt * 0.001) * (1 + 0.65 * motionEnergy);
+
+    paint(nextP);
+    if(shouldAnimate()) raf = requestAnimationFrame(step);
+    else lastFrameTime = 0;
   }
 
   function ensureFrame(){
-    if(!raf) raf = requestAnimationFrame(step);
+    if(!inView) inView = isNearViewport();
+    if(!raf && shouldAnimate()) raf = requestAnimationFrame(step);
   }
 
   function startDrain(){
     if(wheelTimer){ clearTimeout(wheelTimer); wheelTimer = 0; }
     rawPull = 0;
     targetP = 0;
+    if(!pointerActive) targetX = 0.5;
     if(currentP <= 0.001){
       draining = false;
       lastFrameTime = 0;
+      motionEnergy = 0;
+      currentX = 0.5;
+      locStrength = 0;
+      paint(0);
+      return;
+    }
+    if(!inView && !isNearViewport()){
+      draining = false;
+      lastFrameTime = 0;
+      motionEnergy = 0;
+      currentX = 0.5;
+      locStrength = 0;
       paint(0);
       return;
     }
@@ -2415,15 +2624,66 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
     ensureFrame();
   }
 
+  function onPointerX(clientX){
+    if(typeof clientX !== 'number' || !isFinite(clientX)) return;
+    targetX = normPointerX(clientX);
+    pointerActive = true;
+    /* Never raise colour at rest; only chase while risen or pulling */
+    if(currentP > 0.001 || targetP > 0.001 || draining) ensureFrame();
+  }
+
+  function relaxPointer(){
+    pointerActive = false;
+    targetX = 0.5;
+    if(currentP > 0.001 || targetP > 0.001 || draining) ensureFrame();
+  }
+
+  /* Observe footer visibility so rAF stops cleanly when off-screen */
+  inView = isNearViewport();
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      var vis = false;
+      for(var i = 0; i < entries.length; i++){
+        if(entries[i].isIntersecting) vis = true;
+      }
+      inView = vis;
+      if(inView){
+        if(shouldAnimate()){
+          lastFrameTime = 0;
+          ensureFrame();
+        }
+      } else if(raf){
+        cancelAnimationFrame(raf);
+        raf = 0;
+        lastFrameTime = 0;
+      }
+    }, { rootMargin: '120px 0px' });
+    io.observe(band);
+  }
+
   /* Set drained resting state immediately on init */
   paint(0);
+
+  /* Desktop pointer tracking (passive; never raises colour from rest) */
+  window.addEventListener('pointermove', function(e){
+    if(e.pointerType === 'touch') return;
+    onPointerX(e.clientX);
+  }, { passive: true });
+  window.addEventListener('mousemove', function(e){
+    if(touchActive || (nowFn() - lastTouchTime) < 500) return;
+    onPointerX(e.clientX);
+  }, { passive: true });
+  document.documentElement.addEventListener('mouseleave', relaxPointer, { passive: true });
+  window.addEventListener('blur', relaxPointer, { passive: true });
 
   /* Touch overscroll at the bottom */
   window.addEventListener('touchstart', function(e){
     if(!e.touches || e.touches.length !== 1) return;
     touchActive = true;
+    pointerActive = true;
     lastTouchY = e.touches[0].clientY;
     lastTouchX = e.touches[0].clientX;
+    targetX = normPointerX(lastTouchX);
     var m = scrollMetrics();
     lastClampedScroll = Math.min(m.top, m.maxScroll);
   }, { passive: true });
@@ -2434,8 +2694,10 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
     var x = e.touches[0].clientX;
     if(lastTouchY === null){
       touchActive = true;
+      pointerActive = true;
       lastTouchY = y;
       lastTouchX = x;
+      targetX = normPointerX(x);
       var initM = scrollMetrics();
       lastClampedScroll = Math.min(initM.top, initM.maxScroll);
       return;
@@ -2444,6 +2706,7 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
     var dx = lastTouchX - x;
     lastTouchY = y;
     lastTouchX = x;
+    targetX = normPointerX(x);
 
     var m = scrollMetrics();
     var clamped = Math.min(m.top, m.maxScroll);
@@ -2468,8 +2731,11 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
   function onTouchEnd(){
     if(!touchActive) return;
     touchActive = false;
+    pointerActive = false;
+    lastTouchTime = nowFn();
     lastTouchY = null;
     lastTouchX = null;
+    targetX = 0.5;
     if((rawPull > 0 || currentP > 0) && !draining) startDrain();
   }
   window.addEventListener('touchend', onTouchEnd, { passive: true });
@@ -2514,6 +2780,8 @@ html.nm-aurora-js .fa-aurora{transform:translate3d(0,52%,0);opacity:.16}
   }, { passive: true });
 
   window.addEventListener('resize', function(){
+    ensureCanvasSize();
+    if(!reducedMotion && currentP <= 0.001 && !draining) paint(currentP);
     var m = scrollMetrics();
     if(!m.atBottom && (rawPull > 0 || currentP > 0) && !draining){
       startDrain();
