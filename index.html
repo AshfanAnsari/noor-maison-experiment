@@ -5076,11 +5076,11 @@ html.nm-lando-js #best-sellers::before{display:none}
   var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var REST_OP = 0.36;      /* resting opacity of bottom residue */
-  var MAX_PULL = 280;      /* px of overscroll pull to reach full rise */
+  var MAX_PULL = 460;      /* px of overscroll pull to reach full rise */
   var RESIST_K = 90;       /* hyperbolic resistance constant */
   var WHEEL_IDLE_MS = 140; /* pause after last wheel delta before draining */
-  var DRAIN_BASE_MS = 520; /* drain duration 520..800ms cubic ease-out */
-  var DRAIN_VAR_MS = 280;
+  var DRAIN_BASE_MS = 1150; /* drain duration 520..800ms cubic ease-out */
+  var DRAIN_VAR_MS = 550;
 
   var rawPull = 0;
   var targetP = 0;
@@ -5200,9 +5200,9 @@ html.nm-lando-js #best-sellers::before{display:none}
     '  float nx = v_uv.x;\n' +
     '  float ny = 1.0 - v_uv.y;\n' +
     '  float rise = 1.0 - pow(1.0 - u_level, 1.85);\n' +
-    '  float baseY = mix(0.895, 0.135, rise);\n' +
+    '  float baseY = mix(0.895, 0.36, rise);\n' +
     '  float domeDx = nx - 0.44;\n' +
-    '  float domeArch = exp(-(domeDx * domeDx) / 0.46) * (0.032 + 0.075 * rise);\n' +
+    '  float domeArch = exp(-(domeDx * domeDx) / 1.6) * (0.032 + 0.075 * rise);\n' +
     '  float ampMod = 0.86 + 0.14 * sin(u_time * 0.31);\n' +
     '  float amp = (0.012 + 0.048 * rise + 0.020 * u_energy) * ampMod;\n' +
     '  float w1 = sin(nx * 5.2 + u_time * 0.48 + 0.5);\n' +
@@ -5228,9 +5228,9 @@ html.nm-lando-js #best-sellers::before{display:none}
     '  vec3 cCrest = mix(cMint, cGold, 0.68 * warm);\n' +
     '  vec3 cSageL = vec3(0.6588, 0.7765, 0.6824);\n' +
     '  vec3 cSageM = vec3(0.3686, 0.5608, 0.4314);\n' +
-    '  vec3 cEmM = vec3(0.1843, 0.4510, 0.3137);\n' +
-    '  vec3 cEmD = vec3(0.0784, 0.3255, 0.1765);\n' +
-    '  vec3 cEmC = vec3(0.0549, 0.2392, 0.1294);\n' +
+    '  vec3 cEmM = vec3(0.3373, 0.5412, 0.4235);\n' +
+    '  vec3 cEmD = vec3(0.2431, 0.4627, 0.3294);\n' +
+    '  vec3 cEmC = vec3(0.1843, 0.3961, 0.2745);\n' +
     '  vec3 col;\n' +
     '  if(u < 0.14) col = mix(cMint, cCrest, smoothstep(0.0, 0.14, u));\n' +
     '  else if(u < 0.28) col = mix(cCrest, cSageL, (u - 0.14) / 0.14);\n' +
@@ -5242,12 +5242,12 @@ html.nm-lando-js #best-sellers::before{display:none}
     '  if(u_tex > 0.001){\n' +
     '    float bodyMask = smoothstep(0.10, 0.40, u);\n' +
     '    float grain = hash21(floor(gl_FragCoord.xy * 0.9));\n' +
-    '    col += (grain - 0.5) * 0.058 * u_tex * bodyMask;\n' +
+
     '    float aspect = u_res.x / max(u_res.y, 1.0);\n' +
     '    vec2 pCoord = vec2(nx * aspect, ny);\n' +
     '    float partEnv = u_tex * smoothstep(0.18, 0.48, u) * (0.72 + 0.28 * smoothstep(0.45, 1.05, u));\n' +
-    '    addParticles(pCoord, 14.5, vec2(0.0, 0.0), 0.70, 0.045, 0.125, 0.42, u_time, col, partEnv);\n' +
-    '    addParticles(pCoord, 9.5, vec2(3.7, 1.9), 0.78, 0.055, 0.135, 0.32, u_time * 0.8, col, partEnv);\n' +
+
+
     '  }\n' +
     '  float ign = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));\n' +
     '  col += (ign - 0.5) * (1.2 / 255.0) * smoothstep(0.0, 0.08, u);\n' +
@@ -5429,7 +5429,7 @@ html.nm-lando-js #best-sellers::before{display:none}
     ensureCanvasSize();
     if(!ctx2d || !imgData) return;
     var rise = 1 - Math.pow(1 - p, 1.85);
-    var baseY = 0.895 + (0.135 - 0.895) * rise;
+    var baseY = 0.895 + (0.36 - 0.895) * rise;
     var ampMod = 0.86 + 0.14 * Math.sin(fluidTime * 0.31);
     var amp = (0.012 + 0.048 * rise + 0.020 * motionEnergy) * ampMod;
     var loc = Math.min(1, p / 0.20) * locStrength;
@@ -5440,7 +5440,7 @@ html.nm-lando-js #best-sellers::before{display:none}
     for(var ix = 0; ix < cw; ix++){
       var nx = ix / xDen;
       var domeDx = nx - 0.44;
-      var domeArch = Math.exp(-(domeDx * domeDx) / 0.46) * (0.032 + 0.075 * rise);
+      var domeArch = Math.exp(-(domeDx * domeDx) / 1.6) * (0.032 + 0.075 * rise);
       var w1 = Math.sin(nx * 5.2 + t * 0.48 + 0.5);
       var w2 = Math.sin(nx * 9.4 - t * 0.35 + 1.8) * 0.58;
       var w3 = Math.cos(nx * 14.8 + t * 0.61 + 0.3) * 0.26;
@@ -5623,7 +5623,7 @@ html.nm-lando-js #best-sellers::before{display:none}
       var xRelax = 1 - Math.exp(-dt * 0.016);
       currentX += (0.5 - currentX) * xRelax;
       motionEnergy += (0.65 - motionEnergy) * (1 - Math.exp(-dt * 0.014));
-      fluidTime += (dt * 0.001) * (1 + 0.55 * motionEnergy);
+      fluidTime += (dt * 0.00045) * (1 + 0.3 * motionEnergy);
       var eased = 1 - Math.pow(1 - t, 3);
       paint(drainFromP * (1 - eased));
       raf = requestAnimationFrame(step);
@@ -5640,7 +5640,7 @@ html.nm-lando-js #best-sellers::before{display:none}
 
     var targetEnergy = Math.min(1, Math.abs(pDiff) * 5);
     motionEnergy += (targetEnergy - motionEnergy) * (1 - Math.exp(-dt * 0.012));
-    fluidTime += (dt * 0.001) * (1 + 0.65 * motionEnergy);
+    fluidTime += (dt * 0.00045) * (1 + 0.3 * motionEnergy);
 
     paint(nextP);
     if(shouldAnimate()) raf = requestAnimationFrame(step);
