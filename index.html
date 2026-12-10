@@ -6683,7 +6683,7 @@ html.nm-lando-js #best-sellers::before{display:none}
       + '<path class="pm-tick" d="M36 57 L51 72 L78 42"></path></svg>'
       + '<p class="pm-title">' + (paid ? 'Payment received' : 'Order placed') + '</p>'
       + (o.amount ? '<p class="pm-amount">' + inr(o.amount) + '</p>' : '')
-      + '<p class="pm-sub">' + (paid ? 'Payment successful — order confirmed.' : 'Saba will confirm your order herself.') + '</p>'
+      + '<p class="pm-sub">' + (paid ? 'Payment successful — order confirmed.' : '') + '</p>'
       + '<div class="pm-rows">'
       + '<div class="pm-row"><span>Order ID</span><b class="pm-mono">' + esc(o.oid || '') + '</b></div>'
       + '<div class="pm-row"><span>Item</span><b>' + esc(o.name || '') + ' × ' + (o.qty || 1) + '</b></div>'
