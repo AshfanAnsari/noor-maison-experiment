@@ -764,6 +764,20 @@ html body{padding-bottom:0}
 .pd-addbtn-desk{flex:1;min-height:52px;border-radius:14px;font-weight:800;font-size:16px;letter-spacing:.04em}
 .pd-addbtn-bar{flex:1;padding:12px 0;border-radius:999px;font-weight:700;font-size:13.5px;letter-spacing:.08em;text-transform:uppercase}
 </style>
+<style>
+/* AURORA SCROLL-RISE FOOTER (experiment, 2026-12-09) */
+/* Replaces the static emerald linear-gradient band on .fa-giant with a
+   multi-layer radial-gradient aurora (.fa-aurora) scrubbed by scroll
+   position via transform and opacity only. Default CSS is the full-colour
+   end state (also used for no-JS and prefers-reduced-motion). */
+.fa-giant{background:#FFFFFF;padding-top:clamp(92px,13vw,172px)}
+.fa-aurora{position:absolute;inset:0;z-index:1;pointer-events:none;will-change:transform,opacity;transform:translate3d(0,0,0);opacity:1;background:
+  radial-gradient(125% 98% at 40% 106%,rgba(245,229,188,0) 74%,rgba(245,229,188,.48) 85%,rgba(245,229,188,.18) 94%,rgba(245,229,188,0) 100%),
+  radial-gradient(135% 104% at 36% 106%,#14532D 0%,#14532D 55%,#2F7350 67%,#5E8F6E 78%,#A8C6AE 87%,#E7F1E8 94%,rgba(231,241,232,0) 100%),
+  radial-gradient(135% 96% at 80% 106%,#14532D 0%,#14532D 54%,#2F7350 66%,#5E8F6E 77%,#A8C6AE 87%,rgba(231,241,232,0) 96%),
+  radial-gradient(245% 98% at 50% 106%,#14532D 0%,#14532D 62%,rgba(47,115,80,.94) 76%,rgba(94,143,110,.5) 89%,rgba(231,241,232,0) 100%)}
+.fa-word{position:relative;z-index:2;color:#FBF3DF}
+</style>
 </head>
 <body>
   <!-- SVG goo filter for the GooeyNav ball (see the GooeyNav CSS note):
@@ -943,7 +957,7 @@ html body{padding-bottom:0}
       <nav class="fa-col"><h4>HELP</h4><a href="terms">Terms</a><a href="privacy">Privacy</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Talk to Saba</a></nav>
       <nav class="fa-col"><h4>CONNECT</h4><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">Instagram</a><a href="https://www.instagram.com/noormaison_by_saba" target="_blank" rel="noopener">@noormaison_by_saba</a></nav>
     </div>
-    <div class="fa-giant"><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
+    <div class="fa-giant"><span class="fa-aurora" aria-hidden="true"></span><span class="fa-word" aria-hidden="true">NOOR MAISON</span></div>
   </footer>
 </div>
 
@@ -2582,6 +2596,36 @@ document.addEventListener('DOMContentLoaded', function(){
       timer = setTimeout(function(){ btn.textContent = 'Add to Bag'; }, 1500);
     });
   });
+})();
+</script>
+<script>
+/* Footer aurora scroll-rise (experiment, 2026-12-09): rAF-throttled
+   scroll scrub matching index.html's ScrollTrigger traversal. */
+(function(){
+  var band = document.querySelector('.fa-giant');
+  var aurora = band && band.querySelector('.fa-aurora');
+  if(!band || !aurora) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var raf = 0;
+  function paint(p){
+    p = p < 0 ? 0 : p > 1 ? 1 : p;
+    var y = 34 * (1 - p);
+    var op = p < 0.34 ? p / 0.34 : 1;
+    aurora.style.transform = 'translate3d(0,' + y.toFixed(3) + '%,0)';
+    aurora.style.opacity = op.toFixed(3);
+  }
+  function measure(){
+    var r = band.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var start = vh - r.height * 0.22;
+    var end = vh - r.height + 2;
+    return (start - r.top) / Math.max(1, start - end);
+  }
+  function tick(){ raf = 0; paint(measure()); }
+  function queue(){ if(!raf) raf = requestAnimationFrame(tick); }
+  paint(measure());
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
 })();
 </script>
 </body>
