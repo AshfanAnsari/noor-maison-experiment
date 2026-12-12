@@ -931,6 +931,25 @@
     .offer-slide.prize-gift::after{animation:none}
   }
 
+
+  /* entry offers v2 2026-12-12: Flipkart/Amazon pattern - one photo, one headline, one CTA, X in own zone, no blur/sweep/sparkles */
+  .offer-scrim{background:rgba(20,14,6,.48);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .offer-card{width:min(420px,100%);border-radius:20px;box-shadow:0 18px 48px rgba(20,14,6,.35);animation:none}
+  .offer-head{display:none}
+  .offer-x{top:10px;right:10px;width:40px;height:40px;background:#fff;color:#241a0c;border:1px solid rgba(36,26,12,.12);box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:9}
+  .offer-card.pz-on .offer-x{background:#fff;color:#241a0c;backdrop-filter:none}
+  .offer-track{transition:transform .38s ease}
+  .offer-slide{flex-direction:column;background:#fffdf8}
+  .offer-photo{height:300px;flex:0 0 300px;overflow:hidden;background:#f3ead8}
+  .offer-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .offer-body{padding:18px 22px 8px;text-align:center}
+  .offer-body .offer-h{font-size:30px;color:#241a0c!important}
+  .offer-body .offer-line{margin-top:6px;font-size:15px}
+  .offer-cta{display:block;margin:14px auto 4px;width:100%;max-width:300px;padding:13px 20px;border:0;border-radius:999px;background:#0e5b43;color:#fff;font:700 15px Manrope,sans-serif;cursor:pointer}
+  .offer-dots{gap:6px;padding:10px 0 14px;background:#fffdf8}
+  .offer-dot{width:6px;height:6px;background:rgba(36,26,12,.22);transition:none}
+  .offer-dot.on{width:18px;background:#a37f2c}
+  @media(max-width:560px){.offer-photo{height:270px;flex-basis:270px}.offer-body .offer-h{font-size:27px}}
   /* ---- tab bar: hide on scroll down, show on scroll up (user via WhatsApp, 2026-11-26) ----
      The transform itself lives with the tab bar component above
      (body.bar-hide .tabbar). The FAB used to drop to the bottom when
@@ -3697,69 +3716,12 @@ html.nm-lando-js #best-sellers::before{display:none}
       </div>
       <div class="offer-viewport" id="offerViewport">
         <div class="offer-track" id="offerTrack">
-          <section class="offer-slide">
-            <div class="offer-main">
-              <span class="offer-gem" aria-hidden="true"></span>
-              <h2 class="offer-h">FREE SHIPPING</h2>
-              <span class="offer-rule" aria-hidden="true"></span>
-              <p class="offer-line">On all orders above <b>&#8377;499</b></p>
-            </div>
-          </section>
-          <section class="offer-slide prize prize-mirror">
-            <div class="prize-photo"><img src="assets/offer-mirror.webp" alt="Free mirror gift on orders above ₹999"></div>
-            <div class="prize-shade" aria-hidden="true"></div>
-            <span class="prize-sweep" aria-hidden="true"></span>
-            <div class="prize-logowrap" aria-hidden="true"><img class="prize-logo" src="assets/logo-mark-sm.webp" alt=""></div>
-            <div class="prize-text">
-              <h2 class="offer-h">FREE MIRROR</h2>
-              <span class="offer-rule" aria-hidden="true"></span>
-              <p class="offer-line">On orders above <b>&#8377;999</b></p>
-            </div>
-          </section>
-          <!-- SURPRISE GIFT photo: a CLOSED gift box (user, 2026-11-27 —
-               a surprise must not show what's inside). Same scene as
-               Saba's packing photo, lid on and ribbon tied; the old
-               open-box mirror shot stays on disk, unused here. -->
-          <section class="offer-slide prize prize-gift">
-            <div class="prize-photo"><img src="assets/offer-gift-minimal.webp" alt="Surprise gift on orders above ₹1,499"></div>
-            <div class="prize-haze" aria-hidden="true"></div>
-            <div class="prize-shade" aria-hidden="true"></div>
-            <div class="prize-sparkles" aria-hidden="true">
-              <span class="sp" style="left:12%;top:62%"></span>
-              <span class="sp" style="left:24%;top:78%;animation-delay:.7s;animation-duration:5.8s"></span>
-              <span class="sp" style="left:38%;top:55%;animation-delay:1.5s;animation-duration:4.9s"></span>
-              <span class="sp" style="left:52%;top:72%;animation-delay:.3s;animation-duration:5.5s"></span>
-              <span class="sp" style="left:63%;top:58%;animation-delay:2s;animation-duration:6.1s"></span>
-              <span class="sp" style="left:74%;top:80%;animation-delay:1.1s;animation-duration:5s"></span>
-              <span class="sp" style="left:85%;top:60%;animation-delay:2.6s;animation-duration:5.7s"></span>
-              <span class="sp" style="left:44%;top:84%;animation-delay:3.1s;animation-duration:5.3s"></span>
-              <span class="sp" style="left:68%;top:38%;animation-delay:1.8s;animation-duration:6.4s"></span>
-            </div>
-            <div class="prize-logowrap" aria-hidden="true"><img class="prize-logo" src="assets/logo-mark-sm.webp" alt=""></div>
-            <div class="prize-text">
-              <h2 class="offer-h">A SURPRISE GIFT</h2>
-              <span class="offer-rule" aria-hidden="true"></span>
-              <p class="offer-line">On orders above <b>&#8377;1,499</b></p>
-            </div>
-          </section>
-          <section class="offer-slide">
-            <div class="offer-main">
-              <span class="offer-gem" aria-hidden="true"></span>
-              <h2 class="offer-h">KOREAN IMPORTED</h2>
-              <span class="offer-rule" aria-hidden="true"></span>
-              <p class="offer-line">All our products</p>
-            </div>
-          </section>
-          <section class="offer-slide">
-            <div class="offer-main">
-              <span class="offer-gem" aria-hidden="true"></span>
-              <h2 class="offer-h">ANTI-TARNISH</h2>
-              <span class="offer-rule" aria-hidden="true"></span>
-              <p class="offer-line">Jewellery that stays bright</p>
-            </div>
-          </section>
-        </div>
-      </div>
+<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/shipping.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">FREE SHIPPING</h2><p class="offer-line">On all orders above <b>&#8377;499</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/mirror.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">FREE MIRROR</h2><p class="offer-line">On orders above <b>&#8377;999</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/gift.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">A SURPRISE GIFT</h2><p class="offer-line">On orders above <b>&#8377;1,499</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/korean.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">KOREAN IMPORTED</h2><p class="offer-line">All our products</p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/anti.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">ANTI-TARNISH</h2><p class="offer-line">Jewellery that stays bright</p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+</div>
       <div class="offer-dots" id="offerDots" aria-label="Offer cards">
         <button type="button" class="offer-dot on" data-go="0" aria-label="Offer card 1"></button>
         <button type="button" class="offer-dot" data-go="1" aria-label="Offer card 2"></button>
@@ -3824,7 +3786,7 @@ html.nm-lando-js #best-sellers::before{display:none}
          drag that settles back onto the same card from re-firing it.
          Reduced-motion visitors never get the veil (CSS) or the
          replay (this check). */
-      card.classList.toggle('pz-on', real === 1 || real === 2);
+      card.classList.remove('pz-on');
       if (giftSlide && real === 2 && lastReal !== 2 && !reduceMotion){
         giftSlide.classList.remove('revealing');
         void giftSlide.offsetWidth;
@@ -3859,12 +3821,14 @@ html.nm-lando-js #best-sellers::before{display:none}
     }
     function openPop(){
       mark();
+      pop.querySelectorAll('img[data-src]').forEach(function(im){im.src=im.dataset.src;im.removeAttribute('data-src');});
       pop.classList.add('open');
       document.body.style.overflow = 'hidden';
       var x = pop.querySelector('.offer-x');
       if (x && x.focus) x.focus({ preventScroll: true });
       start();
     }
+    pop.querySelectorAll('[data-offer-shop]').forEach(function(el){el.addEventListener('click',function(){closePop();var t=document.getElementById('explore')||document.querySelector('section');if(t)t.scrollIntoView({behavior:'smooth'});});});
     pop.querySelectorAll('[data-offer-close]').forEach(function(el){
       el.addEventListener('click', closePop);
     });
