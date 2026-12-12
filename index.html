@@ -2269,12 +2269,21 @@ html.nm-lando-js #best-sellers::before{display:none}
 </style>
 <style id="hero-fullwidth-fix">/* Hero full-width fix 2026-12-12: stage must span viewport, no green side gap */html,body{overflow-x:clip!important;max-width:100%}.stage{width:100%!important;max-width:none!important;margin:0!important;left:0;right:0}.tiles{left:var(--pad)!important;right:var(--pad)!important;width:auto!important}.chrome-top,.chrome-bottom{left:0!important;right:0!important;width:100%!important;box-sizing:border-box}@media(max-width:760px){.stage{width:100vw!important}.tabbar{width:100%!important;left:0!important;right:0!important}}</style>
 <style>
-/* Horizontal snap carousel (Muzli option 2, 2026-12-12): native swipe, peek of next
-   card, progress dots/bar, no pin, no scroll hijack. Replaces pinned scrollytelling. */
-.gi-stage{display:flex!important;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:4px 9% 10px;margin:20px -4px 0;height:auto!important;perspective:none;cursor:default;overscroll-behavior-x:contain}
-.gi-stage::-webkit-scrollbar{display:none}
-.gi-stage>*{position:relative!important;left:auto!important;top:auto!important;flex:0 0 82%;width:82%!important;height:min(62dvh,560px)!important;scroll-snap-align:center;scroll-snap-stop:always;transform:none!important;opacity:1!important;transition:none!important;will-change:auto!important}
-@media(min-width:900px){.gi-stage>*{flex-basis:54%;width:54%!important;height:600px!important}.gi-stage{padding-inline:23%}}
+/* Sticky stacking cards (Muzli option 1, 2026-12-12): native vertical scroll,
+   each card sticks with a small top offset so the stack edge peeks above the
+   next card. No pin, no scroll hijack, no blur.
+   REVERT to option 2 (horizontal snap carousel): git revert this commit, or
+   restore commit 81b98cf's .gi-stage block + snap-sync script (kept in git). */
+.gi-stage{display:block!important;overflow:visible!important;height:auto!important;perspective:none;cursor:default;margin:20px 0 0;padding:0}
+.gi-stage>*{position:sticky!important;left:auto!important;width:100%!important;height:min(74dvh,600px)!important;margin:0 0 22px!important;opacity:1!important;transition:none!important;will-change:auto!important;box-shadow:0 -10px 34px rgba(26,20,8,.20);transform-origin:50% 0}
+.gi-stage>*:nth-child(1){top:88px;z-index:1}
+.gi-stage>*:nth-child(2){top:102px;z-index:2}
+.gi-stage>*:nth-child(3){top:116px;z-index:3}
+.gi-stage>*:nth-child(4){top:130px;z-index:4}
+.gi-stage>*:nth-child(5){top:144px;z-index:5;margin-bottom:6px!important}
+.gi-stage .gi-ritual .gi-photo{height:100%}
+@media(min-width:900px){.gi-stage{max-width:760px;margin-inline:auto}.gi-stage>*{height:min(78dvh,640px)!important}}
+@media(prefers-reduced-motion:reduce){.gi-stage>*{position:relative!important;top:auto!important}}
 .gi-progress{height:3px;background:rgba(20,60,45,.15);border-radius:99px;margin:12px auto 0;width:82%;overflow:hidden}
 .gi-progress i{display:block;height:100%;width:100%;background:#c9a24b;transform-origin:left;transform:scaleX(.2)}
 .gi-swipe-hint{text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.55;margin-top:10px}
@@ -2686,7 +2695,7 @@ html.nm-lando-js #best-sellers::before{display:none}
       <h2 class="gd-title lp-h"><span class="lp-struct">Made to Stay</span><span class="lp-serif">Gold</span></h2>
       <i class="gd-rule" aria-hidden="true"></i>
 
-      <div class="gi-stage" id="giStage" aria-label="Made to Stay Gold cards, swipe sideways"><article class="gi-card gi-def rv">
+      <div class="gi-stage" id="giStage" aria-label="Made to Stay Gold cards, scroll to stack"><article class="gi-card gi-def rv">
         <figure class="gi-photo"><img loading="lazy" decoding="async" src="assets-stock/site-01.webp" alt="The Clover Ring — sapphire clover ring in anti-tarnish gold"></figure>
         <div class="gi-onph"><span class="gi-ch">The finish</span><span class="gi-cl">A protective coating over the gold tone</span></div>
         <h3 class="gi-display">Anti-tarnish —<br>made to stay gold</h3>
@@ -2732,7 +2741,7 @@ html.nm-lando-js #best-sellers::before{display:none}
             <div class="gi-stat"><span class="gi-ch">Price</span><span class="gi-sv">The highest price</span></div>
             </div>
           </article></div>
-      <div class="gi-nav"><div class="gi-dots" id="giDots" role="tablist" aria-label="Guide slides"><button type="button" class="gi-dot on" data-i="0" aria-label="Slide 1"></button><button type="button" class="gi-dot" data-i="1" aria-label="Slide 2"></button><button type="button" class="gi-dot" data-i="2" aria-label="Slide 3"></button><button type="button" class="gi-dot" data-i="3" aria-label="Slide 4"></button><button type="button" class="gi-dot" data-i="4" aria-label="Slide 5"></button></div><span class="gi-count" id="giCount">1 / 5</span></div><div class="gi-progress" aria-hidden="true"><i id="giBar"></i></div><p class="gi-swipe-hint" aria-hidden="true">Swipe</p>
+      <div class="gi-nav"><div class="gi-dots" id="giDots" role="tablist" aria-label="Guide slides"><button type="button" class="gi-dot on" data-i="0" aria-label="Slide 1"></button><button type="button" class="gi-dot" data-i="1" aria-label="Slide 2"></button><button type="button" class="gi-dot" data-i="2" aria-label="Slide 3"></button><button type="button" class="gi-dot" data-i="3" aria-label="Slide 4"></button><button type="button" class="gi-dot" data-i="4" aria-label="Slide 5"></button></div><span class="gi-count" id="giCount">1 / 5</span></div><div class="gi-progress" aria-hidden="true"><i id="giBar"></i></div><p class="gi-swipe-hint" aria-hidden="true">Scroll</p>
   </section>
   <section class="nm-love lp-on-light" aria-label="Customer love">
     <div class="qc-wrap">
@@ -7194,14 +7203,26 @@ header,.site-head{background:#072A1D!important;border-bottom:1px solid rgba(201,
 </style>
 
 <script>
-/* Snap carousel sync: dots/count/bar follow native horizontal scroll (rAF-throttled). */
+/* Sticky stack sync: dots/count/bar follow which card is on top of the stack;
+   covered cards scale down slightly (transform only, rAF-throttled).
+   Revert note: option 2 snap-sync script lives in commit 81b98cf. */
 (function(){
  var stage=document.getElementById('giStage');if(!stage)return;
  var cards=[].slice.call(stage.children),dots=[].slice.call(document.querySelectorAll('.gi-dot')),count=document.getElementById('giCount'),bar=document.getElementById('giBar'),ticking=false;
- function idx(){var c=stage.scrollLeft+stage.clientWidth/2,best=0,bd=1e9;cards.forEach(function(card,i){var d=Math.abs(card.offsetLeft+card.offsetWidth/2-c);if(d<bd){bd=d;best=i}});return best}
- function render(){ticking=false;var i=idx();dots.forEach(function(d,k){d.classList.toggle('on',k===i)});if(count)count.textContent=(i+1)+' / '+cards.length;var max=stage.scrollWidth-stage.clientWidth;if(bar)bar.style.transform='scaleX('+(max>0?0.2+0.8*(stage.scrollLeft/max):1)+')'}
- stage.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(render)}},{passive:true});
- dots.forEach(function(d){d.addEventListener('click',function(){var i=+d.getAttribute('data-i'),card=cards[i];if(card)stage.scrollTo({left:card.offsetLeft-(stage.clientWidth-card.offsetWidth)/2,behavior:'smooth'})})});
+ function render(){ticking=false;var active=0;
+  cards.forEach(function(card,i){var top=88+i*14,r=card.getBoundingClientRect();
+   if(r.top<=top+2)active=i;
+   var next=cards[i+1],s=1;
+   if(next){var nr=next.getBoundingClientRect(),start=innerHeight*0.92,end=top+18;
+    var p=Math.min(1,Math.max(0,(start-nr.top)/(start-end)));s=1-0.045*p;}
+   card.style.transform='scale('+s.toFixed(4)+')';});
+  dots.forEach(function(d,k){d.classList.toggle('on',k===active)});
+  if(count)count.textContent=(active+1)+' / '+cards.length;
+  if(bar)bar.style.transform='scaleX('+((active+1)/cards.length)+')';}
+ addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(render)}},{passive:true});
+ addEventListener('resize',render);
+ dots.forEach(function(d){d.addEventListener('click',function(){var i=+d.getAttribute('data-i'),card=cards[i];
+  if(card){var y=scrollY+card.getBoundingClientRect().top-(88+i*14)+2;if(window.__nmLenis)window.__nmLenis.scrollTo(y,{duration:1});else scrollTo({top:y,behavior:'smooth'})}})});
  render();
 })();
 </script>
