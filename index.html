@@ -950,6 +950,24 @@
   .offer-dot{width:6px;height:6px;background:rgba(36,26,12,.22);transition:none}
   .offer-dot.on{width:18px;background:#a37f2c}
   @media(max-width:560px){.offer-photo{height:270px;flex-basis:270px}.offer-body .offer-h{font-size:27px}}
+
+  /* entry offers v3 2026-12-12: Dribbble Black Friday ref - light ground, oversized type behind product, tiny pills, corner card, black pill CTA */
+  .offer-card{width:min(400px,100%);background:#f4f1ea;border:0;border-radius:24px}
+  .offer-slide{position:relative;background:#f4f1ea;min-height:480px;overflow:hidden;display:block;flex:0 0 100%;width:100%;box-sizing:border-box}
+  .ov3-pills{position:absolute;top:14px;left:16px;z-index:4;display:flex;gap:6px}
+  .ov3-pills span{font:600 10px Manrope,sans-serif;letter-spacing:.04em;color:#444;background:#fff;border:1px solid rgba(0,0,0,.08);padding:5px 10px;border-radius:999px}
+  .ov3-pills span.on{background:#111;color:#fff}
+  .ov3-big{position:absolute;top:86px;left:0;right:0;z-index:1;text-align:center;font:800 64px/0.95 Manrope,sans-serif;letter-spacing:-.04em;color:#111!important;text-transform:uppercase;margin:0}
+  .ov3-badge{position:absolute;top:150px;right:18px;z-index:4;background:#111;color:#fff;font:700 10px Manrope,sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:999px;transform:rotate(-3deg)}
+  .ov3-prod{position:absolute;z-index:2;left:50%;top:118px;transform:translateX(-50%);width:58%;height:238px;object-fit:cover;border-radius:18px;box-shadow:0 24px 44px rgba(0,0,0,.22)}
+  .ov3-sub{position:absolute;left:20px;bottom:78px;z-index:4;max-width:190px;font:500 13px/1.45 Manrope,sans-serif;color:#333}
+  .ov3-sub b{font-variant-numeric:lining-nums tabular-nums}
+  .ov3-cta{position:absolute;left:20px;bottom:24px;z-index:4;background:#111;color:#fff;border:0;border-radius:999px;padding:12px 22px;font:700 13px Manrope,sans-serif;cursor:pointer}
+  .ov3-corner{position:absolute;right:16px;bottom:24px;z-index:4;width:64px;text-align:center}
+  .ov3-corner img{width:64px;height:64px;object-fit:cover;border-radius:12px;display:block}
+  .ov3-corner span{display:block;margin-top:4px;font:600 9px Manrope,sans-serif;color:#555}
+  .offer-dots{background:#f4f1ea}
+  .offer-dot.on{background:#111}
   /* ---- tab bar: hide on scroll down, show on scroll up (user via WhatsApp, 2026-11-26) ----
      The transform itself lives with the tab bar component above
      (body.bar-hide .tabbar). The FAB used to drop to the bottom when
@@ -3716,11 +3734,11 @@ html.nm-lando-js #best-sellers::before{display:none}
       </div>
       <div class="offer-viewport" id="offerViewport">
         <div class="offer-track" id="offerTrack">
-<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/shipping.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">FREE SHIPPING</h2><p class="offer-line">On all orders above <b>&#8377;499</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
-<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/mirror.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">FREE MIRROR</h2><p class="offer-line">On orders above <b>&#8377;999</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
-<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/gift.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">A SURPRISE GIFT</h2><p class="offer-line">On orders above <b>&#8377;1,499</b></p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
-<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/korean.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">KOREAN IMPORTED</h2><p class="offer-line">All our products</p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
-<section class="offer-slide"><div class="offer-photo"><img data-src="assets/offer-v2/anti.webp" alt="" decoding="async"></div><div class="offer-body"><h2 class="offer-h">ANTI-TARNISH</h2><p class="offer-line">Jewellery that stays bright</p><button type="button" class="offer-cta" data-offer-shop>Shop Now</button></div></section>
+<section class="offer-slide"><div class="ov3-pills"><span class="on">Noor Maison</span><span>Offers</span><span>By Saba</span></div><h2 class="ov3-big">Free<br>Shipping</h2><div class="ov3-badge">FREE &bull; DELIVERY</div><img class="ov3-prod" data-src="assets/offer-v3/shipping.webp" alt="" decoding="async"><p class="ov3-sub">Free shipping on all orders above <b>&#8377;499</b></p><button type="button" class="ov3-cta" data-offer-shop>Shop Now &rarr;</button><div class="ov3-corner"><img data-src="assets/offer-v3/korean.webp" alt="" decoding="async"><span>Korean pieces</span></div></section>
+<section class="offer-slide"><div class="ov3-pills"><span class="on">Noor Maison</span><span>Offers</span><span>By Saba</span></div><h2 class="ov3-big">Free<br>Mirror</h2><div class="ov3-badge">GIFT &bull; &#8377;999+</div><img class="ov3-prod" data-src="assets/offer-v3/mirror.webp" alt="" decoding="async"><p class="ov3-sub">A free mirror on orders above <b>&#8377;999</b></p><button type="button" class="ov3-cta" data-offer-shop>Shop Now &rarr;</button><div class="ov3-corner"><img data-src="assets/offer-v3/shipping.webp" alt="" decoding="async"><span>Free shipping</span></div></section>
+<section class="offer-slide"><div class="ov3-pills"><span class="on">Noor Maison</span><span>Offers</span><span>By Saba</span></div><h2 class="ov3-big">Surprise<br>Gift</h2><div class="ov3-badge">GIFT &bull; &#8377;1,499+</div><img class="ov3-prod" data-src="assets/offer-v3/gift.webp" alt="" decoding="async"><p class="ov3-sub">A surprise gift on orders above <b>&#8377;1,499</b></p><button type="button" class="ov3-cta" data-offer-shop>Shop Now &rarr;</button><div class="ov3-corner"><img data-src="assets/offer-v3/mirror.webp" alt="" decoding="async"><span>Free mirror</span></div></section>
+<section class="offer-slide"><div class="ov3-pills"><span class="on">Noor Maison</span><span>Offers</span><span>By Saba</span></div><h2 class="ov3-big">Korean<br>Imported</h2><div class="ov3-badge">ALL &bull; PIECES</div><img class="ov3-prod" data-src="assets/offer-v3/korean.webp" alt="" decoding="async"><p class="ov3-sub">All our products are Korean imported</p><button type="button" class="ov3-cta" data-offer-shop>Shop Now &rarr;</button><div class="ov3-corner"><img data-src="assets/offer-v3/anti.webp" alt="" decoding="async"><span>Anti-tarnish</span></div></section>
+<section class="offer-slide"><div class="ov3-pills"><span class="on">Noor Maison</span><span>Offers</span><span>By Saba</span></div><h2 class="ov3-big">Anti<br>Tarnish</h2><div class="ov3-badge">STAYS &bull; BRIGHT</div><img class="ov3-prod" data-src="assets/offer-v3/anti.webp" alt="" decoding="async"><p class="ov3-sub">Jewellery that stays bright</p><button type="button" class="ov3-cta" data-offer-shop>Shop Now &rarr;</button><div class="ov3-corner"><img data-src="assets/offer-v3/korean.webp" alt="" decoding="async"><span>Korean imported</span></div></section>
 </div>
       <div class="offer-dots" id="offerDots" aria-label="Offer cards">
         <button type="button" class="offer-dot on" data-go="0" aria-label="Offer card 1"></button>
