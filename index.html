@@ -7112,6 +7112,24 @@ body{font-variant-numeric:lining-nums tabular-nums}
 /* ORD-OPEN PAUSE: stop background animation repaint under sheet */
 body.ord-open *{animation-play-state:paused!important}
 </style>
+
+<style>
+/* GLASSMORPHISM FOLDER REVIEW CARDS (owner order 2026-12-12, ref:
+   21st.dev Glassmorphism Folder Cards, IG Dgd89wwmtcv slide 2).
+   Experiment only. Real reviews, unchanged words. */
+.qc-card{position:relative;border-radius:6px 22px 22px 22px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(247,241,227,.55))!important;
+  border:1px solid rgba(255,255,255,.8)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 38px rgba(14,42,28,.16)!important;
+  transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.qc-card::before{content:"";position:absolute;top:-14px;left:0;width:44%;height:16px;
+  border-radius:12px 18px 0 0;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(247,241,227,.65));
+  border:1px solid rgba(255,255,255,.8);border-bottom:none}
+.qc-card:hover,.qc-card:active{transform:translateY(-8px) rotate(-.6deg)}
+.qc-card .qc-mark{color:#C9A24B!important}
+.qc-card .qc-quote{color:#0E2A1C!important}
+.qc-card .qc-who{color:#14532D!important}
+</style>
 </body>
 
 
